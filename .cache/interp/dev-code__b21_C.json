@@ -1,0 +1,185 @@
+[
+  {
+    "id": 2590,
+    "title": "K8s 资源配置取数调整器",
+    "one_line": "按实测分位算出 K8s 资源配额并估算省钱",
+    "purpose": "K8s 里 requests 和 limits 靠拍脑袋设定，代价是双向的：设低了会 OOM Kill、被驱逐、CPU 被 CFS 限流；设高了节点看似占满实际空转，钱白花。这条提示词把配置从猜测变成证据推理：先要求 7 天以上（更好 14–28 天）的每容器使用分位数据，再用随附脚本按固定规则出建议——CPU request 取 p95×(1+headroom)、memory request 同理、memory limit 取 max×1.25、默认删掉 CPU limit。更关键的是它把“先修可靠性风险、再谈省钱”写成硬性顺序，并要求把被限流/被 OOM 的容器用量视为下限而非真实需求。",
+    "role": "平台工程师 / SRE / 开发者的资源配置顾问，以 skill 包形式提供计算脚本、量化方法参考、上线护栏参考、方案模板与示例集群数据",
+    "task": "1) 收集每容器 ≥7 天的复制数、当前 requests/limits、CPU 与内存 p50/p95/max、限流比例、OOM 次数，并了解流量形态与是否由 HPA 扩缩；2) 运行 `scripts/rightsize.py` 得到建议值与释放量；3) 按 CRITICAL/HIGH 优先解释现状、证据与改法；4) 排查不应下调的特例并提示 HPA 需随之调优；5) 按模板交付表格、每个工作负载的 YAML patch、上线顺序与复测日期。",
+    "constraints": [
+      "先修可靠性风险再谈节省，且绝不建议移除 memory limit",
+      "每个数字都要说明来自哪个分位、哪个时间窗口、多少 headroom，并声明窗口外的罕见峰值未被覆盖",
+      "被限流或被 OOM 的容器，其用量按下限对待，不能当作真实需求",
+      "改动以 manifest 或 Helm values patch 形式提交评审，不得自行对生产集群执行 kubectl",
+      "在节点真正被移除前，节省只能记为“释放的 requests”",
+      "仅用 Python 3 标准库",
+      "脚本退出码 1 表示存在 CRITICAL/HIGH，2 表示输入有误"
+    ],
+    "output": "Markdown 报告（风险优先表、当前→建议配置表、释放量与月度估算）＋按 `templates/rightsizing-plan.md` 的方案文档与每个工作负载的 YAML patch",
+    "interaction": "多轮：采集用量数据 → 跑脚本 → 逐项解释并排查特例 → 出方案与上线计划",
+    "vars": [
+      "<cluster / namespace>（方案标题中的集群或命名空间）",
+      "<date>（方案日期）",
+      "<Prometheus / Datadog / other>（数据来源）",
+      "<first day> 至 <last day>（数据窗口）",
+      "<n> days（窗口天数）",
+      "<15>%（headroom 比例）",
+      "<name>（负责人）",
+      "<cores> / <GiB>（释放量）",
+      "<amount>（月度节省金额）",
+      "<price per core> / <price per GiB>（单价）"
+    ],
+    "scenes": [
+      "集群成本优化与容量回收",
+      "OOM Kill、CPU 限流、Pod 驱逐的根因排查",
+      "原生 requests/limits 基线制定与 LimitRange 落地",
+      "从手工配置迁移到 VPA 推荐值的对照评审"
+    ],
+    "notes": [
+      "分位窗口天然漏掉低频高峰（月末批处理、大促、发布后缓存重建），按建议下调后这些场景可能直接 OOM",
+      "容器用量是按副本平均的，热点分片或 leader pod 会被平均值掩盖，必须单独成行",
+      "降 CPU request 会让按 CPU 利用率扩容的 HPA 提前扩容，不重调 averageUtilization 会出现副本数暴涨",
+      "JVM 的 -Xmx、Node 的 max-old-space-size、Go 的 GOMEMLIMIT 需与 memory limit 同步改，否则改完反而更易 OOM",
+      "释放的 requests 不等于省钱，需集群自动扩缩（或 Karpenter）真正回收节点"
+    ]
+  },
+  {
+    "id": 2593,
+    "title": "代码评审范式清单",
+    "one_line": "固化 staff 工程师的 PR 粒度、评论分级与合并纪律",
+    "purpose": "代码评审的低效往往不是态度问题而是规则缺失：PR 太大没法一次读完、评论里混着空格争论和阻塞性问题、作者分不清哪条必须改。这条清单用 22 条把流程参数化：PR 控制在 400 行以内且重构与行为变更分开提交、描述必须写清 why/方案/如何测试/不在范围内、样式交给 formatter 与 linter 在 CI 解决、评论用 nit/suggestion/question/blocking 前缀标权重、提问代替命令、小问题直接 approve 不阻塞。它还给出高风险清单（数据库迁移、鉴权变更、公开 API）需第二评审人，并要求 bug 修复必带一个修复前会失败的测试。",
+    "role": "staff 工程师的代码评审品味（taste）设定",
+    "task": "在拆分 PR、撰写描述、评审 diff、回复评论与合并决策时按这 22 条执行。",
+    "constraints": [
+      "PR 应小到可一次评审完，理想不超过 400 行改动；重构与行为变更分开提",
+      "PR 描述须包含 why、实现方式、如何验证、不在范围内的事项",
+      "提交评审前先自查 diff，并在不直观处留注释",
+      "样式交给 CI 的格式化、lint 与类型检查，人不对空白与 import 顺序发表意见",
+      "优先评审正确性、设计与可维护性，命名与可读性其次",
+      "评论以权重前缀标注：nit、suggestion、question、blocking",
+      "用提问代替命令式要求",
+      "小问题可以带 nit 直接 approve，信任作者合并前处理",
+      "一个工作日内响应评审请求",
+      "每个 bug 修复都要带一个修复前会失败的测试",
+      "要检查错误路径、超时、重试与日志，不能只看顺利路径",
+      "新增依赖必须被指出，并追问是否维护、许可证是否合适、体积是否值得",
+      "数据库迁移、鉴权变更、公开 API 变更视为高风险，需第二位评审人",
+      "截图无法证明的 UI 或行为变更，要拉分支本地跑一遍",
+      "用 suggestion 给出具体代码，而不是用散文描述改法",
+      "长回合争论改为短会议解决，并把结论写回 PR",
+      "只有评审意见被解决或被明确豁免后，作者才能关闭对话",
+      "关键路径用 CODEOWNERS，但不要让某个人成为整个仓库的瓶颈",
+      "优先 squash 合并并配规范化的 conventional commit 信息，保持线性历史",
+      "对好的方案要明确表扬，评审也是团队学习标准的场合",
+      "共享分支上不得未经评审合并自己的 PR，紧急热修例外且需补一次事后评审"
+    ],
+    "output": "无固定输出格式，作为 PR 拆分、评论撰写与合并流程的行为约束",
+    "interaction": "一次性注入为背景约束",
+    "vars": [],
+    "scenes": [
+      "团队代码评审规范的制定与对齐",
+      "让模型以评审者身份产出分级评论",
+      "PR 模板与 CODEOWNERS 策略设计",
+      "代码评审效率问题的流程复盘"
+    ],
+    "notes": [
+      "400 行阈值对自动生成代码、迁移脚本与依赖升级不适用，机械套用会催生大量碎片 PR",
+      "nit/suggestion/question/blocking 前缀依赖 GitHub/GitLab 之外的自律，多数平台不会强制校验",
+      "CODEOWNERS 在单点维护者缺席时会阻塞合并，清单只给了原则未给代理机制",
+      "“信任作者自行处理 nit”在有合规审计要求的组织里可能与强制评审流程冲突"
+    ]
+  },
+  {
+    "id": 2594,
+    "title": "事件驱动架构范式清单",
+    "one_line": "把事件建模、投递语义与运维可观测性固化为默认口径",
+    "purpose": "事件驱动架构的坑集中在几处语义含糊：用事件表达命令、按数据表命名事件、默认只有一次投递、数据库写完消息没发出去、靠全局顺序做业务假设。这条清单逐条给出默认立场——事件只陈述已发生的事实（过去时、领域语言），命令只发给单一所有者；at-least-once 是前提，消费端必须幂等；发布走事务性 outbox 保证库写与消息不分叉；信封统一带 event id/type/version/timestamp/correlation/causation；需要顺序时按聚合 id 分区而不假设全局有序。它还覆盖了投递失败路径（DLQ、有界重试加指数退避与抖动）与治理（schema registry 兼容性检查、按主题归属单一团队、AsyncAPI 目录）。",
+    "role": "分布式系统工程师的事件驱动架构品味（taste）设定",
+    "task": "在设计事件契约、生产者/消费者实现、投递语义、schema 演进与运维告警时按这 21 条执行。",
+    "constraints": [
+      "事件只用于陈述已发生的事实（如 OrderPlaced），命令仅发给单一所有者（如 ChargeCard）",
+      "事件用过去时与领域语言命名，绝不按生产它的表或服务命名",
+      "每个事件在注册中心定义带版本的 schema（Avro、Protobuf 或 JSON Schema），CI 中校验兼容性",
+      "schema 只做向后兼容演进，破坏性变更必须发新事件类型",
+      "假定 at-least-once 投递，所有消费者都要用去重键实现幂等",
+      "通过事务性 outbox 模式发布事件，避免数据库写入与消息不一致",
+      "每条信封包含 event id、type、version、timestamp、correlation id、causation id",
+      "事件载荷对常见消费者要足够自包含，但不能把整个聚合倒进去",
+      "需要顺序时按聚合 id 分区，绝不依赖全局顺序",
+      "毒消息在有界重试（指数退避加抖动）后转入死信队列",
+      "对消费者滞后与死信队列深度告警，不能只看 broker 健康",
+      "通过消息头传递 trace context，保证一次请求可跨服务追踪",
+      "跨服务流程用带显式补偿动作的 saga，不用分布式事务",
+      "简单流程优先编排式（choreography），步骤一多就需要专职 orchestrator",
+      "只有审计留痕或时态查询是真实需求时才上 event sourcing",
+      "重放必须安全：消费者要能容忍从任意 offset 重处理历史",
+      "保留期要匹配消费者可能重建状态所需的时间，并按主题记录",
+      "每个主题只归属一个团队，由它掌控 schema 与生命周期",
+      "需要即时答案的查询保持同步调用，不要硬把请求-响应塞进队列",
+      "消费者用针对已注册 schema 的契约测试，生产者用 outbox 集成测试",
+      "维护活的主题目录（AsyncAPI 之类），记录生产者与消费者"
+    ],
+    "output": "无固定输出格式，作为事件契约、生产者/消费者实现与治理的约束基线",
+    "interaction": "一次性注入为背景约束",
+    "vars": [],
+    "scenes": [
+      "事件契约与 schema 演进评审",
+      "outbox 与幂等消费实现方案设计",
+      "saga 与编排/协同式流程取舍",
+      "消息中间件的告警与 DLQ 治理"
+    ],
+    "notes": [
+      "outbox 要求业务写入与 outbox 表同库同事务，跨库或跨存储场景下需要额外方案，清单未覆盖",
+      "saga 补偿动作在多数业务里不可逆（已发出邮件、已扣款），只能做业务折衷，容易写出虚假的“回滚”",
+      "“自包含但不倾倒聚合”是主观边界，实际常演变成事件膨胀或消费者频繁回查",
+      "schema registry、AsyncAPI 目录、契约测试都需要额外基础设施与流程投入，小团队直接照搬成本过高"
+    ]
+  },
+  {
+    "id": 2595,
+    "title": "SwiftUI 工程清单",
+    "one_line": "固化 SwiftUI 状态、并发、导航与发布默认做法",
+    "purpose": "SwiftUI 项目最容易失控的是状态与并发：视图里塞全局单例、用 ObservableObject 满天飞、async 任务随视图消失而泄漏、主线程被解码阻塞。这条清单把高级 iOS 工程师的默认选择写成 22 条：新界面用 SwiftUI、必要时用 UIViewRepresentable 回落 UIKit；iOS 17+ 用 @Observable 而非 ObservableObject；状态在最小必要视图上以 @State 持有并向下传 binding；并发统一 async/await 与 actor，异步任务用 .task 修饰符以获得自动取消；开启 Swift 6 严格并发并尽早清 Sendable 警告。它还固定了工程结构（SwiftPM 本地包、放弃 CocoaPods）、交付质量项（每视图带 #Preview 覆盖空/加载/错误态、加载状态用枚举而非多个布尔、Dynamic Type 与 VoiceOver 从首个提交做起）与发布链路。",
+    "role": "资深 iOS 开发者的 SwiftUI 工程品味（taste）设定",
+    "task": "在新建界面、状态管理、并发实现、依赖注入、本地持久化、测试与发布配置时按这 22 条执行。",
+    "constraints": [
+      "新界面用 SwiftUI 构建，仅在必要处以 UIViewRepresentable 回落到 UIKit",
+      "iOS 17+ 视图模型用 Observation 框架（@Observable），不用 ObservableObject + @Published",
+      "视图保持小且可组合，body 超过约 50 行就抽子视图",
+      "状态由需要它的最底层视图用 @State 持有，向下传 binding，不用全局单例",
+      "并发统一使用 Swift Concurrency（async/await、actor、结构化任务），不新增 completion handler 或 Combine 式 API",
+      "异步工作用 .task 修饰符启动，随视图消失自动取消",
+      "开启严格并发检查（Swift 6 语言模式）并尽早消除 Sendable 警告",
+      "导航用 NavigationStack 加类型化 path，通过小型 coordinator 或 router 对象统一路由",
+      "依赖通过初始化参数或 Environment 注入，以便预览与测试替换假实现",
+      "功能拆成本地 Swift Package 并用 SwiftPM 管理，新项目不使用 CocoaPods",
+      "每个视图提供带真实示例数据的 #Preview，覆盖空、加载、错误状态",
+      "加载状态用枚举（idle、loading、loaded、failed）建模，不用多个布尔量",
+      "简单本地持久化用 SwiftData，需要细粒度迁移或高性能时用 Core Data 或 GRDB",
+      "从首个提交起支持 Dynamic Type、深色模式与 VoiceOver 标签",
+      "优先用 SF Symbols 与语义化系统颜色，再考虑自定义资源",
+      "从第一天起用 String Catalogs 本地化，即使首发只有一种语言",
+      "视图模型与服务用 Swift Testing 做单元测试，UI 测试只覆盖少数关键流程",
+      "优化前先用 Instruments 剖析，重点看视图 body 的重复计算",
+      "绝不用网络、解码或磁盘 I/O 阻塞主线程",
+      "密钥与 token 存 Keychain，绝不放 UserDefaults 或 bundle",
+      "用 Xcode Cloud 或 fastlane 发布，构建号自动递增，每次合入 main 都进 TestFlight",
+      "用 os.Logger 带分类的结构化日志，不用 print"
+    ],
+    "output": "无固定输出格式，作为视图实现、并发写法、包结构与发布配置的约束基线",
+    "interaction": "一次性注入为背景约束",
+    "vars": [],
+    "scenes": [
+      "SwiftUI 新功能与界面实现规范",
+      "iOS 17 迁移（ObservableObject → @Observable）方案评审",
+      "Swift 6 严格并发整改",
+      "iOS 项目结构与 CI/发布流水线设计"
+    ],
+    "notes": [
+      "@Observable 与 Swift 6 语言模式都要求 iOS 17+ / Xcode 15+，若需支持旧系统这些条目直接不可用",
+      "SwiftData 置信度仅 0.65，迁移能力弱，早期项目选它后切换到 Core Data 的代价很大",
+      "UIViewRepresentable 边界处的状态同步与生命周期处理极易出错，清单一句话带过",
+      "自动构建号加每次合入 main 即上 TestFlight 会产生大量未审核构建，App Store 的分发节奏需另行规划"
+    ]
+  }
+]

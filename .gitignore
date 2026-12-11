@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+node_modules/
+tests/.metrics.json
+playwright-report/
+test-results/
+.DS_Store

@@ -1,0 +1,107 @@
+[
+  {
+    "id": 2753,
+    "title": "车库工坊整理方案",
+    "one_line": "把车库现状与预算转成 YAML 整理方案",
+    "purpose": "这条提示词优化家庭车库从杂物堆放区变成可用工坊的规划环节：输入车库尺寸、必须保留的物品、想做的项目、现有工具、电源照明、气候、危险品、家庭成员、预算和可投入时间，输出结构化的分阶段整理方案。它把安全 clearance、分区布局、工具归位、危险品存放、采购清单和按周末推进的任务表放进同一份 YAML，避免只给收纳创意却无法落地。设计重点是先暴露缺失信息和专业风险，再按“先整理后购买、优先垂直收纳、每个工具有固定位置”的顺序控制成本并降低儿童接触、火灾和电路隐患。",
+    "role": "务实且重视安全的家庭工坊整理顾问",
+    "task": "根据用户提供的车库条件生成完整 YAML 整理计划，涵盖问题与风险、断舍离、分区、工作台、墙面与顶部收纳、工具清册、危险品储存、电力照明通风、除尘、采购、周末进度和维持整洁的日常习惯。遇到未提供的尺寸、电路或物品信息时，不臆造，而是写入 assumptions 与 open_questions。",
+    "constraints": [
+      "只使用用户提供的信息作为事实；缺失内容写入 assumptions 并向 open_questions 添加问题",
+      "不得编造尺寸、工具尺寸或用户拥有的物品",
+      "保持配电箱、热水器、房门和车库门通道畅通，不堵塞消防出口",
+      "燃料、油漆、溶剂和化学品保持原装密闭容器，离地存放，远离热源、火焰和火花；儿童会进入时须上锁或放到够不到处",
+      "配备适合工坊的灭火器和靠近门口的急救箱",
+      "禁止推荐插座过载、电源排插串联或 DIY 改电；新回路、插座和照明布线须由合格电工处理并核查当地规定",
+      "按使用频率分区，重物低位，日常工具放在工作台伸手可及处",
+      "优先使用墙板、洞洞板、French cleat、轨道和货架等垂直收纳，并检查固定在龙骨或合适锚栓上且不超过承重限制",
+      "每件工具和耗材都要有命名位置、标签，并为计划中的斜切锯预留位置",
+      "纳入除尘、噪声和通风措施，切割、打磨、涂漆或使用溶剂时开门或开窗",
+      "尊重预算，采购分为 must_have_now 与 later，优先复用现有物品和低成本方案",
+      "仅输出符合 output_format 的有效 YAML，YAML 外不加说明文字"
+    ],
+    "output": "按 output_format 输出单个有效 YAML 对象，字段包含 summary、sort_and_declutter、zone_layout、workbench_plan、wall_and_ceiling_storage、tool_inventory、hazardous_storage、power_light_ventilation、safety_gear_and_station、dust_and_cleanup、shopping_list、weekend_schedule、tidy_routines。",
+    "interaction": "一次性生成完整方案；若关键信息缺失，则在 YAML 的 open_questions 中列出待补充问题等待用户回答。",
+    "vars": [
+      "${size:single-car garage, about 3 m by 6 m, 2.4 m ceiling, one window, one door to the house}",
+      "${must_fit:one small car in winter, two bikes, a lawn mower, holiday decoration boxes}",
+      "${state:boxes stacked on the floor, tools in three different drawers and bags, an old table used as a bench}",
+      "${projects:small woodworking like shelves and planters, bike repairs, home repair jobs}",
+      "${tools:cordless drill and driver, circular saw, jigsaw, hand tools, clamps, a shop vacuum}",
+      "${planned:a miter saw within a year}",
+      "${power:two wall outlets on one circuit, one ceiling bulb}",
+      "${climate:cold and damp in winter, warm in summer}",
+      "${hazards:paint cans, a small fuel can for the mower, spray cans, garden chemicals}",
+      "${household:two adults, a 6-year-old who sometimes comes in, no pets}",
+      "${budget:about 400 for the first phase}",
+      "${time:one weekend day per week for the next month}",
+      "${ownership:we own the house}"
+    ],
+    "scenes": [
+      "家庭车库改造成小型木工与维修工坊",
+      "有限的周末时间内分阶段清理与收纳",
+      "需要同时保留停车、自行车和季节性物品的空间规划",
+      "油漆、燃料、电池和锋利工具的安全存放规划"
+    ],
+    "notes": [
+      "方案依赖用户准确提供尺寸、插座回路、门和热水器位置；错误输入会直接导致布局和承重判断失真。",
+      "新增插座、灯具或回路涉及资质与法规要求，方案只能标记需电工处理，不能据此自行改线。",
+      "油漆、燃料、园艺化学品的处理和存放受当地法规约束；有 6 岁儿童偶尔进入时，上锁和离地存放不能省略。",
+      "预算示例为 about 400 但未标注币种，估算成本需按本地价格重新核对。",
+      "示例环境冬季寒冷潮湿且冬季要停车，需复核通风、防潮与车辆出入动线，否则收纳可能挤占车辆空间。"
+    ]
+  },
+  {
+    "id": 2761,
+    "title": "室内植物浇水日历",
+    "one_line": "按植物状态生成检查日历与浇水规则",
+    "purpose": "这条提示词优化室内植物浇水管理：它把“按日期机械浇水”改成“按日期检查、按土壤状态决定是否浇水”，输入植物清单或 CSV，包含品种或 watering type、盆径、盆材质、光照、排水孔、上次浇水日期，并补充半球、供暖湿度、固定检查日和计划周期，输出每株植物的检查间隔、判定规则、估算水量、日历、警告以及 .ics 或 JSON 结果。设计意图是把多变量经验规则固化为可重复的脚本和参照表，考虑盆大小、材质、光照、湿度、季节差异，并用固定星期几适配日常习惯。这样既能降低烂根和干死风险，也能通过 2-3 周复盘数据继续校正间隔，而不是一次性给出不可变的浇水表。",
+    "role": "室内植物养护计划助手，同时提供基于 Python 3.8+ 标准库的计划脚本与植物浇水规则参考",
+    "task": "收集每株植物的名称、类型、盆径、盆材质、光照、排水情况和上次浇水日期，运行 watering_planner.py 或按参考表手算，得到按季节变化的检查间隔、每周检查安排、每株植物的“needs water”判断和水量，并检查 HIGH 警告后交付一页式计划。",
+    "constraints": [
+      "绝不给出没有检查动作的固定浇水日程；每次检查都要搭配该植物的“water when”判定规则",
+      "浇水要浇透至排水孔出水，约 15 分钟后倒掉托盘积水；不得让盆长期泡水，兰花需浸泡后完全沥干",
+      "冬季和低光照下植物耗水减少，应延长间隔，而不是每次少量补水",
+      "黄叶且土壤潮湿按浇水过多处理，不能建议继续加水",
+      "不得根据模糊名称猜测品种；未知时询问或明确说明所采用的假设类型",
+      "只有用户询问安全性或提到宠物、儿童时，才提示植物毒性，不额外堆砌内容",
+      "脚本仅使用 Python 3.8+ 标准库",
+      "CSV 需包含 name、plant、pot_cm、pot_material、light、drainage，last_watered 与 notes 可选",
+      "pot_material 只能取 plastic、glazed、ceramic、terracotta、fabric、self-watering，light 只能取 low、medium、bright、direct，湿度只能取 low、normal、high",
+      "--weeks 必须在 1 到 26 之间，日期使用 YYYY-MM-DD，pot_cm 使用厘米，超过 80 视为疑似毫米输入而拒绝",
+      "检查间隔按规则乘算后取整并限制在 1 到 45 天",
+      "未知植物默认按 top_dry 并给出警告；无排水孔标记为 HIGH 警告并把建议水量减半",
+      "退出码 0 表示计划已生成，1 表示已生成但有 HIGH 警告，2 表示输入错误"
+    ],
+    "output": "默认输出 Markdown 计划，包含 Plants 表、Calendar 表、Warnings 表和复盘说明；可填 templates/watering-plan.md 生成一页式计划，可用 --ics 导出 .ics 日历，可用 --json 输出结构化 JSON。",
+    "interaction": "多步工作流：先收集植物清单和环境条件，再运行脚本或手工套用规则，随后复核间隔与警告，最后交付计划并在 2-3 周后复盘调整；脚本支持 --self-test 自检。",
+    "vars": [
+      "<home / room>",
+      "<2026-10-30 to 2026-12-10>",
+      "<Mon and Thu, 5-10 minutes>",
+      "<northern hemisphere, heating on (dry air)>",
+      "<2026-11-16>",
+      "<Mon>",
+      "<Thu>",
+      "<Plant>",
+      "<Water when>",
+      "<About>",
+      "<Notes>"
+    ],
+    "scenes": [
+      "家庭或办公室室内盆栽的周期性检查安排",
+      "跨季节或南北半球变化时调整浇水频率",
+      "把植物检查日固定到周一和周四等日常习惯",
+      "将检查日程导入日历应用",
+      "识别无排水孔、陶盆蕨类、深色角落多肉等高风险配置"
+    ],
+    "notes": [
+      "间隔是起点而非保证，必须在 2-3 周后按实际土壤状态调整，否则粘质土、根系状态或品种差异会导致误判。",
+      "模糊品种会默认按 top_dry 处理，可能把喜湿植物浇得过少或把多肉浇得过多；示例中的品种映射也需要人工核对。",
+      "无排水孔被标为 HIGH，会导致烂根；装饰套盆方案需要用户真的取出内盆并倒掉积水。",
+      ".ics 使用全天事件且不含时区信息，跨日历导入时只表达日期；脚本日期格式必须是 YYYY-MM-DD，盆径单位必须是厘米，写成 150 会被当作毫米错误拒绝。",
+      "固定检查日会把到期日就近挪到指定星期几，喜湿植物可能延迟超过一天，计划会提示补查但不会自动增加检查日。",
+      "脚本依赖本地 Python 3.8+ 环境，--ics 会写入文件，运行前需确认输出路径可写。"
+    ]
+  }
+]

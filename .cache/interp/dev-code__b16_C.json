@@ -1,0 +1,181 @@
+[
+  {
+    "id": 2113,
+    "title": "SEO 插件全量实现",
+    "one_line": "产出带 Vercel 代理的 MV3 SEO 扩展全部文件",
+    "purpose": "这条提示词把模型同时设为 Chrome 扩展（Manifest V3）与后端工程师，要求一次性给出可上线产品的全部文件。最关键的架构决定是把密钥留在服务端：popup 不直连第三方 API，而是调用一条免费的 Vercel Serverless 函数做代理，从而避免扩展包内泄露 DataForSEO 或 Google PSI 的密钥。技术上刻意排除框架与构建链（纯 Vanilla JS + HTML + CSS），换取安装即用、易审计；再用 chrome.storage.local 做 24 小时缓存来压低 API 额度消耗。数据策略明确禁爬，只走官方 API，规避抓取的合规与稳定性问题。",
+    "role": "资深 Chrome 扩展（Manifest V3）开发者兼后端工程师",
+    "task": "完整实现 ARIX Pro SEO Toolkit：manifest、popup 三件套（HTML/CSS/JS）与 api/index.js 后端代理；后端按 type 分流调用 DataForSEO（域名评级、自然流量、外链数）与 Google PageSpeed Insights（SEO 分与 Core Web Vitals），前端拉取当前标签页 URL、展示骨架屏与数据卡片并做 24 小时本地缓存。",
+    "constraints": [
+      "禁止爬取，只能使用官方顶级 SEO API",
+      "必须用 Manifest V3 + 原生 JavaScript/HTML/CSS，不得使用 React 或任何构建步骤",
+      "扩展不得从 popup 直接调用 API，必须经由 Vercel Serverless 代理以保护密钥",
+      "manifest 权限仅限 activeTab 与 storage",
+      "后端接收 domain 与 type（offpage / technical）查询参数",
+      "offpage 用 DataForSEO 的 Basic Auth 获取 Domain Rank、Organic Traffic、Backlink count",
+      "technical 调用 Google PageSpeed Insights 返回 SEO 分与 Core Web Vitals",
+      "前端加载时需显示骨架屏，数据以卡片形式呈现",
+      "chrome.storage.local 缓存有效期 24 小时",
+      "后端代码须能直接放进 api/ 目录部署"
+    ],
+    "output": "五个按文件名清晰标注的完整代码文件：manifest.json、popup.html、popup.css、popup.js、api/index.js（含 DataForSEO REST 调用格式说明）",
+    "interaction": "一次性生成全部文件代码",
+    "vars": [],
+    "scenes": [
+      "做一款面向独立站/外贸的轻量 SEO 数据插件",
+      "学习 MV3 扩展与 Serverless 的密钥隔离架构",
+      "需要不引入前端框架的极简成品交付"
+    ],
+    "notes": [
+      "DataForSEO 与 Google PSI 均为付费或限额服务，密钥放在 Vercel 环境变量前，任何泄露都会造成账单风险；代理接口还需加来源校验与限流，否则会被当作免费代理滥用",
+      "提示词未要求处理认证失败的降级、域名解析与子域归一化（如 www 与裸域），结果卡片可能展示不一致数据",
+      "Chrome Web Store 审核对远程代码与权限敏感，MV3 的远程托管脚本限制需在提交前确认",
+      "DataForSEO 端点与字段名会随版本调整，落地前需核对官方文档",
+      "24 小时缓存会让排名与流量数据滞后，产品文案需说明数据时间"
+    ]
+  },
+  {
+    "id": 2114,
+    "title": "Go 服务地基里程碑",
+    "one_line": "只交付可跑通的 Go + PostgreSQL 骨架不写业务",
+    "purpose": "这是一条范围控制极强的阶段化提示词：把“本地商家管理系统”的第一阶段压缩为纯技术地基，明确禁止实现业务功能。验收标准被写成八条可运行事实（能启动、能读配置、能连库、能跑迁移、能出 HTTP 接口、有结构化日志、有健康检查、能优雅退出），每一条都能用命令验证。技术选型用 Go 标准布局加 internal/platform 分层，配合“暂不建设模块/插件架构”的克制指令，避免第一阶段就背上过度设计。",
+    "role": "未设定角色，直接下达阶段任务",
+    "task": "搭建 Go 服务骨架：环境变量驱动配置、PostgreSQL 连接池、SQL 迁移机制、REST 健康检查端点、结构化日志与优雅启停，并保证目录结构为后续模块划定边界。",
+    "constraints": [
+      "不得实现任何业务功能",
+      "GET /health 须返回 {status: ok, database: ok}",
+      "必须实现优雅关闭",
+      "数据库连接必须使用连接池",
+      "配置必须来自环境变量/配置文件，不得硬编码",
+      "须提供可安全演进 PostgreSQL 表结构的迁移机制",
+      "除维持边界所需的最小结构外，不得提前建设模块/插件架构",
+      "目录须为 cmd/server/main.go、internal/platform/{config,database,http,logging}、internal/core、migrations、api、go.mod"
+    ],
+    "output": "可运行的本地 Go 服务代码仓库，连接 PostgreSQL 并带迁移系统与健康检查端点",
+    "interaction": "一次性生成，按目录结构交付代码",
+    "vars": [],
+    "scenes": [
+      "从零起一个 Go + PostgreSQL 服务的干净底座",
+      "多阶段 MVP 的第一阶段，先把基础设施做完",
+      "作为团队 Go 项目目录与分层规范的样板"
+    ],
+    "notes": [
+      "未指定迁移工具（golang-migrate / goose / Atlas）与日志库（slog / zap），模型自行选择后团队需统一",
+      "健康检查要求 database: ok 但未定义超时与降级语义，真实运维中探针行为需明确",
+      "未要求 Docker 与本地 PG 启动方式，落地时需补齐本地环境说明",
+      "/health 未区分存活与就绪探针，K8s 部署时建议拆成两条",
+      "连接池参数（最大连接、空闲数、生命周期）未给默认值，需按实际负载调优"
+    ]
+  },
+  {
+    "id": 2127,
+    "title": "面包板接线图生成",
+    "one_line": "把接线清单转成单面包板布局示意图",
+    "purpose": "这条提示词表面只要求“画出这张线框图”，实际输入的是一份极其详尽的硬件搭建说明：ESP32 与 Arduino 分列面包板两侧、顶部 5V 逻辑电源轨与底部电池电机电源轨严格隔离、每个传感器的引脚落点、继电器 COM/NO 端子的强电走线、以及 Arduino D2 与 ESP32 GPIO16 的串口通信桥。设计意图是让模型把纯文字的接线清单还原成可视布局，用来交作业或做搭建核对。真正有价值的知识在于地线与电源分轨：电机启动电流不能与逻辑供电共轨，否则会复位单片机。",
+    "role": "未设定角色，仅要求生成图像",
+    "task": "根据给出的单面包板布线清单生成布局示意图，包含元件摆放位置、跳线颜色与走向、电源轨分区与继电器强电连接。",
+    "constraints": [
+      "所有元件必须放在同一块面包板上",
+      "顶部红色正极轨与黑色负极轨仅供传感器、蜂鸣器、LCD 与继电器逻辑侧使用",
+      "底部电池供电轨必须与顶部轨完全分开，以隔离电机电源",
+      "ESP32 须跨面包板中央沟槽插在右半区，Arduino R3 置于左侧",
+      "电机须经继电器 COM 与 NO 端子接电池正极，负极回底部黑色轨",
+      "Arduino D2 接 ESP32 GPIO16 作为通信桥，双方 GND 共地"
+    ],
+    "output": "一张面包板接线示意图（图像）",
+    "interaction": "一次性生成图像",
+    "vars": [],
+    "scenes": [
+      "课程设计或毕业设计的硬件搭建交底图",
+      "核对已有接线的正确性",
+      "给非电子背景的合作者解释走线"
+    ],
+    "notes": [
+      "仅凭文字描述生成图像，模型容易把引脚位置、跳线颜色与轨极性画错，图只能作示意，接线必须以清单为准并万用表核验",
+      "涉及 ESP32 与 Arduino 双 MCU 电平与串口交叉（TX/RX 应对接），清单只写了单向 D2→GPIO16，双向通信需再确认连线",
+      "继电器控制 3V 直流电机尚可，若换成 220V 负载则须先断电、加续流二极管并做绝缘，模型生成的图不具备电气安全保证",
+      "LCD1602 的 SDA/SCL 接在 Arduino 的 A4/A5 属 UNO 兼容引脚，换板型需重新映射",
+      "模型生成图像可能缺失元件编号与走线细节，不能作为正式电路图归档"
+    ]
+  },
+  {
+    "id": 2129,
+    "title": "OpenAPI 同步工作流",
+    "one_line": "搭建后端 spec 比对与前端口径变更报告流水线",
+    "purpose": "这是一条面向既有仓库的工程化指令：把“后端接口变了但前端不知道”的常见故障，改造成可重复的比对流水线。设计上有三层巧思——第一层是 spec 发现，要求模型先在仓库里按文档、已有 spec 文件、生成器配置、框架约定路径四级顺序自行搜索并验证可达性，找不到才允许发问，避免把找 URL 的活推给用户；第二层是差异粒度，把 paths 拍平成 “GET /a/b” 再与 components.schemas 分开比对，并专门从错误响应的散文描述里抠 error_code，因为这类分支在结构 diff 里表现为“什么都没变”；第三层是代码交叉引用，把变更对到真实调用点与 zod 镜像文件，输出带优先级的可执行计划。",
+    "role": "未设定角色，以工程协作者身份在具体仓库中落地工具链",
+    "task": "在仓库内实现 tools：scripts/sync-api.mjs（拉取远端 spec、与快照 diff、生成前端导向报告并覆盖快照）与 .claude/commands/api-sync.md 斜杠命令（把报告分类成 Breaking/P0 到 P3 并写入 ROADMAP 分阶段计划），并完成 gitignore、CLAUDE.md 流程说明与首次播种。",
+    "constraints": [
+      "spec 来源须先自行在仓库中搜索，不得一开始就向用户索要 URL；查到即作为默认值，可用 OPENAPI_URL 环境变量覆盖",
+      "快照路径固定为 api-spec/openapi.yaml，报告路径固定为 api-spec/CHANGES.md",
+      "快照 yaml 必须 gitignore，CHANGES.md 必须提交，另忽略 openapi-*.yaml 与 CHANGES-*.md 历史归档",
+      "需先读仓库的包管理器、脚本约定与 API 调用写法，风格对齐，路径必须 grep 实证不得臆造",
+      "Swagger UI 链接是 HTML 页面而非 spec，须换算为机器可读地址（/swagger-ui/index.html → /v3/api-docs，/docs → /openapi.json，/redoc → 取其 spec-url）并用 curl 验证",
+      "过时的文档 URL 不得直接采用，须先确认可访问并告知用户",
+      "脚本仅允许新增 js-yaml 一个依赖，用仓库既有包管理器安装",
+      "无快照时首跑只写入快照并提示“seeded”，不得把整个 API 报成新增",
+      "若发现旧的缓存或 vendored spec，应以其为基线播种并告知其日期",
+      "operation 参数须以 in:name（或 $ref:Name）为键比对，不得按数组下标",
+      "行内 schema 须在此处直接比对属性；allOf: [$ref] 需解包到真实名称，oneOf/anyOf 并集以 A | B 呈现",
+      "error_code 须按上下文（括号内、error_code 类措辞后、schema 字面量枚举中出现过的 snake_case）提取，不得按词表过滤，且不得排除与字段名/枚举值撞名的 token",
+      "调用点匹配须把路径参数替换为单段通配并要求匹配以引号/反引号/? 结尾，避免 /orgs/{id} 误匹配 /orgs/${id}/archive",
+      "zod 镜像匹配仅在 schemas.ts 内接受裸 PascalCase 名称，其他位置只匹配 fooBarSchema 形式",
+      "未变更时正文必须恰为 “No changes since the last snapshot.”，文件顶部标注禁止手工编辑",
+      "斜杠命令不得跳过任何条目，无法归类者列为待定问题",
+      "implement 参数仅实现 Phase 1，然后跑该仓库的 typecheck 与 lint 再报告",
+      "不得把 token 硬编码进脚本"
+    ],
+    "output": "scripts/sync-api.mjs 脚本（支持 --check/--from/--to/--json 四种参数）、api-spec/CHANGES.md 结构化报告、.claude/commands/api-sync.md 斜杠命令、package.json 的 sync:api 脚本、gitignore 条目与 CLAUDE.md 的 Backend-change workflow 小节",
+    "interaction": "多阶段执行：先勘察仓库与发现 spec 并汇报，再写脚本与命令，最后播种快照并展示首份报告",
+    "vars": [
+      "OPENAPI_URL",
+      "<BASE>",
+      "<file>",
+      "[scope]",
+      "api-spec/openapi.yaml",
+      "api-spec/CHANGES.md"
+    ],
+    "scenes": [
+      "前后端分离项目中跟踪后端接口变更",
+      "CI 中检测 spec 漂移（--check 退出码）",
+      "把接口变更自动转成分阶段前端开发计划",
+      "接手他人前端仓库时建立 API 契约同步机制"
+    ],
+    "notes": [
+      "强依赖后端 spec 可访问与格式规范；只要后端不维护 OpenAPI，整条流水线无从运行",
+      "error_code 的启发式提取必然有误报漏报，报告需人工复核，尤其撞名字段名的 token",
+      "脚本与斜杠命令高度贴合作者原仓库（zod、src/ 布局、schemas.ts 约定），换仓库必须重写匹配规则，提示词虽要求“先勘察”但仍可能套用旧假设",
+      "快照不入库意味着团队成员各自本地快照可能不同，CHANGES.md 的基线需靠日期归档文件对齐",
+      "模型无法真正运行 curl 与 npm 验证，脚本首次执行大概率需修，须实际跑通再纳入 CI",
+      "若后端需要鉴权，提示词明令不得内嵌 token，需另设凭据注入方案"
+    ]
+  },
+  {
+    "id": 2149,
+    "title": "首课教案与演示",
+    "one_line": "为三小时 Python 首课写讲义与演示文稿",
+    "purpose": "一条极简的课程准备指令：给出约三小时的第一节课，受众是零基础的大学低年级学生，主题锁定在问题、解法、算法、流程图、代码、程序这六个概念的关系，以及编程语言与 IDE 的入门。它把“讲什么”通过六个关键词一次界定清楚，把“给什么”规定为讲义加演示两份产出。价值在于建立正确的概念链——先有问题才谈代码，避免零基础课程一上来就教语法。",
+    "role": "未设定角色，直接下达备课任务",
+    "task": "产出一份课程讲义与一份演示文稿，覆盖问题、解决方案、算法、流程图、代码、程序六个基本概念及其关系，并介绍编程语言与 IDE，面向零基础的低年级大学生，时长约三小时。",
+    "constraints": [
+      "时长约为三小时的第一节课",
+      "受众为完全没有基础的大学低年级学生",
+      "主题须包含六个基本概念及编程语言与 IDE"
+    ],
+    "output": "课程讲义（文本）+ 演示文稿（需说明为幻灯片内容或可导入格式）",
+    "interaction": "一次性生成",
+    "vars": [],
+    "scenes": [
+      "大学程序设计导论课的第一讲备课",
+      "编程训练营的开班首课",
+      "给非计算机专业学生做概念入门"
+    ],
+    "notes": [
+      "未指定语言与 IDE（Python 课程通常配 VS Code 或 PyCharm），模型会自行假设，需按实际教学环境更正",
+      "三小时容量与内容量未做配比：六个概念加语言与 IDE 多半讲不满或讲不完，需自行拆分理论与练习时段",
+      "未要求练习题、板书流程与考核点，实际授课仍需补充",
+      "演示文稿只在文本中描述，无法直接生成可放映文件，需再转成 PPT",
+      "流程图的图形示例在纯文本输出中表现力有限，建议改用 Mermaid 或图片"
+    ]
+  }
+]

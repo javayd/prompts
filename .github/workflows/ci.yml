@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Rebuild static data
+        run: python -X utf8 tools/build_static.py
+
+      - name: Static data must be committed and fresh
+        run: |
+          git add -A -- studio/data tests/fixtures
+          git diff --cached --exit-code -- studio/data tests/fixtures
+
+      - name: Syntax check
+        run: |
+          python -m compileall -q tools tests studio
+          node --check studio/core.js
+          node --check studio/engine.js
+          node --check tests/serve_static.js
+
+      - name: Python gates + Node engine tests
+        run: python -X utf8 tests/run_all.py
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: UI accessibility and smoke tests
+        run: npx playwright test
+
+      - name: Upload test metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: metrics
+          path: tests/.metrics.json
+          if-no-files-found: ignore
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore

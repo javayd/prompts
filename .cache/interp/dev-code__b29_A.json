@@ -1,0 +1,43 @@
+[
+  {
+    "id": 2850,
+    "title": "CC 变更日志构建器",
+    "one_line": "把 git log 变成可直接粘贴的 Keep a Changelog 版本段落并给出 SemVer 建议",
+    "purpose": "这是一份完整的 skill 定义文档（约 5 万字符、972 行），而非单条命令。整体架构意图是「把判断规则外化成可执行代码，让模型只做人类该做的事」：正文 SKILL.md 交代五步工作流，附三份 reference 承载全部规则表（类型到章节映射、CC01–CC10 问题码、发布卫生），一份 review 模板固定交付形态，三份 example 提供可跑通的夹具（21 条提交的虚构 CLI tidyq），最后一个 900 余行的纯标准库 Python 脚本把解析、分类、渲染、自检全部落地，并带 --self-test。设计上刻意区分确定性部分与判断性部分——脚本只保证结构与门禁（退出码 0 可发布 / 1 存在 high 级问题 / 2 输入错误），正文反复强调「脚本给的是正确结构，不是好文案」，要求人工把条目改写成用户可见效果。几个工程细节很见功力：revert 与被打回提交在同一范围内同时剔除、cherry-pick 重复只列一次、与 0.x 版本区分 major 升位规则、BREAKING 无迁移说明时直接输出 MIGRATION NOTE MISSING 占位符——用可见的缺省值逼作者补写，而不是静默放过。",
+    "role": "发布维护者（maintainer）的变更日志编写助手，同时是脚本工具的说明书",
+    "task": "解析自上次 tag 以来的提交，按 Conventional Commits 语法取出 type/scope/breaking/footers；映射到 Keep a Changelog 的 Added、Changed、Deprecated、Removed、Fixed、Security 六节并单列 BREAKING CHANGES 块；给出下一版本 SemVer 建议；输出「刻意排除清单」及每条被排除的原因；按 CC01–CC10 报出问题并区分严重级别，推动作者在打 tag 前修完 high 项。",
+    "constraints": [
+      "不得凭空编造条目：每一行都必须来自某条提交，每条提交要么进正文要么进「被排除」清单",
+      "破坏性变更必须同时给出迁移说明与 major 升位（0.x 上为 minor），不得藏在 Changed 里",
+      "安全修复即使提交类型是 fix 也必须归入 Security 节",
+      "不得为修正提交信息而重写已推送的历史，只能改变更日志文本并补 lint 检查",
+      "最新版本置顶，日期使用 YYYY-MM-DD，每个版本一条 compare 链接",
+      "版本号只是建议，最终由维护者决定，尤其是被标成 fix 的行为变更",
+      "脚本仅依赖 Python 3.8+ 标准库，不引入第三方包",
+      "使用 --insert 时原 CHANGELOG.md 不被修改，只输出新内容",
+      "日期参数必须匹配 YYYY-MM-DD，否则以退出码 2 报错"
+    ],
+    "output": "结构化报告：版本判定与理由、BREAKING CHANGES 迁移表、最终 Markdown 变更日志段落、被排除提交表、打 tag 前待办勾选项、后续建议；脚本另支持 --json（结构化结果）与 --insert（整份 CHANGELOG.md）两种形态",
+    "interaction": "多轮：先询问上个 tag、当前版本、发布日期、仓库 URL、tag 前缀、是否列出内部提交；再运行脚本；然后按 findings 迭代修正；最后交回 review 模板",
+    "vars": [
+      "<project>、<current>、<next>、<date>、<last tag>、<commit>、<n>（模板占位）",
+      "git log v2.3.1..HEAD（示例中的实际 tag 与文件路径，需替换）",
+      "https://github.com/tidyq/tidyq（示例仓库地址，需替换）"
+    ],
+    "scenes": [
+      "开源项目发版前生成 CHANGELOG 条目",
+      "审查不规范提交历史并补齐用户可见变更",
+      "为团队落地 commitlint / PR 标题检查",
+      "批量评估某段提交的版本升位（含 0.x 项目）"
+    ],
+    "notes": [
+      "附录中的 tidyq 21 条提交与 3.0.0 结论是虚构夹具，照模型的输出直接发版前必须用真实仓库重跑一遍",
+      "解析器依赖 git log 的默认/oneline 格式或 %x1f/%x1e 记录导出，自定义 pretty 格式（如 --format='%s'）会退化成逐行解析并丢失 body，因而丢失 BREAKING CHANGE footer",
+      "类型映射表把 perf/deps 归入 Changed 并把含 security 关键词的 fix 提升到 Security，属于启发式匹配（按 description 关键词），可能误判普通 fix 为安全修复，或漏掉未提及 CVE 的安全补丁",
+      "CC08 判定「看起来像 feat/fix 的非规范提交」依赖文本模式，实际会漏掉以业务词开头的提交，需人工兜底",
+      "脚本在 --insert 时保留 [Unreleased] 下人工行并仅向 stderr 提示，CI 中静默丢失风险存在",
+      "0.x 规则（破坏性变更升 0.y+1.0）与社区部分实践不一致，跨项目混用会产生版本号争议",
+      "整份文档近 5 万字符，超出部分模型上下文时脚本与规则表可能被截断，实际使用应按需只加载 SKILL.md 与对应 reference"
+    ]
+  }
+]

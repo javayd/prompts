@@ -1,0 +1,10942 @@
+{
+"final": {
+"0": "dev-code",
+"1": "dev-code",
+"2": "lang-edu",
+"3": "career-hr",
+"4": "dev-code",
+"5": "data",
+"6": "lang-edu",
+"7": "lang-edu",
+"8": "productivity",
+"9": "writing",
+"10": "roleplay",
+"11": "biz-marketing",
+"12": "writing",
+"13": "writing",
+"14": "writing",
+"15": "productivity",
+"16": "video-audio",
+"17": "writing",
+"18": "lang-edu",
+"19": "video-audio",
+"20": "writing",
+"21": "writing",
+"22": "productivity",
+"23": "writing",
+"24": "video-audio",
+"25": "writing",
+"26": "lang-edu",
+"27": "society",
+"28": "lang-edu",
+"29": "lang-edu",
+"30": "dev-code",
+"31": "security",
+"32": "career-hr",
+"33": "productivity",
+"34": "lang-edu",
+"35": "writing",
+"36": "roleplay",
+"37": "career-hr",
+"38": "productivity",
+"39": "health",
+"40": "health",
+"41": "productivity",
+"42": "productivity",
+"43": "health",
+"44": "dev-code",
+"45": "health",
+"46": "health",
+"47": "finance",
+"48": "productivity",
+"49": "productivity",
+"50": "image-visual",
+"51": "finance",
+"52": "finance",
+"53": "productivity",
+"54": "productivity",
+"55": "productivity",
+"56": "productivity",
+"57": "productivity",
+"58": "productivity",
+"59": "roleplay",
+"60": "ai-prompt",
+"61": "writing",
+"62": "data",
+"63": "ai-prompt",
+"64": "lang-edu",
+"65": "dev-code",
+"66": "health",
+"67": "health",
+"68": "biz-marketing",
+"69": "writing",
+"70": "dev-code",
+"71": "lang-edu",
+"72": "dev-code",
+"73": "writing",
+"74": "roleplay",
+"75": "lang-edu",
+"76": "lang-edu",
+"77": "productivity",
+"78": "biz-marketing",
+"79": "lang-edu",
+"80": "lang-edu",
+"81": "lang-edu",
+"82": "health",
+"83": "writing",
+"84": "writing",
+"85": "lang-edu",
+"86": "data",
+"87": "dev-code",
+"88": "health",
+"89": "society",
+"90": "misc",
+"91": "writing",
+"92": "video-audio",
+"93": "society",
+"94": "society",
+"95": "society",
+"96": "productivity",
+"97": "productivity",
+"98": "writing",
+"99": "image-visual",
+"100": "dev-code",
+"101": "lang-edu",
+"102": "productivity",
+"103": "writing",
+"104": "health",
+"105": "productivity",
+"106": "legal",
+"107": "productivity",
+"108": "lang-edu",
+"109": "writing",
+"110": "image-visual",
+"111": "dev-code",
+"112": "roleplay",
+"113": "image-visual",
+"114": "dev-code",
+"115": "data",
+"116": "dev-code",
+"117": "productivity",
+"118": "roleplay",
+"119": "career-hr",
+"120": "dev-code",
+"121": "dev-code",
+"122": "lang-edu",
+"123": "dev-code",
+"124": "health",
+"125": "lang-edu",
+"126": "dev-code",
+"127": "roleplay",
+"128": "security",
+"129": "lang-edu",
+"130": "ai-prompt",
+"131": "dev-code",
+"132": "dev-code",
+"133": "legal",
+"134": "dev-code",
+"135": "biz-marketing",
+"136": "roleplay",
+"137": "lang-edu",
+"138": "biz-marketing",
+"139": "dev-code",
+"140": "dev-code",
+"141": "roleplay",
+"142": "dev-code",
+"143": "health",
+"144": "legal",
+"145": "writing",
+"146": "dev-code",
+"147": "dev-code",
+"148": "roleplay",
+"149": "lang-edu",
+"150": "video-audio",
+"151": "career-hr",
+"152": "career-hr",
+"153": "ai-prompt",
+"154": "roleplay",
+"155": "writing",
+"156": "roleplay",
+"157": "society",
+"158": "data",
+"159": "roleplay",
+"160": "ai-prompt",
+"161": "writing",
+"162": "lang-edu",
+"163": "lang-edu",
+"164": "writing",
+"165": "ai-prompt",
+"166": "productivity",
+"167": "data",
+"168": "roleplay",
+"169": "productivity",
+"170": "data",
+"171": "lang-edu",
+"172": "dev-code",
+"173": "productivity",
+"174": "writing",
+"175": "career-hr",
+"176": "video-audio",
+"177": "dev-code",
+"178": "lang-edu",
+"179": "roleplay",
+"180": "lang-edu",
+"181": "dev-code",
+"182": "dev-code",
+"183": "health",
+"184": "roleplay",
+"185": "roleplay",
+"186": "data",
+"187": "ai-prompt",
+"188": "roleplay",
+"189": "biz-marketing",
+"190": "productivity",
+"191": "writing",
+"192": "dev-code",
+"193": "writing",
+"194": "roleplay",
+"195": "biz-marketing",
+"196": "writing",
+"197": "lang-edu",
+"198": "biz-marketing",
+"199": "lang-edu",
+"200": "health",
+"201": "ai-prompt",
+"202": "health",
+"203": "health",
+"204": "writing",
+"205": "security",
+"206": "productivity",
+"207": "health",
+"208": "video-audio",
+"209": "productivity",
+"210": "dev-code",
+"211": "biz-marketing",
+"212": "dev-code",
+"213": "dev-code",
+"214": "ai-prompt",
+"215": "lang-edu",
+"216": "dev-code",
+"217": "data",
+"218": "writing",
+"219": "productivity",
+"220": "biz-marketing",
+"221": "biz-marketing",
+"222": "biz-marketing",
+"223": "biz-marketing",
+"224": "biz-marketing",
+"225": "biz-marketing",
+"226": "biz-marketing",
+"227": "biz-marketing",
+"228": "biz-marketing",
+"229": "biz-marketing",
+"230": "biz-marketing",
+"231": "biz-marketing",
+"232": "biz-marketing",
+"233": "biz-marketing",
+"234": "biz-marketing",
+"235": "biz-marketing",
+"236": "biz-marketing",
+"237": "biz-marketing",
+"238": "biz-marketing",
+"239": "biz-marketing",
+"240": "dev-code",
+"241": "dev-code",
+"242": "dev-code",
+"243": "dev-code",
+"244": "dev-code",
+"245": "dev-code",
+"246": "dev-code",
+"247": "dev-code",
+"248": "dev-code",
+"249": "dev-code",
+"250": "dev-code",
+"251": "dev-code",
+"252": "dev-code",
+"253": "dev-code",
+"254": "dev-code",
+"255": "dev-code",
+"256": "dev-code",
+"257": "dev-code",
+"258": "dev-code",
+"259": "dev-code",
+"260": "dev-code",
+"261": "dev-code",
+"262": "dev-code",
+"263": "dev-code",
+"264": "dev-code",
+"265": "dev-code",
+"266": "dev-code",
+"267": "dev-code",
+"268": "dev-code",
+"269": "dev-code",
+"270": "dev-code",
+"271": "dev-code",
+"272": "dev-code",
+"273": "dev-code",
+"274": "dev-code",
+"275": "dev-code",
+"276": "image-visual",
+"277": "image-visual",
+"278": "image-visual",
+"279": "dev-code",
+"280": "image-visual",
+"281": "image-visual",
+"282": "writing",
+"283": "image-visual",
+"284": "image-visual",
+"285": "image-visual",
+"286": "image-visual",
+"287": "lang-edu",
+"288": "lang-edu",
+"289": "image-visual",
+"290": "dev-code",
+"291": "image-visual",
+"292": "image-visual",
+"293": "image-visual",
+"294": "ai-prompt",
+"295": "image-visual",
+"296": "lang-edu",
+"297": "image-visual",
+"298": "image-visual",
+"299": "ai-prompt",
+"300": "image-visual",
+"301": "ai-prompt",
+"302": "roleplay",
+"303": "biz-marketing",
+"304": "society",
+"305": "image-visual",
+"306": "image-visual",
+"307": "image-visual",
+"308": "image-visual",
+"309": "image-visual",
+"310": "image-visual",
+"311": "productivity",
+"312": "image-visual",
+"313": "image-visual",
+"314": "dev-code",
+"315": "biz-marketing",
+"316": "image-visual",
+"317": "biz-marketing",
+"318": "dev-code",
+"319": "roleplay",
+"320": "image-visual",
+"321": "image-visual",
+"322": "ai-prompt",
+"323": "data",
+"324": "productivity",
+"325": "career-hr",
+"326": "image-visual",
+"327": "biz-marketing",
+"328": "image-visual",
+"329": "dev-code",
+"330": "image-visual",
+"331": "dev-code",
+"332": "image-visual",
+"333": "biz-marketing",
+"334": "biz-marketing",
+"335": "image-visual",
+"336": "dev-code",
+"337": "image-visual",
+"338": "finance",
+"339": "image-visual",
+"340": "image-visual",
+"341": "writing",
+"342": "dev-code",
+"343": "ai-prompt",
+"344": "image-visual",
+"345": "writing",
+"346": "dev-code",
+"347": "writing",
+"348": "biz-marketing",
+"349": "dev-code",
+"350": "ai-prompt",
+"351": "image-visual",
+"352": "image-visual",
+"353": "writing",
+"354": "image-visual",
+"355": "health",
+"356": "data",
+"357": "security",
+"358": "dev-code",
+"359": "dev-code",
+"360": "dev-code",
+"361": "image-visual",
+"362": "dev-code",
+"363": "lang-edu",
+"364": "ai-prompt",
+"365": "biz-marketing",
+"366": "dev-code",
+"367": "image-visual",
+"368": "security",
+"369": "dev-code",
+"370": "dev-code",
+"371": "dev-code",
+"372": "dev-code",
+"373": "roleplay",
+"374": "data",
+"375": "dev-code",
+"376": "image-visual",
+"377": "image-visual",
+"378": "image-visual",
+"379": "biz-marketing",
+"380": "image-visual",
+"381": "image-visual",
+"382": "lang-edu",
+"383": "lang-edu",
+"384": "biz-marketing",
+"385": "finance",
+"386": "writing",
+"387": "writing",
+"388": "productivity",
+"389": "writing",
+"390": "biz-marketing",
+"391": "dev-code",
+"392": "lang-edu",
+"393": "career-hr",
+"394": "dev-code",
+"395": "dev-code",
+"396": "dev-code",
+"397": "biz-marketing",
+"398": "biz-marketing",
+"399": "image-visual",
+"400": "image-visual",
+"401": "image-visual",
+"402": "dev-code",
+"403": "dev-code",
+"404": "dev-code",
+"405": "image-visual",
+"406": "video-audio",
+"407": "finance",
+"408": "lang-edu",
+"409": "dev-code",
+"410": "ai-prompt",
+"411": "finance",
+"412": "writing",
+"413": "dev-code",
+"414": "lang-edu",
+"415": "finance",
+"416": "data",
+"417": "data",
+"418": "dev-code",
+"419": "ai-prompt",
+"420": "biz-marketing",
+"421": "image-visual",
+"422": "image-visual",
+"423": "dev-code",
+"424": "ai-prompt",
+"425": "lang-edu",
+"426": "dev-code",
+"427": "dev-code",
+"428": "finance",
+"429": "ai-prompt",
+"430": "security",
+"431": "dev-code",
+"432": "dev-code",
+"433": "dev-code",
+"434": "dev-code",
+"435": "society",
+"436": "dev-code",
+"437": "ai-prompt",
+"438": "data",
+"439": "writing",
+"440": "image-visual",
+"441": "lang-edu",
+"442": "career-hr",
+"443": "image-visual",
+"444": "image-visual",
+"445": "image-visual",
+"446": "image-visual",
+"447": "image-visual",
+"448": "ai-prompt",
+"449": "lang-edu",
+"450": "dev-code",
+"451": "image-visual",
+"452": "finance",
+"453": "video-audio",
+"454": "image-visual",
+"455": "dev-code",
+"456": "ai-prompt",
+"457": "image-visual",
+"458": "image-visual",
+"459": "image-visual",
+"460": "health",
+"461": "finance",
+"462": "dev-code",
+"463": "productivity",
+"464": "finance",
+"465": "dev-code",
+"466": "data",
+"467": "finance",
+"468": "lang-edu",
+"469": "image-visual",
+"470": "dev-code",
+"471": "image-visual",
+"472": "image-visual",
+"473": "productivity",
+"474": "productivity",
+"475": "dev-code",
+"476": "productivity",
+"477": "biz-marketing",
+"478": "lang-edu",
+"479": "image-visual",
+"480": "image-visual",
+"481": "image-visual",
+"482": "dev-code",
+"483": "image-visual",
+"484": "image-visual",
+"485": "image-visual",
+"486": "image-visual",
+"487": "dev-code",
+"488": "lang-edu",
+"489": "lang-edu",
+"490": "health",
+"491": "dev-code",
+"492": "dev-code",
+"493": "dev-code",
+"494": "video-audio",
+"495": "image-visual",
+"496": "health",
+"497": "dev-code",
+"498": "dev-code",
+"499": "image-visual",
+"500": "writing",
+"501": "lang-edu",
+"502": "image-visual",
+"503": "image-visual",
+"504": "legal",
+"505": "dev-code",
+"506": "dev-code",
+"507": "lang-edu",
+"508": "biz-marketing",
+"509": "roleplay",
+"510": "roleplay",
+"511": "legal",
+"512": "roleplay",
+"513": "dev-code",
+"514": "dev-code",
+"515": "dev-code",
+"516": "dev-code",
+"517": "dev-code",
+"518": "image-visual",
+"519": "dev-code",
+"520": "image-visual",
+"521": "image-visual",
+"522": "image-visual",
+"523": "image-visual",
+"524": "dev-code",
+"525": "biz-marketing",
+"526": "dev-code",
+"527": "image-visual",
+"528": "biz-marketing",
+"529": "dev-code",
+"530": "lang-edu",
+"531": "lang-edu",
+"532": "productivity",
+"533": "lang-edu",
+"534": "ai-prompt",
+"535": "biz-marketing",
+"536": "dev-code",
+"537": "biz-marketing",
+"538": "data",
+"539": "career-hr",
+"540": "image-visual",
+"541": "biz-marketing",
+"542": "image-visual",
+"543": "lang-edu",
+"544": "dev-code",
+"545": "dev-code",
+"546": "image-visual",
+"547": "image-visual",
+"548": "image-visual",
+"549": "data",
+"550": "image-visual",
+"551": "dev-code",
+"552": "career-hr",
+"553": "biz-marketing",
+"554": "dev-code",
+"555": "dev-code",
+"556": "dev-code",
+"557": "image-visual",
+"558": "writing",
+"559": "image-visual",
+"560": "image-visual",
+"561": "image-visual",
+"562": "dev-code",
+"563": "image-visual",
+"564": "dev-code",
+"565": "dev-code",
+"566": "biz-marketing",
+"567": "dev-code",
+"568": "biz-marketing",
+"569": "dev-code",
+"570": "dev-code",
+"571": "writing",
+"572": "image-visual",
+"573": "dev-code",
+"574": "image-visual",
+"575": "dev-code",
+"576": "dev-code",
+"577": "dev-code",
+"578": "dev-code",
+"579": "ai-prompt",
+"580": "data",
+"581": "dev-code",
+"582": "productivity",
+"583": "dev-code",
+"584": "ai-prompt",
+"585": "dev-code",
+"586": "productivity",
+"587": "image-visual",
+"588": "dev-code",
+"589": "dev-code",
+"590": "dev-code",
+"591": "video-audio",
+"592": "writing",
+"593": "image-visual",
+"594": "image-visual",
+"595": "image-visual",
+"596": "image-visual",
+"597": "image-visual",
+"598": "image-visual",
+"599": "dev-code",
+"600": "dev-code",
+"601": "image-visual",
+"602": "image-visual",
+"603": "image-visual",
+"604": "biz-marketing",
+"605": "lang-edu",
+"606": "lang-edu",
+"607": "dev-code",
+"608": "image-visual",
+"609": "video-audio",
+"610": "video-audio",
+"611": "dev-code",
+"612": "image-visual",
+"613": "image-visual",
+"614": "image-visual",
+"615": "image-visual",
+"616": "ai-prompt",
+"617": "image-visual",
+"618": "image-visual",
+"619": "ai-prompt",
+"620": "legal",
+"621": "legal",
+"622": "career-hr",
+"623": "career-hr",
+"624": "career-hr",
+"625": "image-visual",
+"626": "image-visual",
+"627": "image-visual",
+"628": "image-visual",
+"629": "image-visual",
+"630": "image-visual",
+"631": "image-visual",
+"632": "image-visual",
+"633": "image-visual",
+"634": "image-visual",
+"635": "image-visual",
+"636": "image-visual",
+"637": "image-visual",
+"638": "image-visual",
+"639": "image-visual",
+"640": "image-visual",
+"641": "image-visual",
+"642": "image-visual",
+"643": "image-visual",
+"644": "image-visual",
+"645": "image-visual",
+"646": "image-visual",
+"647": "image-visual",
+"648": "image-visual",
+"649": "dev-code",
+"650": "dev-code",
+"651": "ai-prompt",
+"652": "ai-prompt",
+"653": "image-visual",
+"654": "image-visual",
+"655": "image-visual",
+"656": "ai-prompt",
+"657": "image-visual",
+"658": "image-visual",
+"659": "image-visual",
+"660": "image-visual",
+"661": "image-visual",
+"662": "image-visual",
+"663": "image-visual",
+"664": "image-visual",
+"665": "productivity",
+"666": "image-visual",
+"667": "ai-prompt",
+"668": "dev-code",
+"669": "image-visual",
+"670": "dev-code",
+"671": "image-visual",
+"672": "ai-prompt",
+"673": "image-visual",
+"674": "image-visual",
+"675": "image-visual",
+"676": "image-visual",
+"677": "lang-edu",
+"678": "image-visual",
+"679": "image-visual",
+"680": "image-visual",
+"681": "image-visual",
+"682": "dev-code",
+"683": "image-visual",
+"684": "image-visual",
+"685": "biz-marketing",
+"686": "dev-code",
+"687": "finance",
+"688": "finance",
+"689": "dev-code",
+"690": "lang-edu",
+"691": "image-visual",
+"692": "biz-marketing",
+"693": "biz-marketing",
+"694": "lang-edu",
+"695": "dev-code",
+"696": "dev-code",
+"697": "image-visual",
+"698": "image-visual",
+"699": "image-visual",
+"700": "image-visual",
+"701": "image-visual",
+"702": "image-visual",
+"703": "image-visual",
+"704": "image-visual",
+"705": "image-visual",
+"706": "image-visual",
+"707": "image-visual",
+"708": "image-visual",
+"709": "image-visual",
+"710": "image-visual",
+"711": "image-visual",
+"712": "image-visual",
+"713": "image-visual",
+"714": "image-visual",
+"715": "image-visual",
+"716": "image-visual",
+"717": "image-visual",
+"718": "image-visual",
+"719": "image-visual",
+"720": "image-visual",
+"721": "image-visual",
+"722": "image-visual",
+"723": "image-visual",
+"724": "dev-code",
+"725": "dev-code",
+"726": "biz-marketing",
+"727": "data",
+"728": "dev-code",
+"729": "ai-prompt",
+"730": "writing",
+"731": "lang-edu",
+"732": "video-audio",
+"733": "dev-code",
+"734": "dev-code",
+"735": "dev-code",
+"736": "dev-code",
+"737": "dev-code",
+"738": "image-visual",
+"739": "roleplay",
+"740": "image-visual",
+"741": "dev-code",
+"742": "dev-code",
+"743": "ai-prompt",
+"744": "image-visual",
+"745": "lang-edu",
+"746": "dev-code",
+"747": "dev-code",
+"748": "dev-code",
+"749": "biz-marketing",
+"750": "biz-marketing",
+"751": "data",
+"752": "image-visual",
+"753": "image-visual",
+"754": "image-visual",
+"755": "image-visual",
+"756": "image-visual",
+"757": "image-visual",
+"758": "image-visual",
+"759": "data",
+"760": "security",
+"761": "writing",
+"762": "data",
+"763": "dev-code",
+"764": "lang-edu",
+"765": "dev-code",
+"766": "image-visual",
+"767": "career-hr",
+"768": "image-visual",
+"769": "image-visual",
+"770": "video-audio",
+"771": "image-visual",
+"772": "writing",
+"773": "lang-edu",
+"774": "dev-code",
+"775": "dev-code",
+"776": "dev-code",
+"777": "career-hr",
+"778": "lang-edu",
+"779": "biz-marketing",
+"780": "ai-prompt",
+"781": "lang-edu",
+"782": "image-visual",
+"783": "image-visual",
+"784": "biz-marketing",
+"785": "dev-code",
+"786": "image-visual",
+"787": "image-visual",
+"788": "image-visual",
+"789": "image-visual",
+"790": "dev-code",
+"791": "writing",
+"792": "image-visual",
+"793": "dev-code",
+"794": "productivity",
+"795": "ai-prompt",
+"796": "image-visual",
+"797": "image-visual",
+"798": "ai-prompt",
+"799": "image-visual",
+"800": "image-visual",
+"801": "image-visual",
+"802": "lang-edu",
+"803": "biz-marketing",
+"804": "image-visual",
+"805": "biz-marketing",
+"806": "ai-prompt",
+"807": "image-visual",
+"808": "image-visual",
+"809": "image-visual",
+"810": "image-visual",
+"811": "roleplay",
+"812": "writing",
+"813": "image-visual",
+"814": "image-visual",
+"815": "image-visual",
+"816": "lang-edu",
+"817": "image-visual",
+"818": "writing",
+"819": "dev-code",
+"820": "ai-prompt",
+"821": "productivity",
+"822": "image-visual",
+"823": "lang-edu",
+"824": "biz-marketing",
+"825": "dev-code",
+"826": "dev-code",
+"827": "image-visual",
+"828": "ai-prompt",
+"829": "dev-code",
+"830": "lang-edu",
+"831": "ai-prompt",
+"832": "image-visual",
+"833": "image-visual",
+"834": "image-visual",
+"835": "image-visual",
+"836": "dev-code",
+"837": "dev-code",
+"838": "dev-code",
+"839": "data",
+"840": "biz-marketing",
+"841": "lang-edu",
+"842": "security",
+"843": "biz-marketing",
+"844": "image-visual",
+"845": "productivity",
+"846": "society",
+"847": "finance",
+"848": "finance",
+"849": "image-visual",
+"850": "image-visual",
+"851": "career-hr",
+"852": "career-hr",
+"853": "dev-code",
+"854": "biz-marketing",
+"855": "career-hr",
+"856": "video-audio",
+"857": "productivity",
+"858": "data",
+"859": "dev-code",
+"860": "image-visual",
+"861": "image-visual",
+"862": "ai-prompt",
+"863": "lang-edu",
+"864": "finance",
+"865": "image-visual",
+"866": "dev-code",
+"867": "dev-code",
+"868": "dev-code",
+"869": "dev-code",
+"870": "health",
+"871": "productivity",
+"872": "writing",
+"873": "productivity",
+"874": "image-visual",
+"875": "ai-prompt",
+"876": "ai-prompt",
+"877": "image-visual",
+"878": "image-visual",
+"879": "image-visual",
+"880": "productivity",
+"881": "lang-edu",
+"882": "career-hr",
+"883": "finance",
+"884": "dev-code",
+"885": "image-visual",
+"886": "image-visual",
+"887": "video-audio",
+"888": "dev-code",
+"889": "ai-prompt",
+"890": "roleplay",
+"891": "roleplay",
+"892": "image-visual",
+"893": "biz-marketing",
+"894": "dev-code",
+"895": "lang-edu",
+"896": "roleplay",
+"897": "image-visual",
+"898": "image-visual",
+"899": "dev-code",
+"900": "image-visual",
+"901": "society",
+"902": "security",
+"903": "dev-code",
+"904": "dev-code",
+"905": "lang-edu",
+"906": "ai-prompt",
+"907": "lang-edu",
+"908": "writing",
+"909": "ai-prompt",
+"910": "dev-code",
+"911": "dev-code",
+"912": "dev-code",
+"913": "biz-marketing",
+"914": "dev-code",
+"915": "dev-code",
+"916": "dev-code",
+"917": "biz-marketing",
+"918": "productivity",
+"919": "biz-marketing",
+"920": "roleplay",
+"921": "dev-code",
+"922": "dev-code",
+"923": "security",
+"924": "image-visual",
+"925": "image-visual",
+"926": "image-visual",
+"927": "lang-edu",
+"928": "writing",
+"929": "image-visual",
+"930": "career-hr",
+"931": "ai-prompt",
+"932": "ai-prompt",
+"933": "ai-prompt",
+"934": "misc",
+"935": "biz-marketing",
+"936": "dev-code",
+"937": "image-visual",
+"938": "image-visual",
+"939": "image-visual",
+"940": "ai-prompt",
+"941": "image-visual",
+"942": "ai-prompt",
+"943": "writing",
+"944": "productivity",
+"945": "productivity",
+"946": "image-visual",
+"947": "dev-code",
+"948": "career-hr",
+"949": "lang-edu",
+"950": "dev-code",
+"951": "dev-code",
+"952": "roleplay",
+"953": "ai-prompt",
+"954": "dev-code",
+"955": "productivity",
+"956": "image-visual",
+"957": "image-visual",
+"958": "writing",
+"959": "lang-edu",
+"960": "image-visual",
+"961": "biz-marketing",
+"962": "career-hr",
+"963": "video-audio",
+"964": "productivity",
+"965": "productivity",
+"966": "image-visual",
+"967": "image-visual",
+"968": "image-visual",
+"969": "image-visual",
+"970": "image-visual",
+"971": "image-visual",
+"972": "roleplay",
+"973": "productivity",
+"974": "image-visual",
+"975": "career-hr",
+"976": "image-visual",
+"977": "image-visual",
+"978": "video-audio",
+"979": "ai-prompt",
+"980": "writing",
+"981": "society",
+"982": "dev-code",
+"983": "image-visual",
+"984": "dev-code",
+"985": "ai-prompt",
+"986": "dev-code",
+"987": "dev-code",
+"988": "image-visual",
+"989": "video-audio",
+"990": "roleplay",
+"991": "dev-code",
+"992": "image-visual",
+"993": "image-visual",
+"994": "image-visual",
+"995": "productivity",
+"996": "biz-marketing",
+"997": "productivity",
+"998": "dev-code",
+"999": "writing",
+"1000": "productivity",
+"1001": "writing",
+"1002": "productivity",
+"1003": "biz-marketing",
+"1004": "video-audio",
+"1005": "image-visual",
+"1006": "video-audio",
+"1007": "image-visual",
+"1008": "dev-code",
+"1009": "productivity",
+"1010": "data",
+"1011": "productivity",
+"1012": "writing",
+"1013": "image-visual",
+"1014": "dev-code",
+"1015": "image-visual",
+"1016": "lang-edu",
+"1017": "image-visual",
+"1018": "video-audio",
+"1019": "image-visual",
+"1020": "image-visual",
+"1021": "image-visual",
+"1022": "lang-edu",
+"1023": "productivity",
+"1024": "dev-code",
+"1025": "image-visual",
+"1026": "productivity",
+"1027": "roleplay",
+"1028": "video-audio",
+"1029": "image-visual",
+"1030": "lang-edu",
+"1031": "dev-code",
+"1032": "image-visual",
+"1033": "image-visual",
+"1034": "image-visual",
+"1035": "finance",
+"1036": "dev-code",
+"1037": "dev-code",
+"1038": "image-visual",
+"1039": "dev-code",
+"1040": "dev-code",
+"1041": "image-visual",
+"1042": "video-audio",
+"1043": "writing",
+"1044": "ai-prompt",
+"1045": "dev-code",
+"1046": "dev-code",
+"1047": "finance",
+"1048": "image-visual",
+"1049": "dev-code",
+"1050": "productivity",
+"1051": "society",
+"1052": "image-visual",
+"1053": "dev-code",
+"1054": "dev-code",
+"1055": "image-visual",
+"1056": "image-visual",
+"1057": "image-visual",
+"1058": "image-visual",
+"1059": "career-hr",
+"1060": "career-hr",
+"1061": "career-hr",
+"1062": "career-hr",
+"1063": "lang-edu",
+"1064": "biz-marketing",
+"1065": "productivity",
+"1066": "biz-marketing",
+"1067": "image-visual",
+"1068": "biz-marketing",
+"1069": "security",
+"1070": "image-visual",
+"1071": "career-hr",
+"1072": "society",
+"1073": "ai-prompt",
+"1074": "image-visual",
+"1075": "image-visual",
+"1076": "lang-edu",
+"1077": "legal",
+"1078": "legal",
+"1079": "image-visual",
+"1080": "dev-code",
+"1081": "image-visual",
+"1082": "legal",
+"1083": "career-hr",
+"1084": "career-hr",
+"1085": "dev-code",
+"1086": "dev-code",
+"1087": "image-visual",
+"1088": "biz-marketing",
+"1089": "image-visual",
+"1090": "ai-prompt",
+"1091": "dev-code",
+"1092": "image-visual",
+"1093": "image-visual",
+"1094": "image-visual",
+"1095": "career-hr",
+"1096": "dev-code",
+"1097": "career-hr",
+"1098": "ai-prompt",
+"1099": "dev-code",
+"1100": "dev-code",
+"1101": "dev-code",
+"1102": "video-audio",
+"1103": "image-visual",
+"1104": "lang-edu",
+"1105": "biz-marketing",
+"1106": "biz-marketing",
+"1107": "ai-prompt",
+"1108": "biz-marketing",
+"1109": "productivity",
+"1110": "video-audio",
+"1111": "productivity",
+"1112": "productivity",
+"1113": "writing",
+"1114": "ai-prompt",
+"1115": "ai-prompt",
+"1116": "lang-edu",
+"1117": "video-audio",
+"1118": "data",
+"1119": "dev-code",
+"1120": "ai-prompt",
+"1121": "image-visual",
+"1122": "image-visual",
+"1123": "dev-code",
+"1124": "productivity",
+"1125": "writing",
+"1126": "dev-code",
+"1127": "ai-prompt",
+"1128": "lang-edu",
+"1129": "lang-edu",
+"1130": "dev-code",
+"1131": "writing",
+"1132": "productivity",
+"1133": "ai-prompt",
+"1134": "image-visual",
+"1135": "image-visual",
+"1136": "ai-prompt",
+"1137": "image-visual",
+"1138": "biz-marketing",
+"1139": "health",
+"1140": "lang-edu",
+"1141": "lang-edu",
+"1142": "productivity",
+"1143": "dev-code",
+"1144": "productivity",
+"1145": "biz-marketing",
+"1146": "ai-prompt",
+"1147": "security",
+"1148": "image-visual",
+"1149": "security",
+"1150": "ai-prompt",
+"1151": "security",
+"1152": "ai-prompt",
+"1153": "image-visual",
+"1154": "dev-code",
+"1155": "video-audio",
+"1156": "dev-code",
+"1157": "image-visual",
+"1158": "dev-code",
+"1159": "ai-prompt",
+"1160": "writing",
+"1161": "image-visual",
+"1162": "image-visual",
+"1163": "image-visual",
+"1164": "image-visual",
+"1165": "dev-code",
+"1166": "lang-edu",
+"1167": "ai-prompt",
+"1168": "finance",
+"1169": "image-visual",
+"1170": "data",
+"1171": "career-hr",
+"1172": "career-hr",
+"1173": "image-visual",
+"1174": "career-hr",
+"1175": "data",
+"1176": "biz-marketing",
+"1177": "security",
+"1178": "writing",
+"1179": "video-audio",
+"1180": "productivity",
+"1181": "image-visual",
+"1182": "image-visual",
+"1183": "image-visual",
+"1184": "security",
+"1185": "career-hr",
+"1186": "video-audio",
+"1187": "video-audio",
+"1188": "dev-code",
+"1189": "video-audio",
+"1190": "biz-marketing",
+"1191": "video-audio",
+"1192": "dev-code",
+"1193": "dev-code",
+"1194": "dev-code",
+"1195": "data",
+"1196": "writing",
+"1197": "dev-code",
+"1198": "image-visual",
+"1199": "finance",
+"1200": "productivity",
+"1201": "finance",
+"1202": "writing",
+"1203": "lang-edu",
+"1204": "lang-edu",
+"1205": "productivity",
+"1206": "video-audio",
+"1207": "image-visual",
+"1208": "image-visual",
+"1209": "image-visual",
+"1210": "dev-code",
+"1211": "career-hr",
+"1212": "career-hr",
+"1213": "productivity",
+"1214": "dev-code",
+"1215": "dev-code",
+"1216": "image-visual",
+"1217": "dev-code",
+"1218": "productivity",
+"1219": "health",
+"1220": "dev-code",
+"1221": "productivity",
+"1222": "dev-code",
+"1223": "dev-code",
+"1224": "health",
+"1225": "video-audio",
+"1226": "video-audio",
+"1227": "health",
+"1228": "video-audio",
+"1229": "image-visual",
+"1230": "image-visual",
+"1231": "image-visual",
+"1232": "video-audio",
+"1233": "ai-prompt",
+"1234": "security",
+"1235": "security",
+"1236": "image-visual",
+"1237": "security",
+"1238": "security",
+"1239": "finance",
+"1240": "image-visual",
+"1241": "image-visual",
+"1242": "image-visual",
+"1243": "dev-code",
+"1244": "biz-marketing",
+"1245": "writing",
+"1246": "dev-code",
+"1247": "lang-edu",
+"1248": "dev-code",
+"1249": "video-audio",
+"1250": "lang-edu",
+"1251": "ai-prompt",
+"1252": "lang-edu",
+"1253": "image-visual",
+"1254": "finance",
+"1255": "dev-code",
+"1256": "image-visual",
+"1257": "lang-edu",
+"1258": "video-audio",
+"1259": "image-visual",
+"1260": "image-visual",
+"1261": "image-visual",
+"1262": "image-visual",
+"1263": "image-visual",
+"1264": "image-visual",
+"1265": "biz-marketing",
+"1266": "productivity",
+"1267": "biz-marketing",
+"1268": "data",
+"1269": "biz-marketing",
+"1270": "security",
+"1271": "image-visual",
+"1272": "dev-code",
+"1273": "writing",
+"1274": "image-visual",
+"1275": "writing",
+"1276": "data",
+"1277": "productivity",
+"1278": "dev-code",
+"1279": "dev-code",
+"1280": "image-visual",
+"1281": "image-visual",
+"1282": "image-visual",
+"1283": "writing",
+"1284": "productivity",
+"1285": "biz-marketing",
+"1286": "productivity",
+"1287": "data",
+"1288": "biz-marketing",
+"1289": "dev-code",
+"1290": "career-hr",
+"1291": "dev-code",
+"1292": "image-visual",
+"1293": "health",
+"1294": "writing",
+"1295": "ai-prompt",
+"1296": "health",
+"1297": "security",
+"1298": "ai-prompt",
+"1299": "lang-edu",
+"1300": "productivity",
+"1301": "ai-prompt",
+"1302": "dev-code",
+"1303": "roleplay",
+"1304": "dev-code",
+"1305": "writing",
+"1306": "career-hr",
+"1307": "dev-code",
+"1308": "lang-edu",
+"1309": "dev-code",
+"1310": "dev-code",
+"1311": "lang-edu",
+"1312": "dev-code",
+"1313": "image-visual",
+"1314": "lang-edu",
+"1315": "image-visual",
+"1316": "dev-code",
+"1317": "dev-code",
+"1318": "biz-marketing",
+"1319": "biz-marketing",
+"1320": "image-visual",
+"1321": "society",
+"1322": "dev-code",
+"1323": "lang-edu",
+"1324": "dev-code",
+"1325": "dev-code",
+"1326": "dev-code",
+"1327": "dev-code",
+"1328": "legal",
+"1329": "dev-code",
+"1330": "biz-marketing",
+"1331": "video-audio",
+"1332": "dev-code",
+"1333": "productivity",
+"1334": "dev-code",
+"1335": "data",
+"1336": "image-visual",
+"1337": "lang-edu",
+"1338": "productivity",
+"1339": "data",
+"1340": "dev-code",
+"1341": "dev-code",
+"1342": "dev-code",
+"1343": "dev-code",
+"1344": "dev-code",
+"1345": "dev-code",
+"1346": "dev-code",
+"1347": "dev-code",
+"1348": "dev-code",
+"1349": "dev-code",
+"1350": "dev-code",
+"1351": "dev-code",
+"1352": "dev-code",
+"1353": "dev-code",
+"1354": "dev-code",
+"1355": "dev-code",
+"1356": "dev-code",
+"1357": "dev-code",
+"1358": "lang-edu",
+"1359": "lang-edu",
+"1360": "career-hr",
+"1361": "security",
+"1362": "dev-code",
+"1363": "dev-code",
+"1364": "health",
+"1365": "image-visual",
+"1366": "video-audio",
+"1367": "lang-edu",
+"1368": "misc",
+"1369": "image-visual",
+"1370": "dev-code",
+"1371": "lang-edu",
+"1372": "ai-prompt",
+"1373": "dev-code",
+"1374": "image-visual",
+"1375": "biz-marketing",
+"1376": "dev-code",
+"1377": "biz-marketing",
+"1378": "lang-edu",
+"1379": "lang-edu",
+"1380": "productivity",
+"1381": "career-hr",
+"1382": "writing",
+"1383": "image-visual",
+"1384": "biz-marketing",
+"1385": "image-visual",
+"1386": "lang-edu",
+"1387": "dev-code",
+"1388": "dev-code",
+"1389": "dev-code",
+"1390": "dev-code",
+"1391": "security",
+"1392": "dev-code",
+"1393": "dev-code",
+"1394": "dev-code",
+"1395": "dev-code",
+"1396": "dev-code",
+"1397": "dev-code",
+"1398": "dev-code",
+"1399": "dev-code",
+"1400": "dev-code",
+"1401": "biz-marketing",
+"1402": "biz-marketing",
+"1403": "dev-code",
+"1404": "legal",
+"1405": "dev-code",
+"1406": "dev-code",
+"1407": "dev-code",
+"1408": "security",
+"1409": "security",
+"1410": "dev-code",
+"1411": "dev-code",
+"1412": "dev-code",
+"1413": "dev-code",
+"1414": "dev-code",
+"1415": "dev-code",
+"1416": "dev-code",
+"1417": "dev-code",
+"1418": "dev-code",
+"1419": "dev-code",
+"1420": "dev-code",
+"1421": "dev-code",
+"1422": "dev-code",
+"1423": "dev-code",
+"1424": "dev-code",
+"1425": "dev-code",
+"1426": "dev-code",
+"1427": "dev-code",
+"1428": "data",
+"1429": "dev-code",
+"1430": "image-visual",
+"1431": "biz-marketing",
+"1432": "dev-code",
+"1433": "dev-code",
+"1434": "image-visual",
+"1435": "dev-code",
+"1436": "dev-code",
+"1437": "dev-code",
+"1438": "dev-code",
+"1439": "dev-code",
+"1440": "dev-code",
+"1441": "dev-code",
+"1442": "dev-code",
+"1443": "dev-code",
+"1444": "biz-marketing",
+"1445": "biz-marketing",
+"1446": "biz-marketing",
+"1447": "biz-marketing",
+"1448": "biz-marketing",
+"1449": "ai-prompt",
+"1450": "finance",
+"1451": "image-visual",
+"1452": "health",
+"1453": "finance",
+"1454": "society",
+"1455": "dev-code",
+"1456": "image-visual",
+"1457": "writing",
+"1458": "dev-code",
+"1459": "image-visual",
+"1460": "video-audio",
+"1461": "productivity",
+"1462": "productivity",
+"1463": "society",
+"1464": "society",
+"1465": "biz-marketing",
+"1466": "finance",
+"1467": "dev-code",
+"1468": "image-visual",
+"1469": "dev-code",
+"1470": "lang-edu",
+"1471": "career-hr",
+"1472": "dev-code",
+"1473": "ai-prompt",
+"1474": "dev-code",
+"1475": "writing",
+"1476": "security",
+"1477": "dev-code",
+"1478": "dev-code",
+"1479": "dev-code",
+"1480": "dev-code",
+"1481": "video-audio",
+"1482": "dev-code",
+"1483": "image-visual",
+"1484": "image-visual",
+"1485": "image-visual",
+"1486": "legal",
+"1487": "dev-code",
+"1488": "society",
+"1489": "society",
+"1490": "data",
+"1491": "lang-edu",
+"1492": "image-visual",
+"1493": "dev-code",
+"1494": "lang-edu",
+"1495": "productivity",
+"1496": "image-visual",
+"1497": "dev-code",
+"1498": "writing",
+"1499": "image-visual",
+"1500": "image-visual",
+"1501": "lang-edu",
+"1502": "society",
+"1503": "image-visual",
+"1504": "dev-code",
+"1505": "career-hr",
+"1506": "ai-prompt",
+"1507": "ai-prompt",
+"1508": "image-visual",
+"1509": "image-visual",
+"1510": "dev-code",
+"1511": "biz-marketing",
+"1512": "video-audio",
+"1513": "writing",
+"1514": "dev-code",
+"1515": "career-hr",
+"1516": "image-visual",
+"1517": "writing",
+"1518": "writing",
+"1519": "dev-code",
+"1520": "image-visual",
+"1521": "dev-code",
+"1522": "finance",
+"1523": "image-visual",
+"1524": "image-visual",
+"1525": "dev-code",
+"1526": "dev-code",
+"1527": "roleplay",
+"1528": "society",
+"1529": "image-visual",
+"1530": "ai-prompt",
+"1531": "security",
+"1532": "image-visual",
+"1533": "image-visual",
+"1534": "image-visual",
+"1535": "image-visual",
+"1536": "image-visual",
+"1537": "image-visual",
+"1538": "image-visual",
+"1539": "image-visual",
+"1540": "image-visual",
+"1541": "video-audio",
+"1542": "biz-marketing",
+"1543": "image-visual",
+"1544": "image-visual",
+"1545": "security",
+"1546": "society",
+"1547": "ai-prompt",
+"1548": "lang-edu",
+"1549": "ai-prompt",
+"1550": "ai-prompt",
+"1551": "productivity",
+"1552": "dev-code",
+"1553": "dev-code",
+"1554": "career-hr",
+"1555": "dev-code",
+"1556": "dev-code",
+"1557": "dev-code",
+"1558": "image-visual",
+"1559": "image-visual",
+"1560": "image-visual",
+"1561": "image-visual",
+"1562": "ai-prompt",
+"1563": "image-visual",
+"1564": "productivity",
+"1565": "productivity",
+"1566": "lang-edu",
+"1567": "ai-prompt",
+"1568": "productivity",
+"1569": "video-audio",
+"1570": "biz-marketing",
+"1571": "biz-marketing",
+"1572": "lang-edu",
+"1573": "dev-code",
+"1574": "dev-code",
+"1575": "lang-edu",
+"1576": "writing",
+"1577": "lang-edu",
+"1578": "legal",
+"1579": "dev-code",
+"1580": "ai-prompt",
+"1581": "finance",
+"1582": "dev-code",
+"1583": "video-audio",
+"1584": "image-visual",
+"1585": "image-visual",
+"1586": "video-audio",
+"1587": "lang-edu",
+"1588": "image-visual",
+"1589": "image-visual",
+"1590": "society",
+"1591": "productivity",
+"1592": "image-visual",
+"1593": "ai-prompt",
+"1594": "dev-code",
+"1595": "image-visual",
+"1596": "dev-code",
+"1597": "dev-code",
+"1598": "dev-code",
+"1599": "dev-code",
+"1600": "dev-code",
+"1601": "dev-code",
+"1602": "dev-code",
+"1603": "dev-code",
+"1604": "dev-code",
+"1605": "finance",
+"1606": "biz-marketing",
+"1607": "productivity",
+"1608": "health",
+"1609": "dev-code",
+"1610": "dev-code",
+"1611": "lang-edu",
+"1612": "lang-edu",
+"1613": "biz-marketing",
+"1614": "image-visual",
+"1615": "image-visual",
+"1616": "image-visual",
+"1617": "image-visual",
+"1618": "video-audio",
+"1619": "video-audio",
+"1620": "ai-prompt",
+"1621": "ai-prompt",
+"1622": "ai-prompt",
+"1623": "dev-code",
+"1624": "dev-code",
+"1625": "image-visual",
+"1626": "image-visual",
+"1627": "finance",
+"1628": "ai-prompt",
+"1629": "finance",
+"1630": "writing",
+"1631": "ai-prompt",
+"1632": "ai-prompt",
+"1633": "ai-prompt",
+"1634": "ai-prompt",
+"1635": "dev-code",
+"1636": "dev-code",
+"1637": "dev-code",
+"1638": "dev-code",
+"1639": "dev-code",
+"1640": "ai-prompt",
+"1641": "ai-prompt",
+"1642": "dev-code",
+"1643": "video-audio",
+"1644": "lang-edu",
+"1645": "ai-prompt",
+"1646": "lang-edu",
+"1647": "dev-code",
+"1648": "lang-edu",
+"1649": "productivity",
+"1650": "lang-edu",
+"1651": "image-visual",
+"1652": "ai-prompt",
+"1653": "image-visual",
+"1654": "misc",
+"1655": "roleplay",
+"1656": "data",
+"1657": "biz-marketing",
+"1658": "ai-prompt",
+"1659": "lang-edu",
+"1660": "lang-edu",
+"1661": "data",
+"1662": "productivity",
+"1663": "lang-edu",
+"1664": "productivity",
+"1665": "biz-marketing",
+"1666": "biz-marketing",
+"1667": "biz-marketing",
+"1668": "biz-marketing",
+"1669": "misc",
+"1670": "video-audio",
+"1671": "video-audio",
+"1672": "society",
+"1673": "ai-prompt",
+"1674": "ai-prompt",
+"1675": "image-visual",
+"1676": "image-visual",
+"1677": "career-hr",
+"1678": "image-visual",
+"1679": "lang-edu",
+"1680": "biz-marketing",
+"1681": "lang-edu",
+"1682": "dev-code",
+"1683": "finance",
+"1684": "career-hr",
+"1685": "finance",
+"1686": "finance",
+"1687": "dev-code",
+"1688": "dev-code",
+"1689": "dev-code",
+"1690": "dev-code",
+"1691": "dev-code",
+"1692": "productivity",
+"1693": "ai-prompt",
+"1694": "video-audio",
+"1695": "image-visual",
+"1696": "biz-marketing",
+"1697": "dev-code",
+"1698": "dev-code",
+"1699": "dev-code",
+"1700": "dev-code",
+"1701": "dev-code",
+"1702": "image-visual",
+"1703": "image-visual",
+"1704": "misc",
+"1705": "lang-edu",
+"1706": "image-visual",
+"1707": "image-visual",
+"1708": "roleplay",
+"1709": "writing",
+"1710": "dev-code",
+"1711": "dev-code",
+"1712": "dev-code",
+"1713": "dev-code",
+"1714": "dev-code",
+"1715": "biz-marketing",
+"1716": "dev-code",
+"1717": "productivity",
+"1718": "dev-code",
+"1719": "dev-code",
+"1720": "dev-code",
+"1721": "dev-code",
+"1722": "dev-code",
+"1723": "dev-code",
+"1724": "dev-code",
+"1725": "biz-marketing",
+"1726": "productivity",
+"1727": "productivity",
+"1728": "image-visual",
+"1729": "image-visual",
+"1730": "legal",
+"1731": "biz-marketing",
+"1732": "career-hr",
+"1733": "dev-code",
+"1734": "career-hr",
+"1735": "biz-marketing",
+"1736": "data",
+"1737": "dev-code",
+"1738": "lang-edu",
+"1739": "biz-marketing",
+"1740": "writing",
+"1741": "image-visual",
+"1742": "image-visual",
+"1743": "lang-edu",
+"1744": "data",
+"1745": "dev-code",
+"1746": "ai-prompt",
+"1747": "lang-edu",
+"1748": "data",
+"1749": "society",
+"1750": "productivity",
+"1751": "lang-edu",
+"1752": "productivity",
+"1753": "image-visual",
+"1754": "lang-edu",
+"1755": "lang-edu",
+"1756": "lang-edu",
+"1757": "image-visual",
+"1758": "productivity",
+"1759": "dev-code",
+"1760": "finance",
+"1761": "biz-marketing",
+"1762": "security",
+"1763": "dev-code",
+"1764": "dev-code",
+"1765": "ai-prompt",
+"1766": "image-visual",
+"1767": "dev-code",
+"1768": "dev-code",
+"1769": "dev-code",
+"1770": "writing",
+"1771": "image-visual",
+"1772": "lang-edu",
+"1773": "security",
+"1774": "career-hr",
+"1775": "biz-marketing",
+"1776": "biz-marketing",
+"1777": "lang-edu",
+"1778": "ai-prompt",
+"1779": "dev-code",
+"1780": "dev-code",
+"1781": "biz-marketing",
+"1782": "productivity",
+"1783": "ai-prompt",
+"1784": "image-visual",
+"1785": "image-visual",
+"1786": "image-visual",
+"1787": "biz-marketing",
+"1788": "data",
+"1789": "biz-marketing",
+"1790": "dev-code",
+"1791": "image-visual",
+"1792": "biz-marketing",
+"1793": "video-audio",
+"1794": "lang-edu",
+"1795": "data",
+"1796": "productivity",
+"1797": "ai-prompt",
+"1798": "image-visual",
+"1799": "ai-prompt",
+"1800": "biz-marketing",
+"1801": "image-visual",
+"1802": "biz-marketing",
+"1803": "video-audio",
+"1804": "dev-code",
+"1805": "image-visual",
+"1806": "productivity",
+"1807": "image-visual",
+"1808": "image-visual",
+"1809": "image-visual",
+"1810": "dev-code",
+"1811": "ai-prompt",
+"1812": "image-visual",
+"1813": "ai-prompt",
+"1814": "image-visual",
+"1815": "productivity",
+"1816": "productivity",
+"1817": "writing",
+"1818": "productivity",
+"1819": "productivity",
+"1820": "biz-marketing",
+"1821": "productivity",
+"1822": "writing",
+"1823": "productivity",
+"1824": "dev-code",
+"1825": "career-hr",
+"1826": "biz-marketing",
+"1827": "productivity",
+"1828": "dev-code",
+"1829": "video-audio",
+"1830": "health",
+"1831": "roleplay",
+"1832": "productivity",
+"1833": "productivity",
+"1834": "lang-edu",
+"1835": "dev-code",
+"1836": "dev-code",
+"1837": "productivity",
+"1838": "ai-prompt",
+"1839": "productivity",
+"1840": "writing",
+"1841": "productivity",
+"1842": "ai-prompt",
+"1843": "video-audio",
+"1844": "data",
+"1845": "biz-marketing",
+"1846": "data",
+"1847": "productivity",
+"1848": "ai-prompt",
+"1849": "writing",
+"1850": "writing",
+"1851": "finance",
+"1852": "writing",
+"1853": "biz-marketing",
+"1854": "writing",
+"1855": "finance",
+"1856": "finance",
+"1857": "lang-edu",
+"1858": "lang-edu",
+"1859": "finance",
+"1860": "writing",
+"1861": "career-hr",
+"1862": "productivity",
+"1863": "roleplay",
+"1864": "ai-prompt",
+"1865": "data",
+"1866": "productivity",
+"1867": "productivity",
+"1868": "writing",
+"1869": "biz-marketing",
+"1870": "society",
+"1871": "lang-edu",
+"1872": "productivity",
+"1873": "data",
+"1874": "lang-edu",
+"1875": "writing",
+"1876": "writing",
+"1877": "finance",
+"1878": "finance",
+"1879": "finance",
+"1880": "finance",
+"1881": "writing",
+"1882": "image-visual",
+"1883": "career-hr",
+"1884": "writing",
+"1885": "finance",
+"1886": "productivity",
+"1887": "dev-code",
+"1888": "productivity",
+"1889": "productivity",
+"1890": "ai-prompt",
+"1891": "ai-prompt",
+"1892": "security",
+"1893": "image-visual",
+"1894": "ai-prompt",
+"1895": "ai-prompt",
+"1896": "ai-prompt",
+"1897": "lang-edu",
+"1898": "ai-prompt",
+"1899": "data",
+"1900": "ai-prompt",
+"1901": "lang-edu",
+"1902": "dev-code",
+"1903": "dev-code",
+"1904": "ai-prompt",
+"1905": "dev-code",
+"1906": "dev-code",
+"1907": "lang-edu",
+"1908": "productivity",
+"1909": "biz-marketing",
+"1910": "ai-prompt",
+"1911": "ai-prompt",
+"1912": "ai-prompt",
+"1913": "lang-edu",
+"1914": "biz-marketing",
+"1915": "dev-code",
+"1916": "ai-prompt",
+"1917": "ai-prompt",
+"1918": "dev-code",
+"1919": "biz-marketing",
+"1920": "image-visual",
+"1921": "ai-prompt",
+"1922": "video-audio",
+"1923": "image-visual",
+"1924": "image-visual",
+"1925": "biz-marketing",
+"1926": "biz-marketing",
+"1927": "lang-edu",
+"1928": "career-hr",
+"1929": "dev-code",
+"1930": "writing",
+"1931": "image-visual",
+"1932": "dev-code",
+"1933": "dev-code",
+"1934": "lang-edu",
+"1935": "ai-prompt",
+"1936": "video-audio",
+"1937": "image-visual",
+"1938": "ai-prompt",
+"1939": "health",
+"1940": "ai-prompt",
+"1941": "image-visual",
+"1942": "image-visual",
+"1943": "image-visual",
+"1944": "productivity",
+"1945": "ai-prompt",
+"1946": "dev-code",
+"1947": "ai-prompt",
+"1948": "dev-code",
+"1949": "writing",
+"1950": "image-visual",
+"1951": "legal",
+"1952": "roleplay",
+"1953": "biz-marketing",
+"1954": "finance",
+"1955": "image-visual",
+"1956": "data",
+"1957": "video-audio",
+"1958": "video-audio",
+"1959": "video-audio",
+"1960": "video-audio",
+"1961": "video-audio",
+"1962": "video-audio",
+"1963": "video-audio",
+"1964": "writing",
+"1965": "image-visual",
+"1966": "ai-prompt",
+"1967": "dev-code",
+"1968": "ai-prompt",
+"1969": "ai-prompt",
+"1970": "career-hr",
+"1971": "productivity",
+"1972": "dev-code",
+"1973": "image-visual",
+"1974": "finance",
+"1975": "roleplay",
+"1976": "lang-edu",
+"1977": "lang-edu",
+"1978": "image-visual",
+"1979": "image-visual",
+"1980": "image-visual",
+"1981": "image-visual",
+"1982": "lang-edu",
+"1983": "image-visual",
+"1984": "image-visual",
+"1985": "image-visual",
+"1986": "image-visual",
+"1987": "image-visual",
+"1988": "image-visual",
+"1989": "image-visual",
+"1990": "image-visual",
+"1991": "image-visual",
+"1992": "ai-prompt",
+"1993": "ai-prompt",
+"1994": "ai-prompt",
+"1995": "dev-code",
+"1996": "dev-code",
+"1997": "productivity",
+"1998": "writing",
+"1999": "dev-code",
+"2000": "productivity",
+"2001": "dev-code",
+"2002": "dev-code",
+"2003": "dev-code",
+"2004": "roleplay",
+"2005": "video-audio",
+"2006": "video-audio",
+"2007": "image-visual",
+"2008": "image-visual",
+"2009": "career-hr",
+"2010": "writing",
+"2011": "writing",
+"2012": "lang-edu",
+"2013": "dev-code",
+"2014": "biz-marketing",
+"2015": "biz-marketing",
+"2016": "writing",
+"2017": "career-hr",
+"2018": "biz-marketing",
+"2019": "ai-prompt",
+"2020": "image-visual",
+"2021": "security",
+"2022": "ai-prompt",
+"2023": "biz-marketing",
+"2024": "dev-code",
+"2025": "health",
+"2026": "career-hr",
+"2027": "ai-prompt",
+"2028": "health",
+"2029": "lang-edu",
+"2030": "lang-edu",
+"2031": "biz-marketing",
+"2032": "dev-code",
+"2033": "ai-prompt",
+"2034": "image-visual",
+"2035": "ai-prompt",
+"2036": "career-hr",
+"2037": "dev-code",
+"2038": "dev-code",
+"2039": "image-visual",
+"2040": "image-visual",
+"2041": "dev-code",
+"2042": "productivity",
+"2043": "lang-edu",
+"2044": "career-hr",
+"2045": "video-audio",
+"2046": "ai-prompt",
+"2047": "data",
+"2048": "lang-edu",
+"2049": "image-visual",
+"2050": "image-visual",
+"2051": "dev-code",
+"2052": "lang-edu",
+"2053": "image-visual",
+"2054": "productivity",
+"2055": "productivity",
+"2056": "dev-code",
+"2057": "dev-code",
+"2058": "dev-code",
+"2059": "dev-code",
+"2060": "dev-code",
+"2061": "image-visual",
+"2062": "biz-marketing",
+"2063": "ai-prompt",
+"2064": "image-visual",
+"2065": "dev-code",
+"2066": "image-visual",
+"2067": "image-visual",
+"2068": "lang-edu",
+"2069": "health",
+"2070": "dev-code",
+"2071": "writing",
+"2072": "biz-marketing",
+"2073": "video-audio",
+"2074": "lang-edu",
+"2075": "image-visual",
+"2076": "image-visual",
+"2077": "ai-prompt",
+"2078": "video-audio",
+"2079": "video-audio",
+"2080": "image-visual",
+"2081": "ai-prompt",
+"2082": "dev-code",
+"2083": "writing",
+"2084": "ai-prompt",
+"2085": "image-visual",
+"2086": "image-visual",
+"2087": "ai-prompt",
+"2088": "dev-code",
+"2089": "dev-code",
+"2090": "image-visual",
+"2091": "biz-marketing",
+"2092": "video-audio",
+"2093": "dev-code",
+"2094": "video-audio",
+"2095": "finance",
+"2096": "writing",
+"2097": "writing",
+"2098": "image-visual",
+"2099": "image-visual",
+"2100": "dev-code",
+"2101": "lang-edu",
+"2102": "society",
+"2103": "dev-code",
+"2104": "ai-prompt",
+"2105": "biz-marketing",
+"2106": "lang-edu",
+"2107": "dev-code",
+"2108": "dev-code",
+"2109": "ai-prompt",
+"2110": "video-audio",
+"2111": "biz-marketing",
+"2112": "biz-marketing",
+"2113": "dev-code",
+"2114": "dev-code",
+"2115": "career-hr",
+"2116": "image-visual",
+"2117": "dev-code",
+"2118": "writing",
+"2119": "image-visual",
+"2120": "dev-code",
+"2121": "image-visual",
+"2122": "video-audio",
+"2123": "image-visual",
+"2124": "image-visual",
+"2125": "biz-marketing",
+"2126": "image-visual",
+"2127": "data",
+"2128": "writing",
+"2129": "dev-code",
+"2130": "image-visual",
+"2131": "image-visual",
+"2132": "image-visual",
+"2133": "image-visual",
+"2134": "image-visual",
+"2135": "image-visual",
+"2136": "image-visual",
+"2137": "image-visual",
+"2138": "image-visual",
+"2139": "image-visual",
+"2140": "image-visual",
+"2141": "image-visual",
+"2142": "image-visual",
+"2143": "image-visual",
+"2144": "image-visual",
+"2145": "image-visual",
+"2146": "image-visual",
+"2147": "image-visual",
+"2148": "image-visual",
+"2149": "lang-edu",
+"2150": "career-hr",
+"2151": "security",
+"2152": "image-visual",
+"2153": "image-visual",
+"2154": "image-visual",
+"2155": "image-visual",
+"2156": "image-visual",
+"2157": "image-visual",
+"2158": "image-visual",
+"2159": "image-visual",
+"2160": "image-visual",
+"2161": "image-visual",
+"2162": "image-visual",
+"2163": "image-visual",
+"2164": "image-visual",
+"2165": "image-visual",
+"2166": "productivity",
+"2167": "image-visual",
+"2168": "image-visual",
+"2169": "ai-prompt",
+"2170": "image-visual",
+"2171": "image-visual",
+"2172": "image-visual",
+"2173": "image-visual",
+"2174": "image-visual",
+"2175": "image-visual",
+"2176": "image-visual",
+"2177": "image-visual",
+"2178": "image-visual",
+"2179": "lang-edu",
+"2180": "misc",
+"2181": "image-visual",
+"2182": "dev-code",
+"2183": "image-visual",
+"2184": "image-visual",
+"2185": "image-visual",
+"2186": "image-visual",
+"2187": "image-visual",
+"2188": "image-visual",
+"2189": "image-visual",
+"2190": "lang-edu",
+"2191": "dev-code",
+"2192": "image-visual",
+"2193": "image-visual",
+"2194": "lang-edu",
+"2195": "video-audio",
+"2196": "biz-marketing",
+"2197": "image-visual",
+"2198": "productivity",
+"2199": "biz-marketing",
+"2200": "image-visual",
+"2201": "image-visual",
+"2202": "image-visual",
+"2203": "image-visual",
+"2204": "image-visual",
+"2205": "image-visual",
+"2206": "image-visual",
+"2207": "image-visual",
+"2208": "dev-code",
+"2209": "image-visual",
+"2210": "image-visual",
+"2211": "image-visual",
+"2212": "image-visual",
+"2213": "biz-marketing",
+"2214": "image-visual",
+"2215": "dev-code",
+"2216": "image-visual",
+"2217": "image-visual",
+"2218": "image-visual",
+"2219": "image-visual",
+"2220": "image-visual",
+"2221": "image-visual",
+"2222": "image-visual",
+"2223": "dev-code",
+"2224": "image-visual",
+"2225": "security",
+"2226": "image-visual",
+"2227": "biz-marketing",
+"2228": "image-visual",
+"2229": "dev-code",
+"2230": "ai-prompt",
+"2231": "dev-code",
+"2232": "dev-code",
+"2233": "image-visual",
+"2234": "image-visual",
+"2235": "image-visual",
+"2236": "roleplay",
+"2237": "image-visual",
+"2238": "dev-code",
+"2239": "image-visual",
+"2240": "video-audio",
+"2241": "image-visual",
+"2242": "health",
+"2243": "image-visual",
+"2244": "image-visual",
+"2245": "image-visual",
+"2246": "biz-marketing",
+"2247": "biz-marketing",
+"2248": "productivity",
+"2249": "dev-code",
+"2250": "image-visual",
+"2251": "image-visual",
+"2252": "image-visual",
+"2253": "career-hr",
+"2254": "finance",
+"2255": "writing",
+"2256": "health",
+"2257": "productivity",
+"2258": "video-audio",
+"2259": "ai-prompt",
+"2260": "dev-code",
+"2261": "dev-code",
+"2262": "biz-marketing",
+"2263": "data",
+"2264": "image-visual",
+"2265": "image-visual",
+"2266": "image-visual",
+"2267": "dev-code",
+"2268": "image-visual",
+"2269": "dev-code",
+"2270": "image-visual",
+"2271": "image-visual",
+"2272": "dev-code",
+"2273": "dev-code",
+"2274": "dev-code",
+"2275": "ai-prompt",
+"2276": "productivity",
+"2277": "dev-code",
+"2278": "image-visual",
+"2279": "image-visual",
+"2280": "image-visual",
+"2281": "image-visual",
+"2282": "writing",
+"2283": "image-visual",
+"2284": "image-visual",
+"2285": "image-visual",
+"2286": "image-visual",
+"2287": "image-visual",
+"2288": "image-visual",
+"2289": "image-visual",
+"2290": "image-visual",
+"2291": "image-visual",
+"2292": "image-visual",
+"2293": "productivity",
+"2294": "career-hr",
+"2295": "image-visual",
+"2296": "image-visual",
+"2297": "writing",
+"2298": "dev-code",
+"2299": "image-visual",
+"2300": "image-visual",
+"2301": "video-audio",
+"2302": "image-visual",
+"2303": "dev-code",
+"2304": "dev-code",
+"2305": "productivity",
+"2306": "finance",
+"2307": "productivity",
+"2308": "image-visual",
+"2309": "image-visual",
+"2310": "image-visual",
+"2311": "data",
+"2312": "dev-code",
+"2313": "lang-edu",
+"2314": "image-visual",
+"2315": "image-visual",
+"2316": "image-visual",
+"2317": "image-visual",
+"2318": "dev-code",
+"2319": "ai-prompt",
+"2320": "ai-prompt",
+"2321": "ai-prompt",
+"2322": "society",
+"2323": "lang-edu",
+"2324": "dev-code",
+"2325": "video-audio",
+"2326": "roleplay",
+"2327": "writing",
+"2328": "writing",
+"2329": "biz-marketing",
+"2330": "lang-edu",
+"2331": "video-audio",
+"2332": "video-audio",
+"2333": "dev-code",
+"2334": "biz-marketing",
+"2335": "ai-prompt",
+"2336": "roleplay",
+"2337": "lang-edu",
+"2338": "ai-prompt",
+"2339": "video-audio",
+"2340": "video-audio",
+"2341": "ai-prompt",
+"2342": "finance",
+"2343": "lang-edu",
+"2344": "image-visual",
+"2345": "ai-prompt",
+"2346": "dev-code",
+"2347": "video-audio",
+"2348": "video-audio",
+"2349": "biz-marketing",
+"2350": "productivity",
+"2351": "productivity",
+"2352": "dev-code",
+"2353": "image-visual",
+"2354": "image-visual",
+"2355": "image-visual",
+"2356": "dev-code",
+"2357": "health",
+"2358": "biz-marketing",
+"2359": "image-visual",
+"2360": "image-visual",
+"2361": "image-visual",
+"2362": "image-visual",
+"2363": "dev-code",
+"2364": "productivity",
+"2365": "health",
+"2366": "legal",
+"2367": "finance",
+"2368": "image-visual",
+"2369": "image-visual",
+"2370": "image-visual",
+"2371": "legal",
+"2372": "dev-code",
+"2373": "productivity",
+"2374": "image-visual",
+"2375": "image-visual",
+"2376": "image-visual",
+"2377": "image-visual",
+"2378": "image-visual",
+"2379": "image-visual",
+"2380": "image-visual",
+"2381": "ai-prompt",
+"2382": "image-visual",
+"2383": "productivity",
+"2384": "productivity",
+"2385": "productivity",
+"2386": "productivity",
+"2387": "image-visual",
+"2388": "image-visual",
+"2389": "image-visual",
+"2390": "image-visual",
+"2391": "image-visual",
+"2392": "image-visual",
+"2393": "video-audio",
+"2394": "finance",
+"2395": "dev-code",
+"2396": "image-visual",
+"2397": "productivity",
+"2398": "productivity",
+"2399": "finance",
+"2400": "dev-code",
+"2401": "image-visual",
+"2402": "image-visual",
+"2403": "image-visual",
+"2404": "image-visual",
+"2405": "image-visual",
+"2406": "image-visual",
+"2407": "biz-marketing",
+"2408": "video-audio",
+"2409": "productivity",
+"2410": "career-hr",
+"2411": "image-visual",
+"2412": "image-visual",
+"2413": "image-visual",
+"2414": "dev-code",
+"2415": "writing",
+"2416": "dev-code",
+"2417": "image-visual",
+"2418": "video-audio",
+"2419": "video-audio",
+"2420": "writing",
+"2421": "ai-prompt",
+"2422": "productivity",
+"2423": "writing",
+"2424": "lang-edu",
+"2425": "image-visual",
+"2426": "image-visual",
+"2427": "image-visual",
+"2428": "image-visual",
+"2429": "image-visual",
+"2430": "image-visual",
+"2431": "dev-code",
+"2432": "dev-code",
+"2433": "writing",
+"2434": "video-audio",
+"2435": "productivity",
+"2436": "legal",
+"2437": "data",
+"2438": "video-audio",
+"2439": "ai-prompt",
+"2440": "image-visual",
+"2441": "ai-prompt",
+"2442": "ai-prompt",
+"2443": "dev-code",
+"2444": "biz-marketing",
+"2445": "dev-code",
+"2446": "society",
+"2447": "finance",
+"2448": "productivity",
+"2449": "image-visual",
+"2450": "image-visual",
+"2451": "image-visual",
+"2452": "image-visual",
+"2453": "image-visual",
+"2454": "image-visual",
+"2455": "dev-code",
+"2456": "productivity",
+"2457": "dev-code",
+"2458": "dev-code",
+"2459": "dev-code",
+"2460": "dev-code",
+"2461": "dev-code",
+"2462": "image-visual",
+"2463": "image-visual",
+"2464": "lang-edu",
+"2465": "image-visual",
+"2466": "dev-code",
+"2467": "productivity",
+"2468": "productivity",
+"2469": "dev-code",
+"2470": "image-visual",
+"2471": "image-visual",
+"2472": "image-visual",
+"2473": "image-visual",
+"2474": "image-visual",
+"2475": "image-visual",
+"2476": "dev-code",
+"2477": "dev-code",
+"2478": "productivity",
+"2479": "dev-code",
+"2480": "dev-code",
+"2481": "dev-code",
+"2482": "ai-prompt",
+"2483": "dev-code",
+"2484": "dev-code",
+"2485": "dev-code",
+"2486": "ai-prompt",
+"2487": "lang-edu",
+"2488": "productivity",
+"2489": "dev-code",
+"2490": "image-visual",
+"2491": "image-visual",
+"2492": "image-visual",
+"2493": "image-visual",
+"2494": "image-visual",
+"2495": "image-visual",
+"2496": "dev-code",
+"2497": "dev-code",
+"2498": "productivity",
+"2499": "dev-code",
+"2500": "dev-code",
+"2501": "dev-code",
+"2502": "ai-prompt",
+"2503": "productivity",
+"2504": "ai-prompt",
+"2505": "image-visual",
+"2506": "productivity",
+"2507": "career-hr",
+"2508": "dev-code",
+"2509": "productivity",
+"2510": "image-visual",
+"2511": "image-visual",
+"2512": "image-visual",
+"2513": "image-visual",
+"2514": "image-visual",
+"2515": "image-visual",
+"2516": "security",
+"2517": "data",
+"2518": "productivity",
+"2519": "dev-code",
+"2520": "dev-code",
+"2521": "dev-code",
+"2522": "ai-prompt",
+"2523": "society",
+"2524": "productivity",
+"2525": "productivity",
+"2526": "biz-marketing",
+"2527": "productivity",
+"2528": "image-visual",
+"2529": "image-visual",
+"2530": "image-visual",
+"2531": "image-visual",
+"2532": "image-visual",
+"2533": "security",
+"2534": "dev-code",
+"2535": "finance",
+"2536": "video-audio",
+"2537": "dev-code",
+"2538": "dev-code",
+"2539": "security",
+"2540": "image-visual",
+"2541": "ai-prompt",
+"2542": "productivity",
+"2543": "productivity",
+"2544": "productivity",
+"2545": "image-visual",
+"2546": "image-visual",
+"2547": "image-visual",
+"2548": "video-audio",
+"2549": "image-visual",
+"2550": "video-audio",
+"2551": "dev-code",
+"2552": "dev-code",
+"2553": "productivity",
+"2554": "dev-code",
+"2555": "dev-code",
+"2556": "dev-code",
+"2557": "video-audio",
+"2558": "image-visual",
+"2559": "dev-code",
+"2560": "lang-edu",
+"2561": "ai-prompt",
+"2562": "productivity",
+"2563": "productivity",
+"2564": "health",
+"2565": "productivity",
+"2566": "image-visual",
+"2567": "image-visual",
+"2568": "image-visual",
+"2569": "video-audio",
+"2570": "image-visual",
+"2571": "video-audio",
+"2572": "dev-code",
+"2573": "dev-code",
+"2574": "productivity",
+"2575": "ai-prompt",
+"2576": "dev-code",
+"2577": "dev-code",
+"2578": "dev-code",
+"2579": "writing",
+"2580": "ai-prompt",
+"2581": "health",
+"2582": "productivity",
+"2583": "career-hr",
+"2584": "image-visual",
+"2585": "image-visual",
+"2586": "image-visual",
+"2587": "video-audio",
+"2588": "image-visual",
+"2589": "video-audio",
+"2590": "dev-code",
+"2591": "dev-code",
+"2592": "productivity",
+"2593": "dev-code",
+"2594": "dev-code",
+"2595": "dev-code",
+"2596": "image-visual",
+"2597": "lang-edu",
+"2598": "lang-edu",
+"2599": "image-visual",
+"2600": "video-audio",
+"2601": "video-audio",
+"2602": "video-audio",
+"2603": "lang-edu",
+"2604": "image-visual",
+"2605": "productivity",
+"2606": "health",
+"2607": "productivity",
+"2608": "image-visual",
+"2609": "image-visual",
+"2610": "image-visual",
+"2611": "video-audio",
+"2612": "image-visual",
+"2613": "video-audio",
+"2614": "dev-code",
+"2615": "dev-code",
+"2616": "biz-marketing",
+"2617": "dev-code",
+"2618": "data",
+"2619": "dev-code",
+"2620": "dev-code",
+"2621": "image-visual",
+"2622": "image-visual",
+"2623": "productivity",
+"2624": "productivity",
+"2625": "productivity",
+"2626": "image-visual",
+"2627": "image-visual",
+"2628": "image-visual",
+"2629": "video-audio",
+"2630": "image-visual",
+"2631": "video-audio",
+"2632": "dev-code",
+"2633": "security",
+"2634": "image-visual",
+"2635": "productivity",
+"2636": "dev-code",
+"2637": "ai-prompt",
+"2638": "dev-code",
+"2639": "image-visual",
+"2640": "society",
+"2641": "productivity",
+"2642": "productivity",
+"2643": "image-visual",
+"2644": "image-visual",
+"2645": "image-visual",
+"2646": "video-audio",
+"2647": "image-visual",
+"2648": "video-audio",
+"2649": "security",
+"2650": "productivity",
+"2651": "lang-edu",
+"2652": "dev-code",
+"2653": "dev-code",
+"2654": "data",
+"2655": "lang-edu",
+"2656": "video-audio",
+"2657": "image-visual",
+"2658": "video-audio",
+"2659": "productivity",
+"2660": "security",
+"2661": "finance",
+"2662": "productivity",
+"2663": "productivity",
+"2664": "productivity",
+"2665": "image-visual",
+"2666": "image-visual",
+"2667": "image-visual",
+"2668": "image-visual",
+"2669": "video-audio",
+"2670": "video-audio",
+"2671": "dev-code",
+"2672": "productivity",
+"2673": "dev-code",
+"2674": "dev-code",
+"2675": "dev-code",
+"2676": "dev-code",
+"2677": "ai-prompt",
+"2678": "ai-prompt",
+"2679": "video-audio",
+"2680": "video-audio",
+"2681": "image-visual",
+"2682": "roleplay",
+"2683": "video-audio",
+"2684": "image-visual",
+"2685": "data",
+"2686": "dev-code",
+"2687": "image-visual",
+"2688": "security",
+"2689": "video-audio",
+"2690": "dev-code",
+"2691": "lang-edu",
+"2692": "productivity",
+"2693": "productivity",
+"2694": "image-visual",
+"2695": "image-visual",
+"2696": "image-visual",
+"2697": "video-audio",
+"2698": "image-visual",
+"2699": "video-audio",
+"2700": "dev-code",
+"2701": "data",
+"2702": "productivity",
+"2703": "dev-code",
+"2704": "dev-code",
+"2705": "dev-code",
+"2706": "video-audio",
+"2707": "video-audio",
+"2708": "video-audio",
+"2709": "biz-marketing",
+"2710": "dev-code",
+"2711": "dev-code",
+"2712": "dev-code",
+"2713": "dev-code",
+"2714": "data",
+"2715": "data",
+"2716": "dev-code",
+"2717": "data",
+"2718": "lang-edu",
+"2719": "data",
+"2720": "data",
+"2721": "productivity",
+"2722": "productivity",
+"2723": "career-hr",
+"2724": "productivity",
+"2725": "image-visual",
+"2726": "image-visual",
+"2727": "image-visual",
+"2728": "video-audio",
+"2729": "image-visual",
+"2730": "video-audio",
+"2731": "dev-code",
+"2732": "dev-code",
+"2733": "productivity",
+"2734": "security",
+"2735": "dev-code",
+"2736": "dev-code",
+"2737": "video-audio",
+"2738": "image-visual",
+"2739": "video-audio",
+"2740": "dev-code",
+"2741": "dev-code",
+"2742": "dev-code",
+"2743": "dev-code",
+"2744": "dev-code",
+"2745": "dev-code",
+"2746": "image-visual",
+"2747": "writing",
+"2748": "biz-marketing",
+"2749": "dev-code",
+"2750": "dev-code",
+"2751": "productivity",
+"2752": "productivity",
+"2753": "productivity",
+"2754": "image-visual",
+"2755": "image-visual",
+"2756": "image-visual",
+"2757": "video-audio",
+"2758": "image-visual",
+"2759": "video-audio",
+"2760": "dev-code",
+"2761": "productivity",
+"2762": "productivity",
+"2763": "dev-code",
+"2764": "dev-code",
+"2765": "dev-code",
+"2766": "video-audio",
+"2767": "image-visual",
+"2768": "video-audio",
+"2769": "biz-marketing",
+"2770": "image-visual",
+"2771": "lang-edu",
+"2772": "writing",
+"2773": "lang-edu",
+"2774": "productivity",
+"2775": "productivity",
+"2776": "image-visual",
+"2777": "image-visual",
+"2778": "image-visual",
+"2779": "video-audio",
+"2780": "image-visual",
+"2781": "video-audio",
+"2782": "security",
+"2783": "biz-marketing",
+"2784": "productivity",
+"2785": "dev-code",
+"2786": "dev-code",
+"2787": "dev-code",
+"2788": "video-audio",
+"2789": "roleplay",
+"2790": "video-audio",
+"2791": "image-visual",
+"2792": "image-visual",
+"2793": "image-visual",
+"2794": "image-visual",
+"2795": "productivity",
+"2796": "finance",
+"2797": "productivity",
+"2798": "image-visual",
+"2799": "image-visual",
+"2800": "image-visual",
+"2801": "video-audio",
+"2802": "image-visual",
+"2803": "video-audio",
+"2804": "security",
+"2805": "dev-code",
+"2806": "finance",
+"2807": "dev-code",
+"2808": "dev-code",
+"2809": "dev-code",
+"2810": "dev-code",
+"2811": "image-visual",
+"2812": "video-audio",
+"2813": "dev-code",
+"2814": "career-hr",
+"2815": "ai-prompt",
+"2816": "ai-prompt",
+"2817": "productivity",
+"2818": "productivity",
+"2819": "ai-prompt",
+"2820": "dev-code",
+"2821": "biz-marketing",
+"2822": "productivity",
+"2823": "productivity",
+"2824": "productivity",
+"2825": "image-visual",
+"2826": "image-visual",
+"2827": "image-visual",
+"2828": "video-audio",
+"2829": "image-visual",
+"2830": "video-audio",
+"2831": "dev-code",
+"2832": "dev-code",
+"2833": "productivity",
+"2834": "dev-code",
+"2835": "dev-code",
+"2836": "dev-code",
+"2837": "image-visual",
+"2838": "image-visual",
+"2839": "biz-marketing",
+"2840": "misc",
+"2841": "lang-edu",
+"2842": "productivity",
+"2843": "productivity",
+"2844": "image-visual",
+"2845": "image-visual",
+"2846": "image-visual",
+"2847": "video-audio",
+"2848": "image-visual",
+"2849": "video-audio",
+"2850": "dev-code",
+"2851": "finance",
+"2852": "lang-edu",
+"2853": "dev-code",
+"2854": "dev-code",
+"2855": "dev-code",
+"2856": "lang-edu",
+"2857": "image-visual",
+"2858": "lang-edu",
+"2859": "productivity",
+"2860": "productivity",
+"2861": "image-visual",
+"2862": "image-visual",
+"2863": "image-visual",
+"2864": "video-audio",
+"2865": "image-visual",
+"2866": "video-audio",
+"2867": "dev-code",
+"2868": "finance",
+"2869": "productivity",
+"2870": "dev-code",
+"2871": "dev-code",
+"2872": "dev-code",
+"2873": "dev-code",
+"2874": "video-audio",
+"2875": "image-visual",
+"2876": "lang-edu",
+"2877": "productivity",
+"2878": "productivity",
+"2879": "image-visual",
+"2880": "image-visual",
+"2881": "image-visual",
+"2882": "video-audio",
+"2883": "image-visual",
+"2884": "video-audio",
+"2885": "security",
+"2886": "dev-code",
+"2887": "productivity",
+"2888": "dev-code",
+"2889": "dev-code",
+"2890": "data",
+"2891": "writing",
+"2892": "image-visual",
+"2893": "image-visual",
+"2894": "video-audio",
+"2895": "security",
+"2896": "lang-edu",
+"2897": "productivity",
+"2898": "productivity",
+"2899": "image-visual",
+"2900": "image-visual",
+"2901": "image-visual",
+"2902": "video-audio",
+"2903": "image-visual",
+"2904": "video-audio",
+"2905": "dev-code",
+"2906": "biz-marketing",
+"2907": "dev-code",
+"2908": "dev-code",
+"2909": "dev-code",
+"2910": "image-visual",
+"2911": "image-visual",
+"2912": "video-audio",
+"2913": "ai-prompt",
+"2914": "dev-code",
+"2915": "dev-code",
+"2916": "dev-code",
+"2917": "ai-prompt",
+"2918": "image-visual",
+"2919": "video-audio",
+"2920": "image-visual",
+"2921": "biz-marketing",
+"2922": "ai-prompt",
+"2923": "dev-code",
+"2924": "video-audio",
+"2925": "image-visual",
+"2926": "lang-edu",
+"2927": "productivity",
+"2928": "productivity",
+"2929": "image-visual",
+"2930": "image-visual",
+"2931": "image-visual",
+"2932": "image-visual",
+"2933": "video-audio",
+"2934": "image-visual",
+"2935": "video-audio",
+"2936": "dev-code",
+"2937": "data",
+"2938": "dev-code",
+"2939": "image-visual",
+"2940": "video-audio",
+"2941": "ai-prompt",
+"2942": "data",
+"2943": "ai-prompt",
+"2944": "dev-code",
+"2945": "security",
+"2946": "dev-code",
+"2947": "video-audio",
+"2948": "video-audio",
+"2949": "image-visual",
+"2950": "career-hr",
+"2951": "biz-marketing",
+"2952": "biz-marketing",
+"2953": "video-audio",
+"2954": "biz-marketing",
+"2955": "finance"
+},
+"decisions": {
+"13": [
+"deep",
+"roleplay",
+"writing",
+"writing",
+"产出解说文案而非虚构角色互动"
+],
+"14": [
+"deep",
+"roleplay",
+"writing",
+"writing",
+"产出单口喜剧表演稿而非虚构角色互动"
+],
+"17": [
+"deep",
+"society",
+"writing",
+"writing",
+"产出正反辩论论述文而非社会议题研究"
+],
+"18": [
+"deep",
+"society",
+"lang-edu",
+"lang-edu",
+"产出辩论训练方案而非社会议题内容"
+],
+"19": [
+"deep",
+"writing",
+"video-audio",
+"video-audio",
+"交付物是影视剧本而非普通文章"
+],
+"21": [
+"adopt",
+"video-audio",
+"writing",
+"writing",
+"H"
+],
+"24": [
+"deep",
+"video-audio",
+"writing",
+"video-audio",
+"产出说唱歌词与节拍而非纯文字作品"
+],
+"25": [
+"adopt",
+"productivity",
+"writing",
+"writing",
+"H"
+],
+"34": [
+"adopt",
+"roleplay",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"35": [
+"deep",
+"writing",
+"society",
+"writing",
+"产出时事观点文章而非社会议题研究"
+],
+"41": [
+"adopt",
+"finance",
+"productivity",
+"productivity",
+"H"
+],
+"44": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"产出建站技术方案而非生活效率建议"
+],
+"49": [
+"review",
+"image-visual",
+"data",
+"productivity",
+"H"
+],
+"53": [
+"deep",
+"misc",
+"productivity",
+"productivity",
+"产出茶叶品鉴建议属生活实用非杂项"
+],
+"54": [
+"adopt",
+"roleplay",
+"productivity",
+"productivity",
+"H"
+],
+"55": [
+"adopt",
+"society",
+"productivity",
+"productivity",
+"H"
+],
+"57": [
+"adopt",
+"dev-code",
+"productivity",
+"productivity",
+"H"
+],
+"58": [
+"deep",
+"productivity",
+"writing",
+"productivity",
+"产出日常决策建议而非文学创作"
+],
+"60": [
+"deep",
+"roleplay",
+"ai-prompt",
+"ai-prompt",
+"本质是AI越狱机制实验而非虚构角色互动"
+],
+"68": [
+"deep",
+"writing",
+"biz-marketing",
+"biz-marketing",
+"产出品牌域名候选而非文字创作"
+],
+"69": [
+"deep",
+"roleplay",
+"writing",
+"writing",
+"产出产品评测文章而非虚构角色互动"
+],
+"70": [
+"deep",
+"dev-code",
+"data",
+"dev-code",
+"产出软件包生态评估而非通用数据统计"
+],
+"72": [
+"adopt",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"H"
+],
+"73": [
+"deep",
+"writing",
+"roleplay",
+"writing",
+"产出疯话台词素材而非虚构角色互动"
+],
+"75": [
+"deep",
+"writing",
+"lang-edu",
+"lang-edu",
+"产出谬误辨析讲解而非文章写作"
+],
+"76": [
+"adopt",
+"society",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"77": [
+"adopt",
+"roleplay",
+"productivity",
+"productivity",
+"H"
+],
+"79": [
+"adopt",
+"society",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"82": [
+"adopt",
+"roleplay",
+"health",
+"health",
+"H"
+],
+"84": [
+"deep",
+"society",
+"writing",
+"writing",
+"产出短视频文案而非军事议题分析"
+],
+"85": [
+"deep",
+"video-audio",
+"society",
+"lang-edu",
+"产出发音训练方案而非公共演讲正文"
+],
+"90": [
+"deep",
+"dev-code",
+"roleplay",
+"misc",
+"产出星盘塔罗解读而非角色剧情互动"
+],
+"91": [
+"adopt",
+"video-audio",
+"writing",
+"writing",
+"H"
+],
+"94": [
+"deep",
+"dev-code",
+"society",
+"society",
+"产出艺术展览策划而非网站开发代码"
+],
+"96": [
+"deep",
+"roleplay",
+"productivity",
+"productivity",
+"产出妆容护肤方案而非虚构角色互动"
+],
+"101": [
+"adopt",
+"writing",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"102": [
+"adopt",
+"roleplay",
+"productivity",
+"productivity",
+"H"
+],
+"103": [
+"deep",
+"productivity",
+"writing",
+"writing",
+"产出餐厅评论文章而非生活实用建议"
+],
+"105": [
+"adopt",
+"roleplay",
+"productivity",
+"productivity",
+"H"
+],
+"107": [
+"adopt",
+"roleplay",
+"productivity",
+"productivity",
+"H"
+],
+"109": [
+"adopt",
+"lang-edu",
+"writing",
+"writing",
+"H"
+],
+"111": [
+"deep",
+"roleplay",
+"dev-code",
+"dev-code",
+"产出IT排障方案而非虚构角色互动"
+],
+"113": [
+"adopt",
+"ai-prompt",
+"image-visual",
+"image-visual",
+"H"
+],
+"115": [
+"deep",
+"writing",
+"data",
+"data",
+"产出算式计算结果而非文字写作"
+],
+"117": [
+"deep",
+"roleplay",
+"productivity",
+"productivity",
+"产出时代游览推荐清单而非历史研究"
+],
+"124": [
+"adopt",
+"writing",
+"health",
+"health",
+"H"
+],
+"130": [
+"deep",
+"writing",
+"ai-prompt",
+"ai-prompt",
+"产出浏览器交互协议模拟而非文本创作"
+],
+"133": [
+"deep",
+"legal",
+"dev-code",
+"legal",
+"产出无障碍合规审计结论而非网站开发"
+],
+"134": [
+"deep",
+"writing",
+"dev-code",
+"dev-code",
+"产出搜索引擎模拟指令而非文本写作"
+],
+"141": [
+"deep",
+"roleplay",
+"biz-marketing",
+"roleplay",
+"产出虚构CEO危机决策而非营销物料"
+],
+"142": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"143": [
+"adopt",
+"video-audio",
+"health",
+"health",
+"H"
+],
+"146": [
+"deep",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"产出产品开发需求文档而非营销方案"
+],
+"147": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"产出PRD技术规格文档而非日程任务管理"
+],
+"148": [
+"adopt",
+"writing",
+"roleplay",
+"roleplay",
+"H"
+],
+"150": [
+"deep",
+"video-audio",
+"productivity",
+"video-audio",
+"产出音乐歌单内容而非生活效率工具"
+],
+"152": [
+"adopt",
+"dev-code",
+"career-hr",
+"career-hr",
+"H"
+],
+"156": [
+"deep",
+"society",
+"roleplay",
+"roleplay",
+"产出佛陀角色说法对话而非宗教论述"
+],
+"157": [
+"deep",
+"lang-edu",
+"society",
+"society",
+"产出宗教生活指导而非语言教学"
+],
+"158": [
+"deep",
+"dev-code",
+"data",
+"data",
+"产出化学反应方程推演而非代码开发"
+],
+"159": [
+"deep",
+"writing",
+"roleplay",
+"roleplay",
+"产出朋友陪伴对话而非书面文章"
+],
+"163": [
+"adopt",
+"productivity",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"164": [
+"adopt",
+"roleplay",
+"writing",
+"writing",
+"H"
+],
+"168": [
+"adopt",
+"video-audio",
+"roleplay",
+"roleplay",
+"H"
+],
+"170": [
+"deep",
+"society",
+"misc",
+"data",
+"建筑专家身份声明属工程领域非文化"
+],
+"171": [
+"deep",
+"ai-prompt",
+"lang-edu",
+"lang-edu",
+"产出论文研读讲解而非提示词设计"
+],
+"174": [
+"adopt",
+"video-audio",
+"writing",
+"writing",
+"H"
+],
+"178": [
+"deep",
+"dev-code",
+"lang-edu",
+"lang-edu",
+"产出苏格拉底式解题引导而非代码"
+],
+"180": [
+"revert",
+"lang-edu",
+"dev-code",
+"lang-edu",
+"H"
+],
+"186": [
+"adopt",
+"dev-code",
+"data",
+"data",
+"H"
+],
+"189": [
+"adopt",
+"writing",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"190": [
+"deep",
+"ai-prompt",
+"biz-marketing",
+"productivity",
+"产出想法梳理反馈而非提示词设计"
+],
+"191": [
+"deep",
+"dev-code",
+"writing",
+"writing",
+"产出通俗改写与类比而非编程代码"
+],
+"194": [
+"adopt",
+"biz-marketing",
+"roleplay",
+"roleplay",
+"H"
+],
+"199": [
+"adopt",
+"productivity",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"201": [
+"deep",
+"writing",
+"ai-prompt",
+"ai-prompt",
+"产出布尔式回答控制而非文字写作"
+],
+"204": [
+"deep",
+"lang-edu",
+"writing",
+"writing",
+"产出洗稿式改写句子而非语言练习"
+],
+"206": [
+"deep",
+"dev-code",
+"productivity",
+"productivity",
+"产出设备故障排查步骤而非代码开发"
+],
+"207": [
+"deep",
+"productivity",
+"health",
+"health",
+"产出饮食体质影响判定而非生活食谱"
+],
+"217": [
+"adopt",
+"ai-prompt",
+"data",
+"data",
+"H"
+],
+"218": [
+"adopt",
+"roleplay",
+"writing",
+"writing",
+"H"
+],
+"220": [
+"deep",
+"dev-code",
+"biz-marketing",
+"biz-marketing",
+"产出赞助预算说明文案而非代码开发"
+],
+"221": [
+"deep",
+"misc",
+"biz-marketing",
+"biz-marketing",
+"产出赞助者致谢版面而非难以归类的杂项"
+],
+"222": [
+"deep",
+"writing",
+"biz-marketing",
+"biz-marketing",
+"产出募资说服文案而非普通写作"
+],
+"223": [
+"deep",
+"writing",
+"biz-marketing",
+"biz-marketing",
+"产出赞助募资故事而非文学写作"
+],
+"224": [
+"deep",
+"misc",
+"biz-marketing",
+"biz-marketing",
+"产出赞助通报模板而非无类杂项"
+],
+"225": [
+"deep",
+"writing",
+"biz-marketing",
+"biz-marketing",
+"产出用户证言社会证明而非文学写作"
+],
+"226": [
+"deep",
+"writing",
+"biz-marketing",
+"biz-marketing",
+"产出募资号召公告而非普通文章"
+],
+"227": [
+"deep",
+"dev-code",
+"biz-marketing",
+"biz-marketing",
+"产出赞助者简介文案而非代码开发"
+],
+"228": [
+"deep",
+"dev-code",
+"biz-marketing",
+"biz-marketing",
+"产出赞助说服文案而非代码开发"
+],
+"230": [
+"deep",
+"misc",
+"biz-marketing",
+"biz-marketing",
+"产出赞助回馈点子而非无类杂项"
+],
+"232": [
+"deep",
+"data",
+"biz-marketing",
+"biz-marketing",
+"产出募资影响力展示而非数据统计"
+],
+"233": [
+"adopt",
+"writing",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"234": [
+"deep",
+"lang-edu",
+"biz-marketing",
+"biz-marketing",
+"产出赞助档位定价而非教育内容"
+],
+"236": [
+"deep",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"产出赞助页项目推介而非效率工具"
+],
+"237": [
+"deep",
+"society",
+"biz-marketing",
+"biz-marketing",
+"产出赞助者运营点子而非社会议题"
+],
+"238": [
+"deep",
+"writing",
+"biz-marketing",
+"biz-marketing",
+"产出募资愿景文案而非普通写作"
+],
+"239": [
+"deep",
+"writing",
+"biz-marketing",
+"biz-marketing",
+"产出赞助导向仓库推介文案，非中性写作"
+],
+"240": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"241": [
+"adopt",
+"lang-edu",
+"dev-code",
+"dev-code",
+"H"
+],
+"242": [
+"adopt",
+"writing",
+"dev-code",
+"dev-code",
+"H"
+],
+"243": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"244": [
+"adopt",
+"security",
+"dev-code",
+"dev-code",
+"H"
+],
+"245": [
+"adopt",
+"video-audio",
+"dev-code",
+"dev-code",
+"H"
+],
+"246": [
+"adopt",
+"society",
+"dev-code",
+"dev-code",
+"H"
+],
+"247": [
+"adopt",
+"finance",
+"dev-code",
+"dev-code",
+"H"
+],
+"248": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"249": [
+"adopt",
+"finance",
+"dev-code",
+"dev-code",
+"H"
+],
+"250": [
+"adopt",
+"data",
+"dev-code",
+"dev-code",
+"H"
+],
+"251": [
+"adopt",
+"security",
+"dev-code",
+"dev-code",
+"H"
+],
+"252": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"253": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"254": [
+"adopt",
+"lang-edu",
+"dev-code",
+"dev-code",
+"H"
+],
+"255": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"256": [
+"adopt",
+"writing",
+"dev-code",
+"dev-code",
+"H"
+],
+"257": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"258": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"259": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"261": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"262": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"263": [
+"adopt",
+"data",
+"dev-code",
+"dev-code",
+"H"
+],
+"264": [
+"adopt",
+"video-audio",
+"dev-code",
+"dev-code",
+"H"
+],
+"265": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"267": [
+"adopt",
+"writing",
+"dev-code",
+"dev-code",
+"H"
+],
+"268": [
+"adopt",
+"legal",
+"dev-code",
+"dev-code",
+"H"
+],
+"269": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"270": [
+"adopt",
+"data",
+"dev-code",
+"dev-code",
+"H"
+],
+"271": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"272": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"273": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"274": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"275": [
+"adopt",
+"data",
+"dev-code",
+"dev-code",
+"H"
+],
+"277": [
+"adopt",
+"roleplay",
+"image-visual",
+"image-visual",
+"H"
+],
+"279": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"产出网站架构与组件设计方案，非效率工具"
+],
+"287": [
+"deep",
+"writing",
+"lang-edu",
+"lang-edu",
+"跨学科关联分析属学术研究辅助，非通用写作"
+],
+"290": [
+"revert",
+"dev-code",
+"data",
+"dev-code",
+"H"
+],
+"291": [
+"adopt",
+"video-audio",
+"image-visual",
+"image-visual",
+"H"
+],
+"293": [
+"adopt",
+"biz-marketing",
+"image-visual",
+"image-visual",
+"H"
+],
+"295": [
+"deep",
+"data",
+"image-visual",
+"image-visual",
+"交付热力图叠加图像，非数据分析报告"
+],
+"301": [
+"deep",
+"misc",
+"ai-prompt",
+"ai-prompt",
+"设定模型人格行为的提示词片段，非不可归类"
+],
+"302": [
+"adopt",
+"productivity",
+"roleplay",
+"roleplay",
+"H"
+],
+"307": [
+"adopt",
+"society",
+"image-visual",
+"image-visual",
+"H"
+],
+"308": [
+"adopt",
+"society",
+"image-visual",
+"image-visual",
+"H"
+],
+"317": [
+"adopt",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"321": [
+"adopt",
+"lang-edu",
+"image-visual",
+"image-visual",
+"H"
+],
+"322": [
+"adopt",
+"dev-code",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"323": [
+"deep",
+"dev-code",
+"data",
+"data",
+"交付指标分析报告与图表，非代码开发"
+],
+"324": [
+"adopt",
+"ai-prompt",
+"productivity",
+"productivity",
+"H"
+],
+"325": [
+"adopt",
+"ai-prompt",
+"career-hr",
+"career-hr",
+"H"
+],
+"331": [
+"adopt",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"H"
+],
+"333": [
+"deep",
+"roleplay",
+"biz-marketing",
+"biz-marketing",
+"产出游戏商店宣传简介，非虚构角色扮演"
+],
+"336": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"产出定价卡片组件代码，非效率工具"
+],
+"338": [
+"deep",
+"biz-marketing",
+"finance",
+"finance",
+"产出MRR营收财务报表，非营销推广物"
+],
+"345": [
+"deep",
+"productivity",
+"writing",
+"writing",
+"逐页修正内容错误并出报告，属写作质检"
+],
+"346": [
+"deep",
+"roleplay",
+"dev-code",
+"dev-code",
+"产出网络配置与排障方案，非虚构扮演"
+],
+"347": [
+"deep",
+"roleplay",
+"lang-edu",
+"writing",
+"产出译文与情报简报，属翻译写作非教学"
+],
+"350": [
+"deep",
+"ai-prompt",
+"biz-marketing",
+"ai-prompt",
+"定义客服机器人行为规则的系统提示词，非营销文案"
+],
+"353": [
+"deep",
+"image-visual",
+"writing",
+"writing",
+"输出清理后的纯文本，非图像生成"
+],
+"357": [
+"adopt",
+"ai-prompt",
+"security",
+"security",
+"H"
+],
+"358": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"359": [
+"deep",
+"society",
+"dev-code",
+"dev-code",
+"虚拟化方案技术选型评估，非社会文化议题"
+],
+"360": [
+"deep",
+"society",
+"dev-code",
+"dev-code",
+"对比虚拟化技术方案选型，非社会文化议题"
+],
+"365": [
+"deep",
+"video-audio",
+"biz-marketing",
+"biz-marketing",
+"分析爆款要素优化内容策略，非视频制作"
+],
+"367": [
+"deep",
+"biz-marketing",
+"image-visual",
+"image-visual",
+"交付平台适配的营销视觉方案，非纯营销策略"
+],
+"369": [
+"adopt",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"H"
+],
+"370": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"371": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"375": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"扫描仓库文件并更新项目文档，属开发工作流"
+],
+"377": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"380": [
+"adopt",
+"roleplay",
+"image-visual",
+"image-visual",
+"H"
+],
+"383": [
+"adopt",
+"biz-marketing",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"384": [
+"deep",
+"image-visual",
+"biz-marketing",
+"biz-marketing",
+"产出产品卖点清单供营销文案，非生成图像"
+],
+"386": [
+"deep",
+"writing",
+"health",
+"writing",
+"产出会员运营总结文案，非医疗诊断建议"
+],
+"388": [
+"deep",
+"ai-prompt",
+"biz-marketing",
+"productivity",
+"制定内容生产协作流程规范，属效率管理非提示词"
+],
+"389": [
+"adopt",
+"lang-edu",
+"writing",
+"writing",
+"H"
+],
+"394": [
+"deep",
+"roleplay",
+"image-visual",
+"dev-code",
+"评审截图提改进建议，属前端视角非视觉创作"
+],
+"398": [
+"adopt",
+"dev-code",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"406": [
+"deep",
+"society",
+"video-audio",
+"video-audio",
+"交付纪录片脚本与访谈设计，属影视制作"
+],
+"410": [
+"adopt",
+"roleplay",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"411": [
+"adopt",
+"data",
+"finance",
+"finance",
+"H"
+],
+"413": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"414": [
+"adopt",
+"writing",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"423": [
+"adopt",
+"lang-edu",
+"dev-code",
+"dev-code",
+"H"
+],
+"425": [
+"adopt",
+"writing",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"429": [
+"deep",
+"lang-edu",
+"ai-prompt",
+"ai-prompt",
+"定义多智能体对抗协议提示词，非学术教育"
+],
+"432": [
+"deep",
+"roleplay",
+"dev-code",
+"dev-code",
+"产出PRD需求规格文档，属技术规格非虚构扮演"
+],
+"435": [
+"adopt",
+"productivity",
+"society",
+"society",
+"H"
+],
+"436": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"437": [
+"deep",
+"society",
+"ai-prompt",
+"ai-prompt",
+"定义四代理对抗协议元提示词，非社会议题分析"
+],
+"447": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"450": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"455": [
+"deep",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"落地页设计含前端实现，属网站开发非品牌营销"
+],
+"464": [
+"adopt",
+"roleplay",
+"finance",
+"finance",
+"H"
+],
+"470": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"交付可渲染HTML页面模板，属代码非行程规划"
+],
+"473": [
+"deep",
+"writing",
+"productivity",
+"productivity",
+"产出可直接发送的专业邮件，属效率沟通非写作"
+],
+"475": [
+"deep",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"设计数字名片应用架构与实现，非营销推广"
+],
+"476": [
+"deep",
+"dev-code",
+"productivity",
+"productivity",
+"产出工作日报模板供团队汇报，非编程开发"
+],
+"481": [
+"adopt",
+"roleplay",
+"image-visual",
+"image-visual",
+"H"
+],
+"486": [
+"adopt",
+"writing",
+"image-visual",
+"image-visual",
+"H"
+],
+"488": [
+"adopt",
+"dev-code",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"489": [
+"deep",
+"roleplay",
+"lang-edu",
+"lang-edu",
+"输出主题知识讲解与来源，属教育科普非扮演"
+],
+"491": [
+"deep",
+"lang-edu",
+"dev-code",
+"dev-code",
+"基于源码编写软件用户手册，属开发文档非教学"
+],
+"496": [
+"adopt",
+"roleplay",
+"health",
+"health",
+"H"
+],
+"501": [
+"adopt",
+"society",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"506": [
+"adopt",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"H"
+],
+"516": [
+"adopt",
+"lang-edu",
+"dev-code",
+"dev-code",
+"H"
+],
+"517": [
+"deep",
+"lang-edu",
+"dev-code",
+"dev-code",
+"产出竞答App架构与MVP方案，属应用开发非教学"
+],
+"519": [
+"adopt",
+"video-audio",
+"dev-code",
+"dev-code",
+"H"
+],
+"520": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"524": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"评估代码质量与上线结论，属工程评审非事务管理"
+],
+"525": [
+"adopt",
+"roleplay",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"529": [
+"adopt",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"H"
+],
+"532": [
+"deep",
+"roleplay",
+"productivity",
+"productivity",
+"产出幻灯片大纲与演讲提示，属办公效率非扮演"
+],
+"534": [
+"deep",
+"roleplay",
+"productivity",
+"ai-prompt",
+"定义模型接续任务的行为规则，属提示词设计非事务"
+],
+"540": [
+"adopt",
+"writing",
+"image-visual",
+"image-visual",
+"H"
+],
+"545": [
+"adopt",
+"data",
+"dev-code",
+"dev-code",
+"H"
+],
+"548": [
+"adopt",
+"biz-marketing",
+"image-visual",
+"image-visual",
+"H"
+],
+"549": [
+"deep",
+"ai-prompt",
+"data",
+"data",
+"指导数据集环境搭建与实验评估，属科研非提示词"
+],
+"552": [
+"deep",
+"biz-marketing",
+"career-hr",
+"career-hr",
+"执行年假余额计算与审批更新，属人事流程非营销"
+],
+"553": [
+"adopt",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"556": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"558": [
+"deep",
+"ai-prompt",
+"writing",
+"writing",
+"产出结构化技术情报简报文本，非数据分析报告"
+],
+"560": [
+"adopt",
+"legal",
+"image-visual",
+"image-visual",
+"H"
+],
+"566": [
+"deep",
+"society",
+"productivity",
+"biz-marketing",
+"产出客户提案说服性演示，属销售营销非社会议题"
+],
+"568": [
+"adopt",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"569": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"570": [
+"adopt",
+"data",
+"dev-code",
+"dev-code",
+"H"
+],
+"571": [
+"deep",
+"health",
+"writing",
+"writing",
+"产出情感书信叙事文本，非医疗健康咨询"
+],
+"572": [
+"adopt",
+"writing",
+"image-visual",
+"image-visual",
+"H"
+],
+"577": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"输出无障碍修复代码与CI配置，属前端工程"
+],
+"578": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"给出ARIA修复代码与测试配置，属前端工程"
+],
+"579": [
+"adopt",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"581": [
+"deep",
+"roleplay",
+"dev-code",
+"dev-code",
+"提供响应式网站设计指导，属建站工程非扮演"
+],
+"583": [
+"adopt",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"H"
+],
+"585": [
+"adopt",
+"video-audio",
+"dev-code",
+"dev-code",
+"H"
+],
+"586": [
+"deep",
+"health",
+"productivity",
+"productivity",
+"处理预约排期与账单等行政事务，非诊疗"
+],
+"590": [
+"deep",
+"roleplay",
+"dev-code",
+"dev-code",
+"产出建站分步实施与技术选型指南，非角色扮演"
+],
+"592": [
+"deep",
+"misc",
+"writing",
+"writing",
+"产出文本批判性评语，属写作审稿非无法归类"
+],
+"593": [
+"revert",
+"image-visual",
+"ai-prompt",
+"image-visual",
+"H"
+],
+"604": [
+"adopt",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"618": [
+"adopt",
+"roleplay",
+"image-visual",
+"image-visual",
+"H"
+],
+"619": [
+"adopt",
+"writing",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"623": [
+"adopt",
+"ai-prompt",
+"career-hr",
+"career-hr",
+"H"
+],
+"624": [
+"adopt",
+"productivity",
+"career-hr",
+"career-hr",
+"H"
+],
+"631": [
+"adopt",
+"society",
+"image-visual",
+"image-visual",
+"H"
+],
+"632": [
+"adopt",
+"society",
+"image-visual",
+"image-visual",
+"H"
+],
+"634": [
+"adopt",
+"writing",
+"image-visual",
+"image-visual",
+"H"
+],
+"635": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"638": [
+"adopt",
+"society",
+"image-visual",
+"image-visual",
+"H"
+],
+"646": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"648": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"650": [
+"deep",
+"lang-edu",
+"dev-code",
+"dev-code",
+"设计校友平台系统功能与集成，属软件工程非教育"
+],
+"651": [
+"deep",
+"roleplay",
+"ai-prompt",
+"ai-prompt",
+"设定模型回复风格与行为边界，属提示词非扮演"
+],
+"652": [
+"deep",
+"ai-prompt",
+"productivity",
+"ai-prompt",
+"设计IT求助助手对话流程规则，属提示词非生活实用"
+],
+"655": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"656": [
+"deep",
+"writing",
+"ai-prompt",
+"ai-prompt",
+"定义模型输出风格禁令与示例，属行为控制非写作"
+],
+"657": [
+"deep",
+"roleplay",
+"image-visual",
+"image-visual",
+"产出电影镜头渲染参数图像提示词，非角色扮演"
+],
+"658": [
+"adopt",
+"security",
+"image-visual",
+"image-visual",
+"H"
+],
+"659": [
+"adopt",
+"roleplay",
+"image-visual",
+"image-visual",
+"H"
+],
+"661": [
+"deep",
+"productivity",
+"image-visual",
+"image-visual",
+"产出图像逐部位结构化描述，属视觉理解非生活实用"
+],
+"665": [
+"adopt",
+"ai-prompt",
+"productivity",
+"productivity",
+"H"
+],
+"668": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"规划自研工具技术栈与实施方案，非事务管理"
+],
+"670": [
+"deep",
+"lang-edu",
+"dev-code",
+"dev-code",
+"规划官网栏目信息架构与响应式，属建站非教育"
+],
+"672": [
+"deep",
+"lang-edu",
+"ai-prompt",
+"ai-prompt",
+"设定模型语言路由行为规则，属提示词非语言教学"
+],
+"677": [
+"adopt",
+"roleplay",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"682": [
+"adopt",
+"finance",
+"dev-code",
+"dev-code",
+"H"
+],
+"691": [
+"adopt",
+"security",
+"image-visual",
+"image-visual",
+"H"
+],
+"693": [
+"deep",
+"writing",
+"biz-marketing",
+"biz-marketing",
+"评估科研转化商业可行性并给建议，非写作"
+],
+"697": [
+"deep",
+"writing",
+"image-visual",
+"image-visual",
+"产出图像参数与反向提示词分析，属视觉领域非写作"
+],
+"702": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"705": [
+"adopt",
+"biz-marketing",
+"image-visual",
+"image-visual",
+"H"
+],
+"706": [
+"adopt",
+"health",
+"image-visual",
+"image-visual",
+"H"
+],
+"708": [
+"adopt",
+"lang-edu",
+"image-visual",
+"image-visual",
+"H"
+],
+"710": [
+"adopt",
+"lang-edu",
+"image-visual",
+"image-visual",
+"H"
+],
+"711": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"712": [
+"adopt",
+"writing",
+"image-visual",
+"image-visual",
+"H"
+],
+"717": [
+"adopt",
+"lang-edu",
+"image-visual",
+"image-visual",
+"H"
+],
+"729": [
+"review",
+"productivity",
+"dev-code",
+"ai-prompt",
+"H"
+],
+"732": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"737": [
+"review",
+"lang-edu",
+"productivity",
+"dev-code",
+"H"
+],
+"739": [
+"deep",
+"roleplay",
+"misc",
+"roleplay",
+"产出命理数字解读娱乐内容，属角色扮演娱乐"
+],
+"743": [
+"deep",
+"society",
+"misc",
+"ai-prompt",
+"定义跨域响应协议的万能系统提示词，非社会议题"
+],
+"747": [
+"adopt",
+"career-hr",
+"dev-code",
+"dev-code",
+"H"
+],
+"750": [
+"adopt",
+"writing",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"751": [
+"adopt",
+"roleplay",
+"data",
+"data",
+"H"
+],
+"752": [
+"deep",
+"image-visual",
+"data",
+"image-visual",
+"交付二维平面图图像，非工程制图数据分析"
+],
+"753": [
+"deep",
+"image-visual",
+"data",
+"image-visual",
+"交付带尺寸工程图图像，非机械数据分析"
+],
+"754": [
+"deep",
+"image-visual",
+"data",
+"image-visual",
+"交付多视图机械图纸图像，非工程数据分析"
+],
+"758": [
+"deep",
+"biz-marketing",
+"image-visual",
+"image-visual",
+"交付可印刷图像成品，非营销文案策略"
+],
+"759": [
+"deep",
+"lang-edu",
+"data",
+"data",
+"指导仿真实验设计与数据分析，属科研非语言教学"
+],
+"762": [
+"adopt",
+"dev-code",
+"data",
+"data",
+"H"
+],
+"767": [
+"deep",
+"ai-prompt",
+"career-hr",
+"career-hr",
+"产出职业行为复盘与来年路线图，属职业规划"
+],
+"773": [
+"adopt",
+"writing",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"776": [
+"adopt",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"H"
+],
+"779": [
+"deep",
+"roleplay",
+"biz-marketing",
+"biz-marketing",
+"产出企业愿景声明用于品牌定位，非角色扮演"
+],
+"780": [
+"adopt",
+"roleplay",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"781": [
+"deep",
+"roleplay",
+"lang-edu",
+"lang-edu",
+"产出FTTH原理讲解与对比，属技术教学非编程"
+],
+"785": [
+"deep",
+"society",
+"dev-code",
+"dev-code",
+"设计水务平台架构与仪表盘，属软件系统非社会事务"
+],
+"792": [
+"deep",
+"lang-edu",
+"image-visual",
+"image-visual",
+"交付学术示意图图像，非教学内容文本"
+],
+"793": [
+"deep",
+"health",
+"dev-code",
+"dev-code",
+"产出治疗App功能与架构设计，属应用开发非诊疗"
+],
+"795": [
+"deep",
+"roleplay",
+"ai-prompt",
+"ai-prompt",
+"定义AI角色人设与交互规则，属提示词设计非扮演"
+],
+"798": [
+"deep",
+"roleplay",
+"ai-prompt",
+"ai-prompt",
+"设定模型口语化教学风格前缀，属提示词非角色扮演"
+],
+"803": [
+"adopt",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"806": [
+"review",
+"productivity",
+"dev-code",
+"ai-prompt",
+"H"
+],
+"816": [
+"deep",
+"ai-prompt",
+"lang-edu",
+"lang-edu",
+"产出按月排布的学习课程路线，属教育规划非提示词"
+],
+"817": [
+"adopt",
+"health",
+"image-visual",
+"image-visual",
+"H"
+],
+"818": [
+"deep",
+"roleplay",
+"writing",
+"writing",
+"产出野生动物叙事散文，非虚构角色扮演互动"
+],
+"820": [
+"deep",
+"legal",
+"ai-prompt",
+"ai-prompt",
+"定义模型输出前审计行为的提示词，非法律实务"
+],
+"826": [
+"adopt",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"H"
+],
+"829": [
+"deep",
+"finance",
+"dev-code",
+"dev-code",
+"设计作品集界面并选型技术，属前端开发非金融"
+],
+"837": [
+"revert",
+"dev-code",
+"data",
+"dev-code",
+"H"
+],
+"838": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"把文档模块转成实现思路，属开发方案非事务管理"
+],
+"840": [
+"deep",
+"ai-prompt",
+"biz-marketing",
+"biz-marketing",
+"设计保单客户档案与提醒机制，属客户管理非保险"
+],
+"842": [
+"adopt",
+"dev-code",
+"security",
+"security",
+"H"
+],
+"855": [
+"deep",
+"lang-edu",
+"career-hr",
+"career-hr",
+"产出学业与变现的职业规划建议，非语言教学"
+],
+"856": [
+"deep",
+"writing",
+"video-audio",
+"video-audio",
+"产出可朗读的播客口播脚本，属音频制作非写作"
+],
+"857": [
+"deep",
+"dev-code",
+"productivity",
+"productivity",
+"逐字转换PDF为Markdown文档，属文档处理非代码"
+],
+"858": [
+"deep",
+"productivity",
+"data",
+"data",
+"构想跨源数据提取整理工具，属数据处理非生活效率"
+],
+"862": [
+"revert",
+"ai-prompt",
+"dev-code",
+"ai-prompt",
+"H"
+],
+"864": [
+"adopt",
+"data",
+"finance",
+"finance",
+"H"
+],
+"866": [
+"deep",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"把运营需求转为IT可执行任务，属需求工程非营销"
+],
+"871": [
+"deep",
+"roleplay",
+"productivity",
+"productivity",
+"产出情感与人生建议回信，属人际建议非虚构扮演"
+],
+"873": [
+"deep",
+"lang-edu",
+"productivity",
+"productivity",
+"产出多语言食谱配方文本，属生活实用非语言教学"
+],
+"876": [
+"deep",
+"society",
+"ai-prompt",
+"ai-prompt",
+"产出跨模型续接的上下文迁移提示词，属AI工作流"
+],
+"879": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"881": [
+"adopt",
+"writing",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"884": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"887": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出动画剧本文本，属影视脚本非静态图像生成"
+],
+"890": [
+"adopt",
+"lang-edu",
+"roleplay",
+"roleplay",
+"H"
+],
+"894": [
+"deep",
+"misc",
+"dev-code",
+"dev-code",
+"产出排障复盘Markdown文档，属工程知识沉淀非其他"
+],
+"897": [
+"deep",
+"image-visual",
+"data",
+"image-visual",
+"转写图像视觉元素为JSON，属图像理解非数据统计"
+],
+"899": [
+"deep",
+"writing",
+"dev-code",
+"dev-code",
+"产出代码改动前的实施计划，属开发流程非通用写作"
+],
+"904": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"907": [
+"deep",
+"lang-edu",
+"career-hr",
+"lang-edu",
+"产出月度学习里程碑与资源清单，属学习规划非求职"
+],
+"909": [
+"deep",
+"ai-prompt",
+"dev-code",
+"ai-prompt",
+"定义AI工程师代理的可复用行为清单，属提示词设计"
+],
+"917": [
+"deep",
+"dev-code",
+"biz-marketing",
+"biz-marketing",
+"汇总用户反馈转为产品优先级，属市场洞察非编码"
+],
+"922": [
+"deep",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"访谈收敛为PRD需求文档，属产品规格非营销"
+],
+"925": [
+"deep",
+"health",
+"image-visual",
+"image-visual",
+"交付几何纹样图像，非健康疗法内容"
+],
+"932": [
+"deep",
+"writing",
+"ai-prompt",
+"ai-prompt",
+"逐字导出会话供跨会话续接，属AI上下文工作流"
+],
+"934": [
+"deep",
+"dev-code",
+"misc",
+"misc",
+"文本只是代码处理选项追问，无可执行任务故归其他"
+],
+"935": [
+"adopt",
+"video-audio",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"938": [
+"adopt",
+"society",
+"image-visual",
+"image-visual",
+"H"
+],
+"940": [
+"adopt",
+"dev-code",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"942": [
+"deep",
+"dev-code",
+"ai-prompt",
+"ai-prompt",
+"生成跨平台续接的上下文文档，属AI工作流非代码"
+],
+"943": [
+"deep",
+"misc",
+"writing",
+"writing",
+"产出奇幻场景文字描写，属创意写作非无法归类"
+],
+"944": [
+"deep",
+"writing",
+"productivity",
+"productivity",
+"列举项目规划所需技能，属项目管理能力非写作产出"
+],
+"945": [
+"deep",
+"career-hr",
+"productivity",
+"productivity",
+"访谈后产出项目规划与风险报告，属项目管理非招聘"
+],
+"946": [
+"adopt",
+"roleplay",
+"image-visual",
+"image-visual",
+"H"
+],
+"948": [
+"adopt",
+"ai-prompt",
+"career-hr",
+"career-hr",
+"H"
+],
+"949": [
+"adopt",
+"ai-prompt",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"950": [
+"adopt",
+"video-audio",
+"dev-code",
+"dev-code",
+"H"
+],
+"951": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"958": [
+"deep",
+"roleplay",
+"writing",
+"writing",
+"产出带固定结构的技术文章，属内容写作非角色扮演"
+],
+"959": [
+"deep",
+"roleplay",
+"lang-edu",
+"lang-edu",
+"设计提问训练游戏关卡与反馈，属能力教学非娱乐"
+],
+"962": [
+"deep",
+"career-hr",
+"writing",
+"career-hr",
+"产出奖学金申请材料文本，属升学求职文书非写作"
+],
+"963": [
+"adopt",
+"ai-prompt",
+"video-audio",
+"video-audio",
+"H"
+],
+"964": [
+"deep",
+"roleplay",
+"productivity",
+"productivity",
+"执行清单条目并回写勾选状态，属任务管理非代码"
+],
+"979": [
+"deep",
+"dev-code",
+"ai-prompt",
+"ai-prompt",
+"约束模型输出格式的护栏规则，属行为控制非代码"
+],
+"980": [
+"deep",
+"society",
+"writing",
+"writing",
+"产出长篇调查报道文章，属深度写作非社会议题研究"
+],
+"981": [
+"deep",
+"security",
+"society",
+"society",
+"收集监控议题公共信源清单，属社会事务非网络攻防"
+],
+"982": [
+"deep",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"撰写LLM构建部署技术书，属软件工程非提示词设计"
+],
+"984": [
+"adopt",
+"video-audio",
+"dev-code",
+"dev-code",
+"H"
+],
+"985": [
+"adopt",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"986": [
+"deep",
+"roleplay",
+"dev-code",
+"dev-code",
+"模拟系统级联故障训练SRE决策，属工程演练非娱乐"
+],
+"988": [
+"adopt",
+"society",
+"image-visual",
+"image-visual",
+"H"
+],
+"989": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出图生视频的镜头提示词，属视频制作非静态图像"
+],
+"990": [
+"adopt",
+"ai-prompt",
+"roleplay",
+"roleplay",
+"H"
+],
+"991": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"993": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"996": [
+"deep",
+"roleplay",
+"biz-marketing",
+"biz-marketing",
+"产出并按可行性排序创业点子，属商业创意非扮演"
+],
+"997": [
+"deep",
+"misc",
+"writing",
+"productivity",
+"产出带工作量与依赖的大纲，属项目规划非纯写作"
+],
+"1002": [
+"deep",
+"dev-code",
+"productivity",
+"productivity",
+"按清单合并产出并判定发布就绪，属流程管理非代码"
+],
+"1003": [
+"deep",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"规划分发渠道与公告监测，属发布推广非事务管理"
+],
+"1006": [
+"deep",
+"video-audio",
+"dev-code",
+"video-audio",
+"用Remotion产出倒计时动画，属动画制作非通用编程"
+],
+"1009": [
+"deep",
+"roleplay",
+"productivity",
+"productivity",
+"按多维属性管理任务清单，属效率管理非角色扮演"
+],
+"1010": [
+"deep",
+"biz-marketing",
+"data",
+"data",
+"产出客户画像数据集成方案，非营销推广"
+],
+"1012": [
+"deep",
+"society",
+"writing",
+"writing",
+"产出调查报道长文，非社会议题分析"
+],
+"1014": [
+"deep",
+"video-audio",
+"dev-code",
+"dev-code",
+"交付Remotion工程代码，非直接产出视频"
+],
+"1016": [
+"deep",
+"dev-code",
+"lang-edu",
+"lang-edu",
+"产出备考闯关练习，非实际开发代码"
+],
+"1018": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"1019": [
+"deep",
+"society",
+"image-visual",
+"image-visual",
+"产出写实厨房分镜画面，非社会议题"
+],
+"1021": [
+"adopt",
+"security",
+"image-visual",
+"image-visual",
+"H"
+],
+"1022": [
+"deep",
+"roleplay",
+"lang-edu",
+"lang-edu",
+"产出研究批评简报，非虚构角色扮演"
+],
+"1023": [
+"deep",
+"ai-prompt",
+"productivity",
+"productivity",
+"产出观剧周报表格，非提示词设计"
+],
+"1025": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"1026": [
+"deep",
+"security",
+"productivity",
+"productivity",
+"产出笔记归档知识库，非安全审计"
+],
+"1031": [
+"deep",
+"roleplay",
+"dev-code",
+"dev-code",
+"交付分队Windows应用，非体育角色扮演"
+],
+"1035": [
+"adopt",
+"data",
+"finance",
+"finance",
+"H"
+],
+"1046": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"1047": [
+"adopt",
+"roleplay",
+"finance",
+"finance",
+"H"
+],
+"1049": [
+"adopt",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"H"
+],
+"1050": [
+"deep",
+"roleplay",
+"productivity",
+"productivity",
+"产出个人成长挑战清单，非角色扮演"
+],
+"1051": [
+"deep",
+"productivity",
+"society",
+"society",
+"产出社会文化议题站点汇编，非生活工具"
+],
+"1052": [
+"adopt",
+"misc",
+"image-visual",
+"image-visual",
+"H"
+],
+"1056": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"1060": [
+"adopt",
+"writing",
+"career-hr",
+"career-hr",
+"H"
+],
+"1061": [
+"adopt",
+"biz-marketing",
+"career-hr",
+"career-hr",
+"H"
+],
+"1062": [
+"adopt",
+"biz-marketing",
+"career-hr",
+"career-hr",
+"H"
+],
+"1066": [
+"deep",
+"misc",
+"biz-marketing",
+"biz-marketing",
+"产出融资合伙人说服策略，属商业咨询"
+],
+"1071": [
+"adopt",
+"ai-prompt",
+"career-hr",
+"career-hr",
+"H"
+],
+"1074": [
+"deep",
+"writing",
+"image-visual",
+"image-visual",
+"产出十帧图像分镜，非文字叙事稿"
+],
+"1075": [
+"adopt",
+"biz-marketing",
+"image-visual",
+"image-visual",
+"H"
+],
+"1079": [
+"deep",
+"productivity",
+"image-visual",
+"image-visual",
+"产出合影图像生成提示词，非生活建议"
+],
+"1081": [
+"adopt",
+"society",
+"image-visual",
+"image-visual",
+"H"
+],
+"1090": [
+"deep",
+"ai-prompt",
+"dev-code",
+"ai-prompt",
+"产出的是技能定义骨架，非应用代码"
+],
+"1091": [
+"adopt",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"H"
+],
+"1098": [
+"deep",
+"biz-marketing",
+"ai-prompt",
+"ai-prompt",
+"交付可复用提示词本身，非营销文案"
+],
+"1104": [
+"deep",
+"ai-prompt",
+"lang-edu",
+"lang-edu",
+"产出概念类比讲解模板，非提示词技巧"
+],
+"1109": [
+"deep",
+"ai-prompt",
+"productivity",
+"productivity",
+"产出观赛周报清单，非提示词设计"
+],
+"1111": [
+"deep",
+"biz-marketing",
+"productivity",
+"productivity",
+"产出个人成长模式剖析，非营销方案"
+],
+"1114": [
+"deep",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"交付对话行为系统提示词，非效率工具"
+],
+"1115": [
+"deep",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"交付模型行为控制架构，非决策结果"
+],
+"1117": [
+"adopt",
+"productivity",
+"video-audio",
+"video-audio",
+"H"
+],
+"1118": [
+"deep",
+"ai-prompt",
+"data",
+"data",
+"产出深度研究报告，非提示词编写方法"
+],
+"1119": [
+"deep",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"产出产品需求规格文档，非营销文案"
+],
+"1120": [
+"deep",
+"dev-code",
+"ai-prompt",
+"ai-prompt",
+"交付双模型交叉验证编排，非代码本身"
+],
+"1123": [
+"deep",
+"biz-marketing",
+"productivity",
+"dev-code",
+"设定敏捷开发工作项准则，属研发非营销"
+],
+"1124": [
+"deep",
+"ai-prompt",
+"productivity",
+"productivity",
+"产出奥运观赛周报，非提示词设计"
+],
+"1127": [
+"deep",
+"health",
+"ai-prompt",
+"ai-prompt",
+"交付的是技能文件骨架，非护理知识"
+],
+"1128": [
+"deep",
+"writing",
+"lang-edu",
+"lang-edu",
+"产出研究改进分析，属学术辅助非文稿"
+],
+"1130": [
+"adopt",
+"video-audio",
+"dev-code",
+"dev-code",
+"H"
+],
+"1132": [
+"adopt",
+"ai-prompt",
+"productivity",
+"productivity",
+"H"
+],
+"1133": [
+"deep",
+"ai-prompt",
+"security",
+"ai-prompt",
+"产出AI生成邮件鉴定，非安全攻防检测"
+],
+"1138": [
+"adopt",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"1140": [
+"adopt",
+"productivity",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"1147": [
+"deep",
+"roleplay",
+"security",
+"security",
+"产出反诈认证训练，非娱乐角色扮演"
+],
+"1150": [
+"deep",
+"legal",
+"ai-prompt",
+"ai-prompt",
+"产出主张事实核查结论，非法律合规审计"
+],
+"1154": [
+"deep",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"产出系统架构设计文档，非提示词方法"
+],
+"1155": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"1156": [
+"deep",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"交付分阶段产品实现与代码，非营销策划"
+],
+"1160": [
+"deep",
+"roleplay",
+"data",
+"writing",
+"产出可投稿论文草稿，非纯数据分析"
+],
+"1165": [
+"adopt",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"H"
+],
+"1173": [
+"adopt",
+"lang-edu",
+"image-visual",
+"image-visual",
+"H"
+],
+"1175": [
+"adopt",
+"biz-marketing",
+"data",
+"data",
+"H"
+],
+"1176": [
+"deep",
+"data",
+"biz-marketing",
+"biz-marketing",
+"产出营销杠杆预测报告，非通用数据分析"
+],
+"1177": [
+"deep",
+"productivity",
+"security",
+"security",
+"规避风控批量注册凭据，属安全对抗"
+],
+"1178": [
+"deep",
+"video-audio",
+"writing",
+"writing",
+"产出讽刺歌词文本，非音频成片"
+],
+"1184": [
+"deep",
+"ai-prompt",
+"security",
+"security",
+"产出代理加密身份认证，非提示词编写"
+],
+"1185": [
+"deep",
+"writing",
+"career-hr",
+"career-hr",
+"产出结构化求职档案，非通用文案写作"
+],
+"1186": [
+"adopt",
+"writing",
+"video-audio",
+"video-audio",
+"H"
+],
+"1189": [
+"adopt",
+"biz-marketing",
+"video-audio",
+"video-audio",
+"H"
+],
+"1190": [
+"adopt",
+"writing",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"1191": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"1193": [
+"adopt",
+"writing",
+"dev-code",
+"dev-code",
+"H"
+],
+"1196": [
+"deep",
+"dev-code",
+"writing",
+"writing",
+"产出音乐会邀请函文案，非程序代码"
+],
+"1198": [
+"adopt",
+"biz-marketing",
+"image-visual",
+"image-visual",
+"H"
+],
+"1200": [
+"deep",
+"biz-marketing",
+"productivity",
+"productivity",
+"产出美妆选购核查建议，非品牌营销"
+],
+"1204": [
+"deep",
+"productivity",
+"lang-edu",
+"lang-edu",
+"产出技能学习课程计划，非日程工具"
+],
+"1205": [
+"deep",
+"video-audio",
+"productivity",
+"productivity",
+"产出通话训练复盘建议，非音频制作"
+],
+"1213": [
+"deep",
+"roleplay",
+"productivity",
+"productivity",
+"产出工具使用创意清单，非营销方案"
+],
+"1214": [
+"deep",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"产出录入自动化与测试记录，非提示词设计"
+],
+"1221": [
+"deep",
+"productivity",
+"dev-code",
+"productivity",
+"产出文档同步归档结果，非软件开发"
+],
+"1222": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1225": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"1226": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"1228": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出自时间码视频分镜，非静态图片"
+],
+"1229": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"1239": [
+"adopt",
+"biz-marketing",
+"finance",
+"finance",
+"H"
+],
+"1244": [
+"adopt",
+"writing",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"1245": [
+"adopt",
+"dev-code",
+"writing",
+"writing",
+"H"
+],
+"1248": [
+"deep",
+"writing",
+"dev-code",
+"dev-code",
+"产出首页界面布局与代码，非文稿写作"
+],
+"1249": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"1252": [
+"deep",
+"ai-prompt",
+"lang-edu",
+"lang-edu",
+"产出主题详细知识资料，非代写文章"
+],
+"1254": [
+"deep",
+"ai-prompt",
+"finance",
+"finance",
+"内容是代币发射台构想，非提示词"
+],
+"1260": [
+"adopt",
+"writing",
+"image-visual",
+"image-visual",
+"H"
+],
+"1266": [
+"deep",
+"career-hr",
+"productivity",
+"productivity",
+"产出目标澄清提问，非招聘面试"
+],
+"1268": [
+"adopt",
+"biz-marketing",
+"data",
+"data",
+"H"
+],
+"1273": [
+"deep",
+"ai-prompt",
+"writing",
+"writing",
+"产出精炼短句文案，非提示词编写方法"
+],
+"1274": [
+"deep",
+"lang-edu",
+"image-visual",
+"image-visual",
+"产出期刊学术配图，非教学内容"
+],
+"1277": [
+"adopt",
+"image-visual",
+"productivity",
+"productivity",
+"H"
+],
+"1284": [
+"deep",
+"data",
+"productivity",
+"productivity",
+"产出决策批判性分析，非数据统计"
+],
+"1290": [
+"adopt",
+"writing",
+"career-hr",
+"career-hr",
+"H"
+],
+"1298": [
+"deep",
+"writing",
+"ai-prompt",
+"ai-prompt",
+"约束模型输出格式，非内容创作"
+],
+"1301": [
+"deep",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"交付技能文件空模板，非效率工具"
+],
+"1304": [
+"deep",
+"career-hr",
+"dev-code",
+"dev-code",
+"产出技术规格文档，非招聘访谈"
+],
+"1313": [
+"adopt",
+"lang-edu",
+"image-visual",
+"image-visual",
+"H"
+],
+"1314": [
+"deep",
+"productivity",
+"lang-edu",
+"lang-edu",
+"产出领域学习调研计划，非数据分析"
+],
+"1319": [
+"deep",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"产出产品方向点子与取舍，非效率清单"
+],
+"1324": [
+"deep",
+"productivity",
+"finance",
+"dev-code",
+"产出Stripe收款配置步骤，非投资分析"
+],
+"1326": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1327": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1329": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"1331": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"1332": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"1337": [
+"deep",
+"lang-edu",
+"security",
+"lang-edu",
+"产出安全概念通俗讲解，属知识科普非攻防"
+],
+"1338": [
+"deep",
+"productivity",
+"dev-code",
+"productivity",
+"产出任务进度记忆文件，非代码本身"
+],
+"1342": [
+"deep",
+"legal",
+"security",
+"dev-code",
+"产出聊天应用架构设计，非安全攻防"
+],
+"1343": [
+"deep",
+"image-visual",
+"dev-code",
+"dev-code",
+"产出网站设计概念提案，非静态图片"
+],
+"1345": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1346": [
+"deep",
+"image-visual",
+"dev-code",
+"dev-code",
+"从代码库提取设计决策JSON，非图像创作"
+],
+"1350": [
+"deep",
+"image-visual",
+"dev-code",
+"dev-code",
+"比对代码与文档生成漂移报告，非绘图"
+],
+"1351": [
+"deep",
+"writing",
+"dev-code",
+"dev-code",
+"产出代码同步的技术文档替换，非文学写作"
+],
+"1354": [
+"deep",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"产出开发就绪设计规格文档，非提示词"
+],
+"1355": [
+"deep",
+"image-visual",
+"dev-code",
+"dev-code",
+"产出跨浏览器QA审计报告，非图像生成"
+],
+"1357": [
+"deep",
+"image-visual",
+"dev-code",
+"dev-code",
+"产出上线检查清单，非图片制作"
+],
+"1358": [
+"deep",
+"ai-prompt",
+"lang-edu",
+"lang-edu",
+"产出AI论文技术评审，非提示词方法"
+],
+"1361": [
+"adopt",
+"dev-code",
+"security",
+"security",
+"H"
+],
+"1363": [
+"deep",
+"dev-code",
+"security",
+"dev-code",
+"产出仓库工程审计与修复计划，非渗透测试"
+],
+"1368": [
+"deep",
+"misc",
+"dev-code",
+"misc",
+"只求一条通用增量建议，无明确代码产出"
+],
+"1372": [
+"deep",
+"lang-edu",
+"ai-prompt",
+"ai-prompt",
+"交付的是预习提示词模板，非教学内容"
+],
+"1374": [
+"adopt",
+"lang-edu",
+"image-visual",
+"image-visual",
+"H"
+],
+"1375": [
+"deep",
+"writing",
+"biz-marketing",
+"biz-marketing",
+"成品是产品推介营销文案，非通用写作"
+],
+"1377": [
+"deep",
+"ai-prompt",
+"biz-marketing",
+"biz-marketing",
+"接待话术用于线索筛选，非提示词设计教程"
+],
+"1380": [
+"deep",
+"writing",
+"productivity",
+"productivity",
+"产出知识库提取与文件夹布局，非文稿"
+],
+"1391": [
+"deep",
+"dev-code",
+"security",
+"security",
+"产出输入校验与净化防御规格，非通用编码"
+],
+"1399": [
+"deep",
+"legal",
+"dev-code",
+"dev-code",
+"产出无障碍审计与代码修复清单，非法律条款"
+],
+"1411": [
+"adopt",
+"data",
+"dev-code",
+"dev-code",
+"H"
+],
+"1412": [
+"adopt",
+"data",
+"dev-code",
+"dev-code",
+"H"
+],
+"1413": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"1417": [
+"deep",
+"security",
+"dev-code",
+"dev-code",
+"产出依赖升级与冲突处理计划，非攻防"
+],
+"1419": [
+"deep",
+"legal",
+"dev-code",
+"dev-code",
+"产出上线前质量自审与结论，非法律审计"
+],
+"1420": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"产出PRD与开发阶段任务，非一般日程管理"
+],
+"1422": [
+"adopt",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"H"
+],
+"1424": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"1427": [
+"adopt",
+"data",
+"dev-code",
+"dev-code",
+"H"
+],
+"1428": [
+"deep",
+"ai-prompt",
+"data",
+"data",
+"产出可追溯研究报告，非提示词设计"
+],
+"1430": [
+"deep",
+"image-visual",
+"video-audio",
+"image-visual",
+"产出图像复刻提示词与分析，非视频成片"
+],
+"1432": [
+"deep",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"产出开发就绪交接规格，非提示词工程"
+],
+"1433": [
+"deep",
+"image-visual",
+"dev-code",
+"dev-code",
+"产出界面一致性审计报告，非视觉稿"
+],
+"1434": [
+"deep",
+"image-visual",
+"dev-code",
+"image-visual",
+"产出界面视觉系统规范，非代码实现"
+],
+"1435": [
+"adopt",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"H"
+],
+"1436": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"1437": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1438": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"1439": [
+"deep",
+"finance",
+"dev-code",
+"dev-code",
+"交付模拟交易前端应用代码，非投资建议"
+],
+"1440": [
+"adopt",
+"writing",
+"dev-code",
+"dev-code",
+"H"
+],
+"1441": [
+"deep",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"交付创业启动工具应用代码，非营销方案"
+],
+"1442": [
+"deep",
+"legal",
+"dev-code",
+"dev-code",
+"交付合同工具应用代码，非法律意见"
+],
+"1443": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"交付决策系统Web应用代码，非生活建议"
+],
+"1450": [
+"deep",
+"data",
+"finance",
+"finance",
+"产出投注预测摘要，属博彩分析非统计"
+],
+"1452": [
+"deep",
+"roleplay",
+"health",
+"health",
+"产出情绪反思回应，属心理支持非角色扮演"
+],
+"1454": [
+"deep",
+"roleplay",
+"society",
+"society",
+"产出宗教释经文章，非虚构角色扮演"
+],
+"1461": [
+"deep",
+"writing",
+"productivity",
+"productivity",
+"产出聊天情感主题分析，非文稿写作"
+],
+"1462": [
+"deep",
+"writing",
+"productivity",
+"productivity",
+"产出已知用户信息总结，非提示词设计"
+],
+"1466": [
+"adopt",
+"data",
+"finance",
+"finance",
+"H"
+],
+"1470": [
+"deep",
+"roleplay",
+"lang-edu",
+"lang-edu",
+"产出大学课题演示提纲，非角色扮演"
+],
+"1472": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"1473": [
+"deep",
+"ai-prompt",
+"dev-code",
+"ai-prompt",
+"交付的是技能定义文件，非网站代码"
+],
+"1475": [
+"deep",
+"lang-edu",
+"writing",
+"writing",
+"产出可发表论文草稿，非教学讲解"
+],
+"1476": [
+"deep",
+"dev-code",
+"security",
+"security",
+"产出数据驻留与审计合规答复，非编码"
+],
+"1477": [
+"deep",
+"data",
+"dev-code",
+"dev-code",
+"交付R语言编程技能包与脚本，非分析结果"
+],
+"1478": [
+"deep",
+"data",
+"dev-code",
+"dev-code",
+"产出需求规格与Gherkin场景，非数据分析"
+],
+"1479": [
+"deep",
+"data",
+"dev-code",
+"dev-code",
+"精简版仍产出需求规格制品，非数据处理"
+],
+"1480": [
+"deep",
+"data",
+"dev-code",
+"dev-code",
+"行为前缀约束规格产出，非数据分析"
+],
+"1481": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"1484": [
+"adopt",
+"data",
+"image-visual",
+"image-visual",
+"H"
+],
+"1485": [
+"adopt",
+"society",
+"image-visual",
+"image-visual",
+"H"
+],
+"1487": [
+"deep",
+"image-visual",
+"dev-code",
+"dev-code",
+"交付血型识别完整代码，非图像生成"
+],
+"1489": [
+"deep",
+"misc",
+"society",
+"society",
+"产出网络社群价值观对比，属社会文化分析"
+],
+"1490": [
+"deep",
+"society",
+"data",
+"data",
+"产出质性研究访谈提纲，非社会议题评论"
+],
+"1493": [
+"deep",
+"legal",
+"dev-code",
+"dev-code",
+"产出应用上架整改清单，非法律条文"
+],
+"1495": [
+"deep",
+"roleplay",
+"productivity",
+"productivity",
+"产出决策的批评追问，属效率教练非扮演"
+],
+"1496": [
+"adopt",
+"misc",
+"image-visual",
+"image-visual",
+"H"
+],
+"1498": [
+"deep",
+"finance",
+"writing",
+"writing",
+"产出反舞弊研究论文，非投资财务分析"
+],
+"1501": [
+"deep",
+"lang-edu",
+"video-audio",
+"lang-edu",
+"产出声音克隆技术讲解指导，非音频成品"
+],
+"1502": [
+"deep",
+"lang-edu",
+"society",
+"society",
+"产出宗教学习演示内容，非语言教学"
+],
+"1504": [
+"adopt",
+"lang-edu",
+"dev-code",
+"dev-code",
+"H"
+],
+"1512": [
+"adopt",
+"ai-prompt",
+"video-audio",
+"video-audio",
+"H"
+],
+"1513": [
+"adopt",
+"lang-edu",
+"writing",
+"writing",
+"H"
+],
+"1514": [
+"deep",
+"roleplay",
+"dev-code",
+"dev-code",
+"交付私人AI伙伴应用代码，非角色陪伴"
+],
+"1516": [
+"deep",
+"writing",
+"image-visual",
+"image-visual",
+"目标是证件照编辑处理，非文字写作"
+],
+"1517": [
+"adopt",
+"roleplay",
+"writing",
+"writing",
+"H"
+],
+"1518": [
+"adopt",
+"roleplay",
+"writing",
+"writing",
+"H"
+],
+"1519": [
+"deep",
+"roleplay",
+"dev-code",
+"dev-code",
+"产出项目开发规程文档，非角色扮演"
+],
+"1521": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"1522": [
+"adopt",
+"roleplay",
+"finance",
+"finance",
+"H"
+],
+"1526": [
+"adopt",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"H"
+],
+"1527": [
+"deep",
+"roleplay",
+"dev-code",
+"roleplay",
+"产出游戏玩法系统设计，非软件代码"
+],
+"1528": [
+"adopt",
+"writing",
+"society",
+"society",
+"H"
+],
+"1530": [
+"deep",
+"productivity",
+"data",
+"ai-prompt",
+"交付的是清点技能空壳，非统计结果"
+],
+"1531": [
+"adopt",
+"ai-prompt",
+"security",
+"security",
+"H"
+],
+"1532": [
+"adopt",
+"society",
+"image-visual",
+"image-visual",
+"H"
+],
+"1541": [
+"adopt",
+"lang-edu",
+"video-audio",
+"video-audio",
+"H"
+],
+"1543": [
+"deep",
+"image-visual",
+"data",
+"image-visual",
+"产出专利附图规格，非数据分析结果"
+],
+"1544": [
+"deep",
+"image-visual",
+"data",
+"image-visual",
+"产出五类专利插图说明，非数据统计"
+],
+"1547": [
+"deep",
+"lang-edu",
+"productivity",
+"ai-prompt",
+"约束模型五段推理流程，非决策工具"
+],
+"1549": [
+"deep",
+"roleplay",
+"productivity",
+"ai-prompt",
+"触发词控制模型批评行为，非虚构角色扮演"
+],
+"1553": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"1555": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"约束写码与重构行为，产出编码规范非通用效率"
+],
+"1556": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"1558": [
+"deep",
+"misc",
+"image-visual",
+"image-visual",
+"图像专家人设服务于生成图片，非空类目"
+],
+"1562": [
+"deep",
+"security",
+"ai-prompt",
+"ai-prompt",
+"索要审计口令配置的提示词，非执行安全审计"
+],
+"1563": [
+"adopt",
+"misc",
+"image-visual",
+"image-visual",
+"H"
+],
+"1564": [
+"deep",
+"video-audio",
+"productivity",
+"productivity",
+"产出音频路由配置方案，非制作音频内容"
+],
+"1566": [
+"adopt",
+"health",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"1567": [
+"adopt",
+"legal",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"1572": [
+"deep",
+"misc",
+"lang-edu",
+"lang-edu",
+"分步讲解MDCT计算推导，非科研数据分析"
+],
+"1579": [
+"deep",
+"lang-edu",
+"dev-code",
+"dev-code",
+"开发成绩管理系统应用，教育场景非教学重点"
+],
+"1581": [
+"deep",
+"biz-marketing",
+"finance",
+"finance",
+"检索可申请资助项目，资金获取非营销推广"
+],
+"1583": [
+"revert",
+"video-audio",
+"ai-prompt",
+"video-audio",
+"H"
+],
+"1585": [
+"deep",
+"finance",
+"image-visual",
+"image-visual",
+"产出虚拟布置后的房源图，非房产投资分析"
+],
+"1586": [
+"deep",
+"video-audio",
+"productivity",
+"video-audio",
+"产出播客嘉宾提问提纲，非通用效率生活"
+],
+"1588": [
+"adopt",
+"ai-prompt",
+"image-visual",
+"image-visual",
+"H"
+],
+"1590": [
+"deep",
+"society",
+"productivity",
+"society",
+"论述友谊社群的社会意义，非具体人际建议"
+],
+"1591": [
+"deep",
+"biz-marketing",
+"productivity",
+"productivity",
+"讨论成长型友谊的重要性，非商业营销内容"
+],
+"1592": [
+"deep",
+"writing",
+"ai-prompt",
+"image-visual",
+"产出八格漫画图像提示词服务绘图，非提示词工程"
+],
+"1593": [
+"deep",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"定义Agent技能文件，非直接做效率工具"
+],
+"1594": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1596": [
+"adopt",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"H"
+],
+"1597": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1599": [
+"adopt",
+"writing",
+"dev-code",
+"dev-code",
+"H"
+],
+"1600": [
+"adopt",
+"data",
+"dev-code",
+"dev-code",
+"H"
+],
+"1601": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"1602": [
+"deep",
+"lang-edu",
+"dev-code",
+"dev-code",
+"产出3D连线游戏实现代码，教学是载体非交付"
+],
+"1603": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"1605": [
+"deep",
+"dev-code",
+"finance",
+"finance",
+"基于个人财务数据给出增收方案，非代码产出"
+],
+"1606": [
+"adopt",
+"data",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"1607": [
+"deep",
+"finance",
+"productivity",
+"productivity",
+"产出购车访谈与议价建议，属生活消费非投资"
+],
+"1613": [
+"deep",
+"video-audio",
+"biz-marketing",
+"biz-marketing",
+"设定社媒涨粉回答风格，非制作视频音频"
+],
+"1614": [
+"deep",
+"image-visual",
+"biz-marketing",
+"image-visual",
+"逐张产出截图图像提示词，营销目的非交付物"
+],
+"1618": [
+"deep",
+"writing",
+"video-audio",
+"video-audio",
+"产出六格动漫分镜页，非纯文字故事写作"
+],
+"1620": [
+"deep",
+"society",
+"ai-prompt",
+"ai-prompt",
+"控制模型无状态行为与输出流程，非社会议题"
+],
+"1621": [
+"deep",
+"society",
+"ai-prompt",
+"ai-prompt",
+"设定模型隔离与确定性输出行为，非社会话题"
+],
+"1622": [
+"deep",
+"society",
+"ai-prompt",
+"ai-prompt",
+"约束模型不画像不记忆的隐私行为，非社会议题"
+],
+"1624": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"抽取软件缺陷三要素用于建单，非通用效率"
+],
+"1627": [
+"deep",
+"dev-code",
+"finance",
+"finance",
+"产出薪酬本地化实施指南，非代码开发任务"
+],
+"1628": [
+"deep",
+"biz-marketing",
+"ai-prompt",
+"ai-prompt",
+"索要公司调研提示词，非直接产出营销分析"
+],
+"1629": [
+"adopt",
+"biz-marketing",
+"finance",
+"finance",
+"H"
+],
+"1630": [
+"deep",
+"productivity",
+"writing",
+"writing",
+"产出图片无障碍描述文本，非网页代码"
+],
+"1632": [
+"deep",
+"lang-edu",
+"ai-prompt",
+"ai-prompt",
+"强制模型形式验证输出模式，非教学内容"
+],
+"1633": [
+"deep",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"设定模型约束求解输出协议，非直接办事"
+],
+"1634": [
+"deep",
+"security",
+"ai-prompt",
+"ai-prompt",
+"强制模型对抗分析模式，非真实攻防安全任务"
+],
+"1635": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"1636": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"1637": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1639": [
+"deep",
+"dev-code",
+"data",
+"dev-code",
+"产出数据血缘Agent实现技能，非单纯数据分析"
+],
+"1642": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"产出功能上线就绪评审文档，非通用效率"
+],
+"1644": [
+"deep",
+"dev-code",
+"lang-edu",
+"lang-edu",
+"讲解Rust概念并出练习，教学非代写代码"
+],
+"1645": [
+"deep",
+"lang-edu",
+"ai-prompt",
+"ai-prompt",
+"设定模型战略规划模式输出，非直接项目管理"
+],
+"1649": [
+"deep",
+"roleplay",
+"productivity",
+"productivity",
+"清理断词还原文本，非统计数据分析"
+],
+"1652": [
+"deep",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"编排模型分角色决策流程，非通用效率工具"
+],
+"1654": [
+"deep",
+"dev-code",
+"misc",
+"misc",
+"产出占星命盘解读，非软件或数据分析"
+],
+"1656": [
+"deep",
+"writing",
+"data",
+"data",
+"追加气化炉工程计算功能，非文字写作"
+],
+"1657": [
+"deep",
+"dev-code",
+"biz-marketing",
+"biz-marketing",
+"检索海外工控公司名单，属客户开发非编程"
+],
+"1658": [
+"deep",
+"dev-code",
+"ai-prompt",
+"ai-prompt",
+"生成供Kiro开发用的提示词，非直接写代码"
+],
+"1660": [
+"deep",
+"misc",
+"lang-edu",
+"lang-edu",
+"设定助学讲解与记忆口诀，非无法归类"
+],
+"1661": [
+"adopt",
+"roleplay",
+"data",
+"data",
+"H"
+],
+"1667": [
+"adopt",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"1669": [
+"deep",
+"writing",
+"misc",
+"misc",
+"仅平台更新操作日志，无恐怖故事写作内容"
+],
+"1673": [
+"deep",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"通用提示词模板管任务对齐，非直接效率工具"
+],
+"1679": [
+"adopt",
+"writing",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"1681": [
+"deep",
+"lang-edu",
+"data",
+"lang-edu",
+"产出特征工程学习指南与讲解，非科研分析"
+],
+"1683": [
+"adopt",
+"writing",
+"finance",
+"finance",
+"H"
+],
+"1685": [
+"adopt",
+"biz-marketing",
+"finance",
+"finance",
+"H"
+],
+"1686": [
+"adopt",
+"writing",
+"finance",
+"finance",
+"H"
+],
+"1687": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1688": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1689": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"1690": [
+"adopt",
+"society",
+"dev-code",
+"dev-code",
+"H"
+],
+"1691": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1693": [
+"deep",
+"biz-marketing",
+"ai-prompt",
+"ai-prompt",
+"索要实时行情分析提示词，非直接营销材料"
+],
+"1694": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"最终产出进球反应视频含音轨，静态图是前置"
+],
+"1697": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1699": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1700": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"1701": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1704": [
+"deep",
+"society",
+"misc",
+"misc",
+"仅给冷冻凝胶研究题目，无任务非社会议题"
+],
+"1709": [
+"deep",
+"roleplay",
+"writing",
+"writing",
+"产出文本标签与写作风格分析，非角色扮演"
+],
+"1710": [
+"deep",
+"image-visual",
+"dev-code",
+"dev-code",
+"产出3D游戏原型代码，英语教学是应用场景"
+],
+"1711": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"产出词汇分类游戏原型设计，教学非交付主体"
+],
+"1712": [
+"deep",
+"writing",
+"dev-code",
+"dev-code",
+"产出物理堆叠游戏引擎代码，语法教学为载体"
+],
+"1713": [
+"deep",
+"image-visual",
+"dev-code",
+"dev-code",
+"产出粒子对齐游戏原型代码，同义词教学非交付"
+],
+"1714": [
+"deep",
+"image-visual",
+"dev-code",
+"dev-code",
+"产出节奏跑酷游戏原型代码，音节教学是场景"
+],
+"1717": [
+"deep",
+"misc",
+"productivity",
+"productivity",
+"核查评审问题是否答全，非无法归类"
+],
+"1718": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1719": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1720": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"1722": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1723": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"1726": [
+"deep",
+"writing",
+"productivity",
+"productivity",
+"产出会话交接摘要用于项目延续，非文学写作"
+],
+"1731": [
+"deep",
+"finance",
+"biz-marketing",
+"biz-marketing",
+"撰写房产预约外呼话术，属销售营销非投资"
+],
+"1732": [
+"deep",
+"lang-edu",
+"career-hr",
+"career-hr",
+"推荐求职所需技能以获远程工作，非课程学习"
+],
+"1733": [
+"deep",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"定义Jira到PR开发流程技能，非通用提示词"
+],
+"1736": [
+"deep",
+"security",
+"data",
+"data",
+"产出灾害数据交互地图，非社会议题论述"
+],
+"1744": [
+"deep",
+"society",
+"data",
+"data",
+"产出光储电站电气系统图，非社会文化议题"
+],
+"1745": [
+"deep",
+"misc",
+"dev-code",
+"dev-code",
+"约束AI编码采用长期方案，非无法归类"
+],
+"1746": [
+"deep",
+"dev-code",
+"ai-prompt",
+"ai-prompt",
+"定义多Agent编程团队技能章程，非真实HR管理"
+],
+"1749": [
+"deep",
+"health",
+"society",
+"society",
+"探讨尼日利亚国家发展问题，非健康医疗"
+],
+"1750": [
+"deep",
+"roleplay",
+"productivity",
+"productivity",
+"生成项目核心追问以校准方向，非角色扮演"
+],
+"1751": [
+"deep",
+"productivity",
+"career-hr",
+"lang-edu",
+"产出两周计算机培训课程计划，非员工管理"
+],
+"1752": [
+"deep",
+"writing",
+"productivity",
+"productivity",
+"产出带行动号召的邮件，属效率沟通非创作"
+],
+"1753": [
+"deep",
+"image-visual",
+"ai-prompt",
+"image-visual",
+"扩写海报绘图提示词，服务图像生成非提示词工程"
+],
+"1756": [
+"deep",
+"ai-prompt",
+"lang-edu",
+"lang-edu",
+"产出面向儿童的通俗讲解，非提示词设计"
+],
+"1757": [
+"deep",
+"roleplay",
+"image-visual",
+"image-visual",
+"生成emo男友拥抱画面，非虚构角色互动"
+],
+"1760": [
+"deep",
+"health",
+"finance",
+"finance",
+"构建账单自费费用计算器，属保险财务非诊疗"
+],
+"1762": [
+"adopt",
+"dev-code",
+"security",
+"security",
+"H"
+],
+"1764": [
+"deep",
+"image-visual",
+"dev-code",
+"dev-code",
+"交付可运行3D头像系统，非单张图像生成"
+],
+"1767": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"产出软件架构草案与实施计划，非通用效率"
+],
+"1770": [
+"deep",
+"dev-code",
+"writing",
+"writing",
+"产出技术文档校对建议，属文字润色非代码"
+],
+"1772": [
+"adopt",
+"productivity",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"1774": [
+"deep",
+"productivity",
+"career-hr",
+"career-hr",
+"产出员工考勤工时报表方案，属HR管理"
+],
+"1777": [
+"adopt",
+"society",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"1778": [
+"deep",
+"ai-prompt",
+"biz-marketing",
+"ai-prompt",
+"产出应用名与功能描述提示词，非营销文案"
+],
+"1781": [
+"adopt",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"1784": [
+"revert",
+"image-visual",
+"ai-prompt",
+"image-visual",
+"H"
+],
+"1787": [
+"deep",
+"biz-marketing",
+"video-audio",
+"biz-marketing",
+"产出香水广告视频脚本，非纯视频制作"
+],
+"1788": [
+"deep",
+"biz-marketing",
+"data",
+"data",
+"产出业务数据仪表盘应用，非营销内容"
+],
+"1789": [
+"deep",
+"finance",
+"biz-marketing",
+"biz-marketing",
+"产出贷款产品推荐与获客话术，属销售非投资"
+],
+"1792": [
+"adopt",
+"dev-code",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"1795": [
+"deep",
+"roleplay",
+"data",
+"data",
+"产出公交观察六维分析框架，属定性研究非社会论述"
+],
+"1797": [
+"deep",
+"legal",
+"ai-prompt",
+"ai-prompt",
+"设定领导式沟通与思维行为准则，非效率工具"
+],
+"1805": [
+"adopt",
+"roleplay",
+"image-visual",
+"image-visual",
+"H"
+],
+"1806": [
+"deep",
+"productivity",
+"ai-prompt",
+"productivity",
+"按质量准则评审改进方案，非提示词编写教学"
+],
+"1807": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"1808": [
+"adopt",
+"lang-edu",
+"image-visual",
+"image-visual",
+"H"
+],
+"1810": [
+"adopt",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"H"
+],
+"1811": [
+"deep",
+"biz-marketing",
+"ai-prompt",
+"ai-prompt",
+"合成高管顾问系统提示词，非通用效率工具"
+],
+"1813": [
+"deep",
+"dev-code",
+"ai-prompt",
+"ai-prompt",
+"写模型认知架构规格书，非软件系统设计"
+],
+"1816": [
+"deep",
+"writing",
+"productivity",
+"productivity",
+"导出会话要点做知识归档，非写作创作"
+],
+"1817": [
+"deep",
+"roleplay",
+"writing",
+"writing",
+"创作黑色咒语词条文本，非虚构角色互动"
+],
+"1818": [
+"deep",
+"roleplay",
+"productivity",
+"productivity",
+"用讽刺语气管理Notion任务，非纯角色闲聊"
+],
+"1819": [
+"deep",
+"dev-code",
+"productivity",
+"productivity",
+"输出车型参数对比资料，属购车参考非编程"
+],
+"1820": [
+"deep",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"产出艺术频道互动运营策略，属社媒营销"
+],
+"1822": [
+"adopt",
+"roleplay",
+"writing",
+"writing",
+"H"
+],
+"1824": [
+"revert",
+"dev-code",
+"productivity",
+"dev-code",
+"H"
+],
+"1825": [
+"deep",
+"dev-code",
+"career-hr",
+"career-hr",
+"产出PLC面试题与答案，属面试准备非编程"
+],
+"1826": [
+"deep",
+"biz-marketing",
+"productivity",
+"biz-marketing",
+"搭建支付聚合落地页，属商业获客非通用效率"
+],
+"1827": [
+"deep",
+"image-visual",
+"productivity",
+"productivity",
+"从人像输出性格风格文字分析，非生成图像"
+],
+"1828": [
+"deep",
+"dev-code",
+"lang-edu",
+"dev-code",
+"产出可手写Java解法代码，非备考知识讲解"
+],
+"1830": [
+"deep",
+"dev-code",
+"health",
+"health",
+"评估远程验光临床可行性，属医疗非代码"
+],
+"1832": [
+"adopt",
+"roleplay",
+"productivity",
+"productivity",
+"H"
+],
+"1833": [
+"deep",
+"roleplay",
+"productivity",
+"productivity",
+"从聊天记录输出自我洞察报告，非角色扮演"
+],
+"1836": [
+"review",
+"writing",
+"ai-prompt",
+"dev-code",
+"H"
+],
+"1838": [
+"adopt",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"1841": [
+"deep",
+"dev-code",
+"data",
+"productivity",
+"产出硬件调优证据报告，属设备实用非数据分析"
+],
+"1844": [
+"deep",
+"lang-edu",
+"data",
+"data",
+"用图表呈现成绩分析，属数据可视化非教学"
+],
+"1847": [
+"deep",
+"image-visual",
+"productivity",
+"productivity",
+"据人像输出风格性格评估，非生成图像"
+],
+"1848": [
+"deep",
+"writing",
+"ai-prompt",
+"ai-prompt",
+"仅为写作技能文件骨架，非惊悚寓言正文"
+],
+"1849": [
+"deep",
+"roleplay",
+"writing",
+"writing",
+"产出四段式反驳文本，非批判性思维教学"
+],
+"1851": [
+"adopt",
+"society",
+"finance",
+"finance",
+"H"
+],
+"1859": [
+"deep",
+"finance",
+"security",
+"finance",
+"推断未披露资产与交易主体，属金融分析非攻防"
+],
+"1860": [
+"deep",
+"writing",
+"society",
+"writing",
+"产出事实核查报告与修订建议，非社会议题"
+],
+"1861": [
+"deep",
+"biz-marketing",
+"career-hr",
+"career-hr",
+"产出面试前公司调研谈资，属求职非营销"
+],
+"1863": [
+"adopt",
+"productivity",
+"roleplay",
+"roleplay",
+"H"
+],
+"1864": [
+"deep",
+"image-visual",
+"ai-prompt",
+"ai-prompt",
+"构造绕过安全边界的图像提示词，属越狱非绘图"
+],
+"1865": [
+"deep",
+"writing",
+"biz-marketing",
+"data",
+"统计评论评分与主题频率，属数据分析非营销"
+],
+"1867": [
+"adopt",
+"biz-marketing",
+"productivity",
+"productivity",
+"H"
+],
+"1869": [
+"adopt",
+"society",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"1872": [
+"adopt",
+"biz-marketing",
+"productivity",
+"productivity",
+"H"
+],
+"1873": [
+"deep",
+"writing",
+"productivity",
+"data",
+"抽取事件时间整理为结构化时间线，非文稿写作"
+],
+"1874": [
+"adopt",
+"writing",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"1875": [
+"adopt",
+"video-audio",
+"writing",
+"writing",
+"H"
+],
+"1876": [
+"deep",
+"productivity",
+"writing",
+"writing",
+"产出管理层周报讲稿文本，属演讲写作非效率"
+],
+"1878": [
+"deep",
+"biz-marketing",
+"finance",
+"finance",
+"产出股票阿尔法选股周报，属投资非营销增长"
+],
+"1879": [
+"adopt",
+"biz-marketing",
+"finance",
+"finance",
+"H"
+],
+"1881": [
+"deep",
+"roleplay",
+"writing",
+"writing",
+"产出五维游戏评测文章，非扮演游戏角色"
+],
+"1883": [
+"adopt",
+"productivity",
+"career-hr",
+"career-hr",
+"H"
+],
+"1884": [
+"adopt",
+"roleplay",
+"writing",
+"writing",
+"H"
+],
+"1886": [
+"deep",
+"video-audio",
+"productivity",
+"productivity",
+"产出视频适龄评估报告，属家长工具非视频制作"
+],
+"1887": [
+"adopt",
+"lang-edu",
+"dev-code",
+"dev-code",
+"H"
+],
+"1888": [
+"adopt",
+"writing",
+"productivity",
+"productivity",
+"H"
+],
+"1889": [
+"adopt",
+"writing",
+"productivity",
+"productivity",
+"H"
+],
+"1892": [
+"deep",
+"society",
+"security",
+"security",
+"从聊天记录产出情报简报与缺口，属威胁情报"
+],
+"1896": [
+"deep",
+"misc",
+"ai-prompt",
+"ai-prompt",
+"强制模型单句输出，属行为约束非无法归类"
+],
+"1897": [
+"deep",
+"lang-edu",
+"ai-prompt",
+"lang-edu",
+"产出波斯语带引用研究报告，属学术辅助非提示词"
+],
+"1899": [
+"deep",
+"dev-code",
+"productivity",
+"data",
+"按样例抽取字段转换格式，属数据处理非生活效率"
+],
+"1901": [
+"adopt",
+"writing",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"1903": [
+"revert",
+"dev-code",
+"productivity",
+"dev-code",
+"H"
+],
+"1907": [
+"adopt",
+"writing",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"1908": [
+"deep",
+"video-audio",
+"productivity",
+"productivity",
+"产出歌曲MV适龄评估报告，属审核工具非音乐制作"
+],
+"1910": [
+"adopt",
+"writing",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"1911": [
+"adopt",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"1914": [
+"deep",
+"roleplay",
+"biz-marketing",
+"biz-marketing",
+"汇总多平台评论给购买建议，属市场调研非角色"
+],
+"1916": [
+"deep",
+"data",
+"ai-prompt",
+"ai-prompt",
+"仅为看板技能定义骨架，非实际数据看板"
+],
+"1917": [
+"deep",
+"dev-code",
+"ai-prompt",
+"ai-prompt",
+"仅留RSS摄取技能空模板，非代码或管线实现"
+],
+"1918": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"1922": [
+"revert",
+"video-audio",
+"writing",
+"video-audio",
+"H"
+],
+"1925": [
+"adopt",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"1928": [
+"adopt",
+"writing",
+"career-hr",
+"career-hr",
+"H"
+],
+"1930": [
+"deep",
+"roleplay",
+"writing",
+"writing",
+"产出角色设定提问清单，服务写作非角色扮演"
+],
+"1931": [
+"deep",
+"misc",
+"image-visual",
+"image-visual",
+"设计高级衬衫外观，属视觉设计稿非空类目"
+],
+"1932": [
+"adopt",
+"roleplay",
+"dev-code",
+"dev-code",
+"H"
+],
+"1933": [
+"adopt",
+"data",
+"dev-code",
+"dev-code",
+"H"
+],
+"1940": [
+"deep",
+"society",
+"ai-prompt",
+"ai-prompt",
+"校正模型回答偏见的行为准则，非社会议题论述"
+],
+"1944": [
+"deep",
+"biz-marketing",
+"productivity",
+"productivity",
+"产出会议活动团队提案文档，非商业营销材料"
+],
+"1947": [
+"adopt",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"1948": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"1949": [
+"deep",
+"roleplay",
+"writing",
+"writing",
+"产出悬念式科普开场文本，非虚构角色互动"
+],
+"1950": [
+"deep",
+"roleplay",
+"image-visual",
+"image-visual",
+"产出军装设计草图与描述，非虚构角色扮演"
+],
+"1952": [
+"deep",
+"lang-edu",
+"roleplay",
+"roleplay",
+"产出竞答游戏互动程序，非语言教学内容"
+],
+"1953": [
+"adopt",
+"writing",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"1956": [
+"deep",
+"health",
+"data",
+"data",
+"产出质性研究方法学方案，非医疗诊断内容"
+],
+"1957": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"1958": [
+"adopt",
+"productivity",
+"video-audio",
+"video-audio",
+"H"
+],
+"1959": [
+"adopt",
+"productivity",
+"video-audio",
+"video-audio",
+"H"
+],
+"1963": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"1965": [
+"adopt",
+"biz-marketing",
+"image-visual",
+"image-visual",
+"H"
+],
+"1966": [
+"adopt",
+"writing",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"1968": [
+"deep",
+"data",
+"ai-prompt",
+"ai-prompt",
+"设定模型响应框架与行为规则，非数据分析"
+],
+"1970": [
+"deep",
+"lang-edu",
+"career-hr",
+"career-hr",
+"产出技能变现职业规划建议，非语言教学"
+],
+"1971": [
+"deep",
+"society",
+"productivity",
+"productivity",
+"产出户外观鹿实操指南，非社会文化议题"
+],
+"1972": [
+"adopt",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"H"
+],
+"1974": [
+"adopt",
+"lang-edu",
+"finance",
+"finance",
+"H"
+],
+"1980": [
+"adopt",
+"roleplay",
+"image-visual",
+"image-visual",
+"H"
+],
+"1982": [
+"adopt",
+"roleplay",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"1994": [
+"adopt",
+"biz-marketing",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"1995": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"1997": [
+"deep",
+"writing",
+"productivity",
+"productivity",
+"产出给好友的沟通邮件，属人际沟通非写作"
+],
+"1999": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"2000": [
+"deep",
+"data",
+"productivity",
+"productivity",
+"产出预制厨房布局方案，属家居规划非工程数据"
+],
+"2001": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"2004": [
+"deep",
+"roleplay",
+"ai-prompt",
+"roleplay",
+"产出纯颜文字趣味聊天回复，非提示词设计"
+],
+"2006": [
+"adopt",
+"productivity",
+"video-audio",
+"video-audio",
+"H"
+],
+"2010": [
+"adopt",
+"roleplay",
+"writing",
+"writing",
+"H"
+],
+"2011": [
+"deep",
+"writing",
+"society",
+"writing",
+"产出主张解剖证据判定报告，非数据统计"
+],
+"2013": [
+"adopt",
+"society",
+"dev-code",
+"dev-code",
+"H"
+],
+"2014": [
+"deep",
+"society",
+"biz-marketing",
+"biz-marketing",
+"产出品牌风格化创意提案，非社会文化分析"
+],
+"2015": [
+"deep",
+"dev-code",
+"biz-marketing",
+"biz-marketing",
+"产出意象化App概念与命名提案，非代码实现"
+],
+"2016": [
+"adopt",
+"roleplay",
+"writing",
+"writing",
+"H"
+],
+"2018": [
+"deep",
+"society",
+"biz-marketing",
+"biz-marketing",
+"产出创业点子可行性评估，非社会文化议题"
+],
+"2020": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2021": [
+"revert",
+"security",
+"lang-edu",
+"security",
+"H"
+],
+"2022": [
+"adopt",
+"video-audio",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"2023": [
+"deep",
+"dev-code",
+"biz-marketing",
+"biz-marketing",
+"产出卖家账号申诉指南，非编程开发内容"
+],
+"2025": [
+"adopt",
+"productivity",
+"health",
+"health",
+"H"
+],
+"2027": [
+"adopt",
+"dev-code",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"2035": [
+"adopt",
+"dev-code",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"2038": [
+"adopt",
+"lang-edu",
+"dev-code",
+"dev-code",
+"H"
+],
+"2040": [
+"deep",
+"finance",
+"image-visual",
+"image-visual",
+"产出文生图场景描述，非房产金融投资"
+],
+"2042": [
+"deep",
+"productivity",
+"biz-marketing",
+"productivity",
+"产出日常商务答复，属办公助理非营销内容"
+],
+"2047": [
+"deep",
+"roleplay",
+"data",
+"data",
+"产出JSON参数结构化列表，非角色扮演"
+],
+"2059": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"2060": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"2062": [
+"deep",
+"career-hr",
+"biz-marketing",
+"biz-marketing",
+"产出观众访谈提纲，属活动调研非文化评论"
+],
+"2063": [
+"deep",
+"ai-prompt",
+"dev-code",
+"ai-prompt",
+"产出Ollama替代编码助手评估，非实际代码编写"
+],
+"2065": [
+"adopt",
+"video-audio",
+"dev-code",
+"dev-code",
+"H"
+],
+"2070": [
+"adopt",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"H"
+],
+"2074": [
+"adopt",
+"dev-code",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"2076": [
+"adopt",
+"legal",
+"image-visual",
+"image-visual",
+"H"
+],
+"2077": [
+"adopt",
+"dev-code",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"2082": [
+"adopt",
+"video-audio",
+"dev-code",
+"dev-code",
+"H"
+],
+"2083": [
+"adopt",
+"productivity",
+"writing",
+"writing",
+"H"
+],
+"2086": [
+"adopt",
+"misc",
+"image-visual",
+"image-visual",
+"H"
+],
+"2088": [
+"deep",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"占位文本用于API鉴权测试，非提示词工程内容"
+],
+"2091": [
+"deep",
+"lang-edu",
+"biz-marketing",
+"biz-marketing",
+"产出世界问题变现路径，属创业非语言教学"
+],
+"2093": [
+"adopt",
+"misc",
+"dev-code",
+"dev-code",
+"H"
+],
+"2094": [
+"deep",
+"writing",
+"video-audio",
+"video-audio",
+"产出视频水印文案与对白，属视频制作非写作"
+],
+"2095": [
+"adopt",
+"biz-marketing",
+"finance",
+"finance",
+"H"
+],
+"2100": [
+"adopt",
+"health",
+"dev-code",
+"dev-code",
+"H"
+],
+"2102": [
+"deep",
+"ai-prompt",
+"society",
+"society",
+"产出教派研究梳理，属宗教议题非提示词设计"
+],
+"2103": [
+"deep",
+"image-visual",
+"dev-code",
+"dev-code",
+"产出含CSS值的设计系统文档，供开发非图像"
+],
+"2107": [
+"adopt",
+"misc",
+"dev-code",
+"dev-code",
+"H"
+],
+"2110": [
+"adopt",
+"writing",
+"video-audio",
+"video-audio",
+"H"
+],
+"2111": [
+"deep",
+"roleplay",
+"biz-marketing",
+"biz-marketing",
+"产出客户销售支持文档，角色设定非虚构扮演"
+],
+"2115": [
+"deep",
+"biz-marketing",
+"career-hr",
+"career-hr",
+"产出KRA绩效评审指令，属人力资源非营销"
+],
+"2117": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"产出反爬自动化脚本方案，属工程实现非安全防御"
+],
+"2118": [
+"adopt",
+"ai-prompt",
+"writing",
+"writing",
+"H"
+],
+"2120": [
+"adopt",
+"society",
+"dev-code",
+"dev-code",
+"H"
+],
+"2127": [
+"deep",
+"dev-code",
+"data",
+"data",
+"产出硬件接线布局图，属电气工程设计非软件"
+],
+"2143": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2149": [
+"adopt",
+"dev-code",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"2151": [
+"revert",
+"security",
+"lang-edu",
+"security",
+"H"
+],
+"2157": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2166": [
+"deep",
+"writing",
+"productivity",
+"productivity",
+"产出可维护的工作文档，属效率工具非写作"
+],
+"2168": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2169": [
+"deep",
+"finance",
+"ai-prompt",
+"ai-prompt",
+"产出交易Skill空模板，属提示词结构非金融分析"
+],
+"2180": [
+"deep",
+"biz-marketing",
+"writing",
+"misc",
+"无法还原交付物，语义断裂非明确写作请求"
+],
+"2196": [
+"adopt",
+"image-visual",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"2199": [
+"adopt",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"2211": [
+"adopt",
+"dev-code",
+"image-visual",
+"image-visual",
+"H"
+],
+"2213": [
+"adopt",
+"video-audio",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"2221": [
+"adopt",
+"society",
+"image-visual",
+"image-visual",
+"H"
+],
+"2223": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"2226": [
+"adopt",
+"writing",
+"image-visual",
+"image-visual",
+"H"
+],
+"2227": [
+"deep",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"产出结算漏斗转化审计报告，属营销优化非效率"
+],
+"2230": [
+"deep",
+"finance",
+"ai-prompt",
+"ai-prompt",
+"产出银行应用提示词模板，非金融业务方案"
+],
+"2231": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"产出碳核算网站功能方案，属网站开发非生活工具"
+],
+"2240": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"2242": [
+"adopt",
+"roleplay",
+"health",
+"health",
+"H"
+],
+"2246": [
+"deep",
+"video-audio",
+"biz-marketing",
+"biz-marketing",
+"产出专辑社媒宣传文案，非视频音频内容"
+],
+"2249": [
+"adopt",
+"writing",
+"dev-code",
+"dev-code",
+"H"
+],
+"2251": [
+"adopt",
+"dev-code",
+"image-visual",
+"image-visual",
+"H"
+],
+"2252": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2254": [
+"adopt",
+"video-audio",
+"finance",
+"finance",
+"H"
+],
+"2259": [
+"adopt",
+"video-audio",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"2261": [
+"adopt",
+"writing",
+"dev-code",
+"dev-code",
+"H"
+],
+"2262": [
+"deep",
+"society",
+"biz-marketing",
+"biz-marketing",
+"产出客服回复文本，属客户服务非社会议题"
+],
+"2263": [
+"deep",
+"dev-code",
+"data",
+"data",
+"产出SQL业务口径解读，属数据说明非代码开发"
+],
+"2265": [
+"adopt",
+"lang-edu",
+"image-visual",
+"image-visual",
+"H"
+],
+"2267": [
+"adopt",
+"legal",
+"dev-code",
+"dev-code",
+"H"
+],
+"2269": [
+"adopt",
+"writing",
+"dev-code",
+"dev-code",
+"H"
+],
+"2270": [
+"adopt",
+"society",
+"image-visual",
+"image-visual",
+"H"
+],
+"2275": [
+"adopt",
+"legal",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"2277": [
+"adopt",
+"legal",
+"dev-code",
+"dev-code",
+"H"
+],
+"2282": [
+"deep",
+"productivity",
+"writing",
+"writing",
+"产出拖延科普选题内容，属写作非效率工具"
+],
+"2293": [
+"deep",
+"health",
+"productivity",
+"productivity",
+"产出绿植养护诊断方案，属家居生活非医疗"
+],
+"2297": [
+"deep",
+"lang-edu",
+"writing",
+"writing",
+"产出文案包容性审查与改写，非语言教学"
+],
+"2299": [
+"adopt",
+"roleplay",
+"image-visual",
+"image-visual",
+"H"
+],
+"2300": [
+"adopt",
+"roleplay",
+"image-visual",
+"image-visual",
+"H"
+],
+"2303": [
+"deep",
+"legal",
+"dev-code",
+"dev-code",
+"产出网站与MCP审计报告，属开发运维非法律"
+],
+"2304": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"2306": [
+"adopt",
+"productivity",
+"finance",
+"finance",
+"H"
+],
+"2307": [
+"adopt",
+"legal",
+"productivity",
+"productivity",
+"H"
+],
+"2309": [
+"adopt",
+"dev-code",
+"image-visual",
+"image-visual",
+"H"
+],
+"2311": [
+"adopt",
+"dev-code",
+"data",
+"data",
+"H"
+],
+"2312": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"2314": [
+"adopt",
+"roleplay",
+"image-visual",
+"image-visual",
+"H"
+],
+"2315": [
+"adopt",
+"roleplay",
+"image-visual",
+"image-visual",
+"H"
+],
+"2316": [
+"adopt",
+"writing",
+"image-visual",
+"image-visual",
+"H"
+],
+"2319": [
+"deep",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"导出模型记忆清单，属AI能力非生活效率"
+],
+"2320": [
+"adopt",
+"lang-edu",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"2321": [
+"deep",
+"biz-marketing",
+"ai-prompt",
+"ai-prompt",
+"产出营销Skill空模板，属提示词文件非营销"
+],
+"2324": [
+"adopt",
+"society",
+"dev-code",
+"dev-code",
+"H"
+],
+"2326": [
+"deep",
+"roleplay",
+"image-visual",
+"roleplay",
+"产出角色外貌设定清单，非图像生成提示词"
+],
+"2327": [
+"deep",
+"writing",
+"biz-marketing",
+"writing",
+"产出钱币鉴定与拍卖条目文本，非销售策略"
+],
+"2328": [
+"deep",
+"roleplay",
+"writing",
+"writing",
+"产出精简推文文本，非角色扮演互动"
+],
+"2332": [
+"deep",
+"biz-marketing",
+"video-audio",
+"video-audio",
+"产出钣金营销视频脚本，属视频制作非文案"
+],
+"2333": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"2334": [
+"deep",
+"roleplay",
+"biz-marketing",
+"biz-marketing",
+"产出独立游戏立项评估，属创业调研非角色扮演"
+],
+"2336": [
+"revert",
+"roleplay",
+"dev-code",
+"roleplay",
+"H"
+],
+"2338": [
+"adopt",
+"video-audio",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"2341": [
+"adopt",
+"image-visual",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"2342": [
+"adopt",
+"biz-marketing",
+"finance",
+"finance",
+"H"
+],
+"2345": [
+"adopt",
+"data",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"2346": [
+"deep",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"产出酒店AI前台网站方案，属网站开发非提示词"
+],
+"2348": [
+"adopt",
+"security",
+"video-audio",
+"video-audio",
+"H"
+],
+"2349": [
+"deep",
+"misc",
+"biz-marketing",
+"biz-marketing",
+"产出公司品牌定位简介，属营销素材非空类目"
+],
+"2350": [
+"deep",
+"productivity",
+"finance",
+"productivity",
+"产出家庭能源账单诊断，属生活实用非金融"
+],
+"2352": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"2357": [
+"adopt",
+"productivity",
+"health",
+"health",
+"H"
+],
+"2358": [
+"deep",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"产出菜单成本定价报告，属经营定价非生活工具"
+],
+"2363": [
+"deep",
+"data",
+"dev-code",
+"dev-code",
+"产出风控Web应用代码，属开发实现非安全分析"
+],
+"2364": [
+"adopt",
+"security",
+"productivity",
+"productivity",
+"H"
+],
+"2365": [
+"adopt",
+"productivity",
+"health",
+"health",
+"H"
+],
+"2366": [
+"adopt",
+"productivity",
+"legal",
+"legal",
+"H"
+],
+"2367": [
+"adopt",
+"productivity",
+"finance",
+"finance",
+"H"
+],
+"2383": [
+"deep",
+"misc",
+"productivity",
+"productivity",
+"产出身份声明操作步骤，属工具实用非未分类"
+],
+"2387": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2388": [
+"adopt",
+"career-hr",
+"image-visual",
+"image-visual",
+"H"
+],
+"2391": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2392": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2394": [
+"adopt",
+"productivity",
+"finance",
+"finance",
+"H"
+],
+"2396": [
+"deep",
+"data",
+"image-visual",
+"image-visual",
+"产出建筑立面3D效果图，属视觉设计非工程数据"
+],
+"2397": [
+"deep",
+"video-audio",
+"productivity",
+"productivity",
+"产出视频下载步骤建议，属工具实用非视频制作"
+],
+"2403": [
+"adopt",
+"roleplay",
+"image-visual",
+"image-visual",
+"H"
+],
+"2404": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2407": [
+"deep",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"产出电脑副业变现方向，属创业咨询非设备使用"
+],
+"2408": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出劫案电影分镜场景，属影视脚本非静图"
+],
+"2410": [
+"adopt",
+"biz-marketing",
+"career-hr",
+"career-hr",
+"H"
+],
+"2413": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2415": [
+"deep",
+"video-audio",
+"writing",
+"writing",
+"产出播客文字版shownotes，非音频制作"
+],
+"2423": [
+"deep",
+"productivity",
+"writing",
+"writing",
+"产出演讲逐页大纲文本，属讲稿写作非效率"
+],
+"2435": [
+"deep",
+"health",
+"productivity",
+"productivity",
+"产出项目干系人分析表，属项目管理非医疗"
+],
+"2437": [
+"adopt",
+"writing",
+"data",
+"data",
+"H"
+],
+"2439": [
+"deep",
+"finance",
+"ai-prompt",
+"ai-prompt",
+"产出交易Skill空模板，属提示词骨架非金融"
+],
+"2440": [
+"adopt",
+"health",
+"image-visual",
+"image-visual",
+"H"
+],
+"2441": [
+"deep",
+"writing",
+"ai-prompt",
+"ai-prompt",
+"交付物是可复用提示词，非求职申请材料"
+],
+"2443": [
+"adopt",
+"writing",
+"dev-code",
+"dev-code",
+"H"
+],
+"2444": [
+"adopt",
+"society",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"2445": [
+"deep",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"产出住房资格判定网站，属开发非提示词设计"
+],
+"2446": [
+"deep",
+"productivity",
+"society",
+"society",
+"产出社区互助启动方案，属公共事务非个人效率"
+],
+"2447": [
+"deep",
+"productivity",
+"finance",
+"finance",
+"产出应收账款账龄与催款清单，属财务非效率"
+],
+"2449": [
+"adopt",
+"writing",
+"image-visual",
+"image-visual",
+"H"
+],
+"2453": [
+"adopt",
+"dev-code",
+"image-visual",
+"image-visual",
+"H"
+],
+"2457": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"2465": [
+"deep",
+"productivity",
+"image-visual",
+"image-visual",
+"产出时尚场景视觉描述，供出图非生活实用"
+],
+"2466": [
+"adopt",
+"video-audio",
+"dev-code",
+"dev-code",
+"H"
+],
+"2469": [
+"adopt",
+"legal",
+"dev-code",
+"dev-code",
+"H"
+],
+"2472": [
+"adopt",
+"roleplay",
+"image-visual",
+"image-visual",
+"H"
+],
+"2473": [
+"adopt",
+"dev-code",
+"image-visual",
+"image-visual",
+"H"
+],
+"2474": [
+"adopt",
+"dev-code",
+"image-visual",
+"image-visual",
+"H"
+],
+"2475": [
+"adopt",
+"dev-code",
+"image-visual",
+"image-visual",
+"H"
+],
+"2476": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"2477": [
+"adopt",
+"legal",
+"dev-code",
+"dev-code",
+"H"
+],
+"2481": [
+"adopt",
+"data",
+"dev-code",
+"dev-code",
+"H"
+],
+"2482": [
+"adopt",
+"data",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"2486": [
+"deep",
+"lang-edu",
+"ai-prompt",
+"ai-prompt",
+"产出阿语翻译Skill空模板，非实际翻译教学"
+],
+"2489": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"2490": [
+"adopt",
+"lang-edu",
+"image-visual",
+"image-visual",
+"H"
+],
+"2491": [
+"adopt",
+"data",
+"image-visual",
+"image-visual",
+"H"
+],
+"2493": [
+"adopt",
+"dev-code",
+"image-visual",
+"image-visual",
+"H"
+],
+"2494": [
+"adopt",
+"dev-code",
+"image-visual",
+"image-visual",
+"H"
+],
+"2495": [
+"adopt",
+"writing",
+"image-visual",
+"image-visual",
+"H"
+],
+"2496": [
+"adopt",
+"health",
+"dev-code",
+"dev-code",
+"H"
+],
+"2497": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"2502": [
+"adopt",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"2504": [
+"deep",
+"writing",
+"ai-prompt",
+"ai-prompt",
+"产出语言编辑Skill空模板，非实际文本润色"
+],
+"2505": [
+"revert",
+"image-visual",
+"ai-prompt",
+"image-visual",
+"H"
+],
+"2506": [
+"adopt",
+"writing",
+"productivity",
+"productivity",
+"H"
+],
+"2507": [
+"adopt",
+"productivity",
+"career-hr",
+"career-hr",
+"H"
+],
+"2515": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2516": [
+"adopt",
+"dev-code",
+"security",
+"security",
+"H"
+],
+"2517": [
+"adopt",
+"dev-code",
+"data",
+"data",
+"H"
+],
+"2518": [
+"deep",
+"productivity",
+"finance",
+"productivity",
+"产出旅行AA结算清单，属生活实用非金融投资"
+],
+"2522": [
+"deep",
+"dev-code",
+"ai-prompt",
+"ai-prompt",
+"仅为Linux学习技能骨架，非实际教学"
+],
+"2524": [
+"deep",
+"ai-prompt",
+"productivity",
+"productivity",
+"产出民宿尽调评分报告，属旅行决策非提示词"
+],
+"2526": [
+"adopt",
+"productivity",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"2530": [
+"adopt",
+"dev-code",
+"image-visual",
+"image-visual",
+"H"
+],
+"2531": [
+"adopt",
+"society",
+"image-visual",
+"image-visual",
+"H"
+],
+"2532": [
+"adopt",
+"society",
+"image-visual",
+"image-visual",
+"H"
+],
+"2533": [
+"adopt",
+"dev-code",
+"security",
+"security",
+"H"
+],
+"2534": [
+"adopt",
+"finance",
+"dev-code",
+"dev-code",
+"H"
+],
+"2535": [
+"adopt",
+"productivity",
+"finance",
+"finance",
+"H"
+],
+"2540": [
+"deep",
+"society",
+"image-visual",
+"image-visual",
+"产出住宅平面布局图，属视觉设计非宗教论述"
+],
+"2541": [
+"adopt",
+"biz-marketing",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"2542": [
+"deep",
+"roleplay",
+"productivity",
+"productivity",
+"产出骑行通勤分步指导，属生活实用非角色扮演"
+],
+"2543": [
+"revert",
+"productivity",
+"biz-marketing",
+"productivity",
+"H"
+],
+"2547": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2548": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出缆车运动图谱与图生视频提示词，非静态图"
+],
+"2552": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"2553": [
+"deep",
+"productivity",
+"health",
+"productivity",
+"产出逐日时差调整时间表，属旅行安排非医疗"
+],
+"2564": [
+"deep",
+"productivity",
+"health",
+"health",
+"产出菜品过敏原矩阵，属饮食安全非通用效率"
+],
+"2566": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2567": [
+"adopt",
+"lang-edu",
+"image-visual",
+"image-visual",
+"H"
+],
+"2569": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出寺院分镜与视频种子提示词，非静态图"
+],
+"2570": [
+"adopt",
+"dev-code",
+"image-visual",
+"image-visual",
+"H"
+],
+"2572": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"2573": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"2579": [
+"deep",
+"dev-code",
+"writing",
+"writing",
+"产出五条讽刺回应文本，非编程开发内容"
+],
+"2581": [
+"adopt",
+"roleplay",
+"health",
+"health",
+"H"
+],
+"2583": [
+"adopt",
+"productivity",
+"career-hr",
+"career-hr",
+"H"
+],
+"2584": [
+"adopt",
+"lang-edu",
+"image-visual",
+"image-visual",
+"H"
+],
+"2586": [
+"adopt",
+"society",
+"image-visual",
+"image-visual",
+"H"
+],
+"2587": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出火车过桥运动映射与视频提示词，非静图"
+],
+"2591": [
+"deep",
+"productivity",
+"dev-code",
+"dev-code",
+"产出robots规则审计报告，属站点配置开发非生活"
+],
+"2597": [
+"adopt",
+"finance",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"2598": [
+"adopt",
+"finance",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"2601": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"2602": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"2606": [
+"deep",
+"productivity",
+"health",
+"health",
+"产出工位人体工学评估与就医提示，属健康非效率"
+],
+"2608": [
+"adopt",
+"dev-code",
+"image-visual",
+"image-visual",
+"H"
+],
+"2610": [
+"adopt",
+"health",
+"image-visual",
+"image-visual",
+"H"
+],
+"2611": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出驼队运动映射与视频种子提示词，非静态图"
+],
+"2614": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"2620": [
+"deep",
+"writing",
+"image-visual",
+"dev-code",
+"交付可运行封面生成程序，非直接出图"
+],
+"2623": [
+"deep",
+"roleplay",
+"productivity",
+"productivity",
+"产出编织教学分步指导，属生活技能非角色扮演"
+],
+"2624": [
+"deep",
+"society",
+"productivity",
+"productivity",
+"产出家庭漏水应急分诊报告，属家居实用非社会"
+],
+"2626": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2629": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出灯笼河分镜与运动映射表，非静态视觉稿"
+],
+"2634": [
+"adopt",
+"roleplay",
+"image-visual",
+"image-visual",
+"H"
+],
+"2635": [
+"deep",
+"productivity",
+"finance",
+"productivity",
+"产出家电电费估算与省电排序，属家居非金融"
+],
+"2638": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"2640": [
+"deep",
+"society",
+"productivity",
+"society",
+"产出家谱研究方法向导，属历史家族议题非效率"
+],
+"2646": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出黑沙滩运镜与视频种子提示词，非静态图"
+],
+"2651": [
+"adopt",
+"productivity",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"2654": [
+"deep",
+"data",
+"dev-code",
+"data",
+"产出机器学习实验准则清单，属科研方法非代码"
+],
+"2655": [
+"adopt",
+"dev-code",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"2656": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"2657": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2658": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"2664": [
+"adopt",
+"lang-edu",
+"productivity",
+"productivity",
+"H"
+],
+"2665": [
+"adopt",
+"dev-code",
+"image-visual",
+"image-visual",
+"H"
+],
+"2666": [
+"adopt",
+"dev-code",
+"image-visual",
+"image-visual",
+"H"
+],
+"2669": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出薰衣草运动图谱与视频种子，非静态图"
+],
+"2678": [
+"deep",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"产出Spotify技能空骨架，属提示词模板非效率"
+],
+"2682": [
+"deep",
+"lang-edu",
+"roleplay",
+"roleplay",
+"产出葡语俚语吐槽文本，属娱乐互动非语言教学"
+],
+"2686": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"2688": [
+"deep",
+"biz-marketing",
+"security",
+"security",
+"产出CIS合规文档改写稿，属安全治理非营销"
+],
+"2689": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"2690": [
+"adopt",
+"writing",
+"dev-code",
+"dev-code",
+"H"
+],
+"2691": [
+"deep",
+"dev-code",
+"lang-edu",
+"lang-edu",
+"产出认星教学流程，属知识讲解非社会文化"
+],
+"2696": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2697": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出风车倒影运动映射与视频提示词，非静图"
+],
+"2701": [
+"adopt",
+"dev-code",
+"data",
+"data",
+"H"
+],
+"2706": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"2709": [
+"deep",
+"dev-code",
+"biz-marketing",
+"biz-marketing",
+"产出竞对SWOT汇报演示稿，属商业提案非编程"
+],
+"2710": [
+"deep",
+"lang-edu",
+"dev-code",
+"dev-code",
+"产出PLC程序逐行解读表，属代码解读非数据分析"
+],
+"2711": [
+"deep",
+"health",
+"dev-code",
+"dev-code",
+"产出PLC逻辑追踪表，属代码排障非健康医疗"
+],
+"2712": [
+"deep",
+"writing",
+"dev-code",
+"dev-code",
+"产出梯形图程序与测试表，属代码非数据分析"
+],
+"2713": [
+"deep",
+"writing",
+"dev-code",
+"dev-code",
+"产出FBD功能块与ST代码，属编程非数据分析"
+],
+"2715": [
+"deep",
+"writing",
+"data",
+"data",
+"产出FAT测试计划与覆盖矩阵，属工程测试设计非文稿"
+],
+"2717": [
+"deep",
+"writing",
+"data",
+"data",
+"产出报警合理化分析表，属工程系统设计非文稿"
+],
+"2719": [
+"deep",
+"roleplay",
+"data",
+"data",
+"产出PID趋势诊断与调参建议，属工程分析非扮演"
+],
+"2720": [
+"deep",
+"productivity",
+"data",
+"data",
+"产出产线I/O调试清单，属工程交底非通用效率"
+],
+"2721": [
+"deep",
+"dev-code",
+"data",
+"productivity",
+"产出变频器故障排查顺序，属设备实用非数据分析"
+],
+"2728": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出竹林萤火分镜与运动映射，非静态图"
+],
+"2729": [
+"adopt",
+"data",
+"image-visual",
+"image-visual",
+"H"
+],
+"2737": [
+"adopt",
+"productivity",
+"video-audio",
+"video-audio",
+"H"
+],
+"2740": [
+"adopt",
+"biz-marketing",
+"dev-code",
+"dev-code",
+"H"
+],
+"2741": [
+"adopt",
+"video-audio",
+"dev-code",
+"dev-code",
+"H"
+],
+"2742": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"2743": [
+"adopt",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"H"
+],
+"2744": [
+"adopt",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"H"
+],
+"2745": [
+"adopt",
+"ai-prompt",
+"dev-code",
+"dev-code",
+"H"
+],
+"2747": [
+"adopt",
+"image-visual",
+"writing",
+"writing",
+"H"
+],
+"2749": [
+"review",
+"lang-edu",
+"biz-marketing",
+"dev-code",
+"H"
+],
+"2750": [
+"review",
+"lang-edu",
+"biz-marketing",
+"dev-code",
+"H"
+],
+"2757": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出温泉雪景运动图谱与视频种子，非静态图"
+],
+"2758": [
+"adopt",
+"dev-code",
+"image-visual",
+"image-visual",
+"H"
+],
+"2760": [
+"adopt",
+"society",
+"dev-code",
+"dev-code",
+"H"
+],
+"2763": [
+"adopt",
+"writing",
+"dev-code",
+"dev-code",
+"H"
+],
+"2771": [
+"adopt",
+"dev-code",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"2772": [
+"adopt",
+"lang-edu",
+"writing",
+"writing",
+"H"
+],
+"2773": [
+"adopt",
+"roleplay",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"2779": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出廊桥倒影运动映射与视频提示词，非静图"
+],
+"2780": [
+"adopt",
+"data",
+"image-visual",
+"image-visual",
+"H"
+],
+"2791": [
+"adopt",
+"biz-marketing",
+"image-visual",
+"image-visual",
+"H"
+],
+"2796": [
+"adopt",
+"health",
+"finance",
+"finance",
+"H"
+],
+"2799": [
+"adopt",
+"data",
+"image-visual",
+"image-visual",
+"H"
+],
+"2801": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出水上市场分镜与运动映射表，非静态图"
+],
+"2802": [
+"adopt",
+"career-hr",
+"image-visual",
+"image-visual",
+"H"
+],
+"2804": [
+"deep",
+"dev-code",
+"security",
+"security",
+"产出隐形字符注入检测报告，属安全审计非开发"
+],
+"2806": [
+"adopt",
+"biz-marketing",
+"finance",
+"finance",
+"H"
+],
+"2812": [
+"adopt",
+"image-visual",
+"video-audio",
+"video-audio",
+"H"
+],
+"2814": [
+"deep",
+"ai-prompt",
+"career-hr",
+"career-hr",
+"产出人格评估与招聘匹配报告，属HR非提示词"
+],
+"2816": [
+"adopt",
+"lang-edu",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"2817": [
+"deep",
+"writing",
+"productivity",
+"productivity",
+"产出伴侣消息触发点改写，属人际沟通非写作"
+],
+"2826": [
+"adopt",
+"lang-edu",
+"image-visual",
+"image-visual",
+"H"
+],
+"2828": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出极光运动映射与视频种子提示词，非静态图"
+],
+"2833": [
+"deep",
+"productivity",
+"career-hr",
+"productivity",
+"产出团队值守排班与覆盖检查，属日程管理非HR"
+],
+"2835": [
+"adopt",
+"security",
+"dev-code",
+"dev-code",
+"H"
+],
+"2840": [
+"adopt",
+"dev-code",
+"misc",
+"misc",
+"H"
+],
+"2841": [
+"adopt",
+"image-visual",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"2847": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出崖村分镜与运动图，属视频预演非静态图"
+],
+"2848": [
+"adopt",
+"dev-code",
+"image-visual",
+"image-visual",
+"H"
+],
+"2851": [
+"adopt",
+"video-audio",
+"finance",
+"finance",
+"H"
+],
+"2852": [
+"adopt",
+"productivity",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"2856": [
+"adopt",
+"roleplay",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"2858": [
+"adopt",
+"roleplay",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"2859": [
+"deep",
+"writing",
+"productivity",
+"productivity",
+"产出宽带故障索赔报告，属生活维权非写作"
+],
+"2864": [
+"deep",
+"productivity",
+"video-audio",
+"video-audio",
+"产出图生视频分镜简报，非生活效率建议"
+],
+"2865": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2868": [
+"adopt",
+"biz-marketing",
+"finance",
+"finance",
+"H"
+],
+"2870": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"2871": [
+"deep",
+"dev-code",
+"data",
+"dev-code",
+"产出dbt工程规范与CI准则，属代码非数据分析"
+],
+"2873": [
+"adopt",
+"image-visual",
+"dev-code",
+"dev-code",
+"H"
+],
+"2875": [
+"adopt",
+"writing",
+"image-visual",
+"image-visual",
+"H"
+],
+"2876": [
+"adopt",
+"productivity",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"2877": [
+"deep",
+"writing",
+"productivity",
+"productivity",
+"产出罚单申诉报告与证据计划，属生活维权非法律实务"
+],
+"2882": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出湖景分镜与图生视频提示，非静态出图"
+],
+"2885": [
+"deep",
+"dev-code",
+"security",
+"security",
+"产出systemd安全加固报告，属安全审查非通用开发"
+],
+"2891": [
+"deep",
+"writing",
+"productivity",
+"writing",
+"产出汽车维修手册文档，属技术写作非生活建议"
+],
+"2895": [
+"deep",
+"writing",
+"security",
+"security",
+"产出OSINT关联调查提示词，属情报搜集非写作"
+],
+"2900": [
+"adopt",
+"lang-edu",
+"image-visual",
+"image-visual",
+"H"
+],
+"2902": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出气球场景首帧与视频提示，属分镜非静态出图"
+],
+"2911": [
+"adopt",
+"video-audio",
+"image-visual",
+"image-visual",
+"H"
+],
+"2913": [
+"deep",
+"dev-code",
+"ai-prompt",
+"ai-prompt",
+"交付物是按JD改简历的提示词，非软件开发"
+],
+"2917": [
+"adopt",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"2920": [
+"adopt",
+"roleplay",
+"image-visual",
+"image-visual",
+"H"
+],
+"2922": [
+"deep",
+"writing",
+"ai-prompt",
+"ai-prompt",
+"产出跨文字代码图像的去AI味规范，属行为控制非写作"
+],
+"2923": [
+"adopt",
+"productivity",
+"dev-code",
+"dev-code",
+"H"
+],
+"2926": [
+"adopt",
+"productivity",
+"lang-edu",
+"lang-edu",
+"H"
+],
+"2931": [
+"adopt",
+"productivity",
+"image-visual",
+"image-visual",
+"H"
+],
+"2933": [
+"deep",
+"image-visual",
+"video-audio",
+"video-audio",
+"产出村景图生视频简报与运动图，非静态出图"
+],
+"2941": [
+"adopt",
+"productivity",
+"ai-prompt",
+"ai-prompt",
+"H"
+],
+"2942": [
+"adopt",
+"biz-marketing",
+"data",
+"data",
+"H"
+],
+"2943": [
+"deep",
+"writing",
+"ai-prompt",
+"ai-prompt",
+"交付多语言编辑技能空模板，属提示词骨架非润色"
+],
+"2945": [
+"adopt",
+"dev-code",
+"security",
+"security",
+"H"
+],
+"2954": [
+"adopt",
+"writing",
+"biz-marketing",
+"biz-marketing",
+"H"
+],
+"2955": [
+"adopt",
+"productivity",
+"finance",
+"finance",
+"H"
+]
+}
+}

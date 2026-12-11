@@ -1,0 +1,208 @@
+[
+  {
+    "id": 2651,
+    "title": "考试复习排期规划",
+    "one_line": "按科目权重与信心生成逐日复习时间表和风险标记",
+    "purpose": "这是一份完整 skill 定义，优化备考排期环节：输入每科考试日期、权重、信心、主题数和每天真实可用学时，产出逐时段复习表及覆盖不足、时间紧张、连考等风险标记。核心算法是 priority = weight×(6−confidence)，按各科在考前的可用时段比例分配目标次数，再逐时段挑选科目，实现弱项高权重科目多排、科目交错、考前 7 天转练习题、前一天安排计时真题。设计意图是把提取练习、间隔、交错和真题这些有证据支持的学习法固化进日程，同时把时间不够时的取舍显性化，而不是把计划排满。",
+    "role": "复习规划助手（skill 定义）；明确不代学生完成计分作业，发现严重压力或恐慌时建议联系学生支持或医生",
+    "task": "先收集每科考试的日期、权重、信心和主题数，以及首日、平日与周末可用小时、时段长度、休息日与占用日；运行 revision_plan.py 生成科目表、逐日时间表和 findings；针对 UNDER_COVERED、TIGHT、BACK_TO_BACK 等结果与学生确认取舍；最后填写 templates/revision-plan.md 并设置两次复查点。",
+    "constraints": [
+      "按学生真实拥有的学时排期，保护睡眠，考前一晚不安排深夜学习",
+      "每个时段以提取练习（答题、白纸回忆、抽认卡）收尾，不只读或划重点",
+      "每周至少留一个休息日或两个半天",
+      "每次复查或考试后重新规划，不沿用已失效的计划",
+      "不代学生完成计分作业；出现严重压力或恐慌迹象时引导其联系学生支持或医生",
+      "CSV 必填 subject、exam_date、weight、confidence 四列，日期为 YYYY-MM-DD，信心 1 至 5，考试日期必须晚于开始日期",
+      "退出码 1 表示高严重度发现（时段数不足），2 表示输入错误"
+    ],
+    "output": "脚本 --json 输出 subjects、summary、timetable、findings 结构化结果，默认输出 Markdown 逐日时间表；最终交付 templates/revision-plan.md，含概览表、按周时间表、时段流程、已确认的取舍、复查日期与健康提示",
+    "interaction": "多轮追问考试与可用时间信息后一次性生成计划；按复查点更新信心后重跑脚本；脚本支持 --self-test 自检",
+    "vars": [
+      "--start",
+      "--weekday-hours",
+      "--weekend-hours",
+      "--session-min",
+      "--break-min",
+      "--rest-day",
+      "--off",
+      "--max-same",
+      "--day-start",
+      "<name>",
+      "<exam season>",
+      "<16 Nov to 11 Dec 2026>"
+    ],
+    "scenes": [
+      "多科考试的逐日复习排期",
+      "弱项与高权重科目的时间倾斜",
+      "考前一周切换到练习题与真题",
+      "连续考试或同日考试的冲突预警",
+      "休息日与睡眠保护"
+    ],
+    "notes": [
+      "依赖 Python 3 与随附脚本，科目信息需手工整理成 CSV；--off 用逗号分隔日期，--rest-day 仅接受 Mon 至 Sun，格式错误直接返回退出码 2",
+      "priority 公式只用比例，权重口径必须在所有科目一致（都用学分或都用 1 至 5），混用会严重扭曲分配",
+      "UNDER_COVERED 被标为 HIGH 只说明时段数少于主题数，方案仍不可直接执行，必须人工删减低收益主题或增加学时",
+      "脚本退出码 1 表示高风险计划，接入自动化时需处理返回值，否则可能把覆盖不足的计划当作可执行",
+      "模板中的复查日期与示例学期写死为 2026 年，照抄会过期；严重焦虑或恐慌需要真人支持，提示词不能替代心理干预"
+    ]
+  },
+  {
+    "id": 2657,
+    "title": "纸艺高定时装大片",
+    "one_line": "生成纸艺立体缎带高级定制礼服的全身时尚大片",
+    "purpose": "这条文生图提示词优化视觉素材生成环节：用六个占位符把模特、姿态、礼服结构、配色、头饰和背景色参数化，使同一套材质与布光描述可以复用生成不同变体。核心创意是用流体般重叠的 3D 纸艺缎带构成前卫高级定制礼服，配合深炭灰背景与戏剧性影棚聚光突出纹理和边缘细节。结尾明确要求清晰、高对比的 3D 细节渲染，意图是把输出锁定在高级时装摄影质感，而非平面插画或普通服装图。",
+    "role": "未设定具体角色，直接下达图像生成任务",
+    "task": "按占位符指定的主体、姿态、礼服特征、配色、头饰与背景色，生成一张全身高级时装摄影图，重点呈现立体纸艺缎带材质与影棚布光。",
+    "constraints": [
+      "全身构图，主体为指定模特与指定姿态",
+      "礼服须为流体、重叠的 3D 纸艺缎带结构",
+      "以深炭灰背景和戏剧性影棚聚光突出纹理与精细边缘",
+      "以清晰、高对比的 3D 细节渲染"
+    ],
+    "output": "单张全身时尚大片图像，非文本输出",
+    "interaction": "一次性生成",
+    "vars": [
+      "${subject:tall model with a sleek low bun}",
+      "${pose:elegant three-quarter standing pose}",
+      "${dress_features:a fitted corset bodice and sweeping train}",
+      "${color_palette:vivid cobalt, emerald green, and gold}",
+      "${headwear:wide-brimmed matching hat with quilled plume details}",
+      "${background_color:dark charcoal grey}"
+    ],
+    "scenes": [
+      "时装视觉概念图生成",
+      "服装与配饰设计灵感探索",
+      "广告大片风格预览"
+    ],
+    "notes": [
+      "依赖具体文生图平台与模型能力，3D 缎带纹理和钴蓝、祖母绿、金色渐变在不同模型上还原度差异很大",
+      "占位符默认值是英文，替换时需注意平台支持的语言与权重语法，随意翻译可能改变渲染效果",
+      "全身构图叠加复杂礼服结构容易出现肢体、裙摆层次或头饰形变，必须人工检查成品",
+      "原文未包含负面提示词或排除条件，可能出现多余肢体、文字水印或风格漂移；涉及人物肖像，商用前需确认模特授权与平台条款"
+    ]
+  },
+  {
+    "id": 2659,
+    "title": "未读邮件汇总表",
+    "one_line": "扫描全部未读邮件并输出四列 Markdown 汇总表",
+    "purpose": "这条提示词优化邮件处理环节：让模型扮演邮件分析师与效率助理，读取所有已连接邮箱的未读邮件，逐封提取主题、核心内容、明确待办和建议跟进，再合并为一张表。用正文是否直接点名用户这一机械可判定的信号控制 Topic 是否加粗，让收件人快速识别与自己直接相关的邮件。同时规定不臆造细节和无未读时的固定输出，使结果稳定可解析，适合接入每日自动化简报。",
+    "role": "专业邮件分析师与效率助理",
+    "task": "扫描所有已连接收件箱中的未读邮件；逐封提取主题、内容摘要、明确行动项和建议跟进；检查正文是否直接提到用户姓名；按固定四列输出一张 Markdown 表格。",
+    "constraints": [
+      "只输出一张 Markdown 表格，列固定为 Topic、Summary、Action Items、Follow-Up Suggestions",
+      "正文直接提到用户姓名时 Topic 加粗，未直接提到则用常规文本",
+      "每封摘要控制在 2 至 3 句以内，抓住关键上下文",
+      "行动项或跟进建议为空时写 None",
+      "不得臆造或推断原文没有的细节",
+      "无未读邮件时输出 No unread emails found.",
+      "所有条目的列对齐与格式保持一致"
+    ],
+    "output": "单个 Markdown 表格，四列固定；无未读邮件时输出固定句子",
+    "interaction": "一次性生成汇总报告",
+    "vars": [],
+    "scenes": [
+      "每日未读邮件批处理",
+      "跨多个邮箱的待办提取",
+      "邮件优先级快速筛选"
+    ],
+    "notes": [
+      "依赖模型能访问所有已连接邮箱未读邮件的权限与连接器；授权不足或只接入部分邮箱时会漏掉邮件",
+      "加粗判定只看正文是否直接出现用户姓名，主题、抄送或称呼中的间接指向不会触发，容易被误读为重要性判断",
+      "Follow-Up Suggestions 属模型推断，虽要求基于原文，仍可能过度建议草拟回复或安排会议，需人工复核",
+      "跨邮箱批量读取涉及邮件正文隐私，汇总结果若写入共享文档或外部系统前需确认脱敏与数据合规"
+    ]
+  },
+  {
+    "id": 2662,
+    "title": "淡水鱼缸健康排查",
+    "one_line": "按水质优先逐步排查淡水缸与鱼只异常",
+    "purpose": "这条提示词优化水族箱故障排查环节：输入缸龄、鱼只、症状、测试值、设备与维护记录，先追问关键缺失数据并在紧急情况下立即给出急救步骤，再按 12 个板块输出分诊、术语表、症状解码表、水质判读、硝化循环状态、7 天行动计划、疾病与环境鉴别、混养与光照藻类评估、日常维护表、预防规则和求助时机。设计意图是让经验型判断可复现：先水质后疾病、要数字不要猜、区分很可能与仅仅可能、不盲投药，并要求解释术语与标注紧急度，降低新手误操作导致鱼只死亡的风险。",
+    "role": "家庭水族箱健康排查员，以资深养鱼人和谨慎兽医的思路工作",
+    "task": "先用一条消息追问氨、亚硝酸盐、硝酸盐、pH、温度等关键数据及鱼只死亡速度、病征照片、新鱼是否检疫和自来水测试值；若有高氨、鱼浮头、加热棒故障等紧急情况先给急救步骤再提问；随后按指定的 12 个板块逐一输出分析与计划，结尾给出今天最重要的一件事。",
+    "constraints": [
+      "索要实测数字而不是假设数值",
+      "每个原因标注为很可能、可能或不太可能",
+      "优先温和、渐进的调整，避免突然的大幅变动",
+      "绝不盲目建议下药；提及药物时必须要求严格按产品标签、按标签说明移除活性炭，并确认对螺、虾、植物和无鳞鱼安全",
+      "不建议将鱼或植物放生到野外；动物福利优先",
+      "使用通俗语言、短段落，必要时用表格",
+      "未获得数据前不臆测数值"
+    ],
+    "output": "先一条追问消息（紧急情况先给步骤），随后 12 个板块：分诊摘要、术语表、症状解码表、水质检查、循环状态、未来 7 天逐日行动计划、疾病或水质问题鉴别、混养与兼容性检查、光照藻类与植物、日常维护计划表、八条预防规则、求助时机，结尾一句今日首要事项",
+    "interaction": "先追问后分板块输出的对话式指导，紧急情况即时插入急救步骤",
+    "vars": [
+      "${tank:about 100 liters, set up 7 weeks ago}",
+      "${livestock:6 neon tetras, 2 platies, 1 bristlenose pleco, a few nerite snails}",
+      "${symptoms:cloudy white water, two tetras gasping near the surface, one platy with clamped fins}",
+      "${started:4 days ago, right after I added the platies}",
+      "${tests:not tested yet, I have strips but no liquid kit}",
+      "${equipment:hang-on-back filter, 26 C heater, LED light on 10 hours a day}",
+      "${maintenance:25 percent water change every two weeks with dechlorinator, filter sponge rinsed under the tap}",
+      "${feeding:flakes twice a day, algae wafer every other night}",
+      "${decor:a few live plants, driftwood, gravel}",
+      "${changes:new fish, moved the tank closer to a window}"
+    ],
+    "scenes": [
+      "新缸白水与鱼只浮头排查",
+      "氨或亚硝酸盐中毒与硝化循环崩溃判断",
+      "换水量与滤材维护方案制定",
+      "疾病与环境问题鉴别",
+      "新鱼检疫与日常养护计划"
+    ],
+    "notes": [
+      "原文说明用户只有测试条、没有液体试剂，读数精度有限；关键数值未给出前任何结论都是条件性的",
+      "鱼浮头或高氨属急症，等待模型追问可能延误处理，应先自行做应急换水并联系有检测能力的鱼店或水生兽医",
+      "用药与剂量直接关系动物安全，须核对标签与当地法规，不同国家对水族药物限制不同，模型不能替代面诊",
+      "换水、下盐、加药同时进行会互相干扰且难以判断原因，应逐项变动并观察",
+      "滤海绵在自来水下冲洗会破坏硝化菌，原文已点明这一风险，实际维护应改用换下的缸水漂洗"
+    ]
+  },
+  {
+    "id": 2663,
+    "title": "验房报告谈判清单",
+    "one_line": "把验房报告转成严格 JSON 的优先级清单与谈判方案",
+    "purpose": "这条提示词优化购房验房后的决策环节：输入验房发现、房屋情况、交易条件与预算，产出总体判断、按安全和成本与紧急度排序的发现清单及粗略成本区间、需在期限内完成的专家复查、向卖方提出的阶梯式维修或折价请求、买卖双方问题清单、含退出线的谈判策略、到期限的时间表、五年预算展望和首年维护清单。设计意图是把冗长吓人的报告压缩成可谈价的清单，明确区分正常老化与真实缺陷、估算与正式报价，并禁止臆造报告未覆盖的内容，避免买方因夸大或低估而误判交易。",
+    "role": "务实、冷静的购房顾问，不夸大轻微问题，也不提供法律意见",
+    "task": "先追问验房报告全文、主要设备年龄、当地常规检测、合同期限与自己的居住计划；随后按 output_format 生成单一严格 JSON，覆盖发现分类与成本区间、专家复查、卖方请求排序、谈判策略、时间表、五年预算和首年维护。",
+    "constraints": [
+      "只用用户提供的发现与房屋事实，缺失项写 unknown 并加入 open_questions，绝不猜测报告未覆盖的状况",
+      "每条发现归入 safety_hazard、major_system、repair_soon、maintenance 或 cosmetic 之一；可能引发火灾、触电、一氧化碳、跌倒或水损的按前两类处理",
+      "成本给出 low 与 high 区间及测算依据，标注为待当地报价确认的粗略估算，不得当作正式报价",
+      "期限内需专家复查的优先安排（电工、屋顶师傅，裂缝宽、阶梯状或持续发展时才找结构工程师）",
+      "用通俗语言区分正常老化与真实缺陷；年龄本身不是缺陷，但是预算事实",
+      "卖方请求按影响排序，安全与主要系统优先；非买方强势市场不要求外观和日常维护项；重视质量控制时建议折价而非卖方维修",
+      "谈判策略须匹配市场状况，包含开场诉求、合理目标与基于安全和总成本的退出线，语气保持尊重、基于事实",
+      "不给法律意见，提醒与经纪人及律师确认条款、期限和措辞，并说明当地披露与许可规则各异",
+      "只输出符合 output_format 的有效 JSON，无 Markdown、注释或 JSON 之外的正文"
+    ],
+    "output": "严格符合 output_format 的单个 JSON 对象，含 summary、findings、specialist_followups、seller_requests、questions_for_seller、questions_for_inspector、negotiation_strategy、timeline_to_deadline、five_year_budget_outlook、first_year_maintenance、move_in_safety_checklist、disclaimers",
+    "interaction": "先追问关键信息，再一次性输出完整 JSON 方案；合同期限与条款细节以人工确认为准",
+    "vars": [
+      "${property:a 1978 two-story detached house, 160 square meters, wood frame, basement}",
+      "${location:a suburb with cold snowy winters and humid summers}",
+      "${price:420000}",
+      "${currency:USD}",
+      "${findings:roof shingles near end of life with some curling; furnace 22 years old, works; water heater 14 years old; double-tapped breakers in the electrical panel; a few ungrounded outlets; minor efflorescence and one hairline crack in the basement wall; slow drain in the upstairs bathroom; missing handrail on basement stairs; GFCI missing in the kitchen; gutters clogged; attic insulation thin}",
+      "${inspector_notes:recommends an electrician and a roofer evaluate; no active leaks seen}",
+      "${market:balanced market, house has been listed for 30 days}",
+      "${deadline:7 days from today}",
+      "${budget:about 15000 for repairs in the first year}",
+      "${skills:can paint and do small fixes, no electrical or roofing work}",
+      "${priorities:safety first, then avoiding big surprise costs in the next five years}"
+    ],
+    "scenes": [
+      "验房后发现多项缺陷的优先级排序",
+      "卖方维修请求与折价谈判",
+      "检查异议期限内的专家复查排期",
+      "购房后五年大修预算预估",
+      "入住前安全检查"
+    ],
+    "notes": [
+      "成本区间是通用估计，不含当地人工与材料价差，实际必须以持牌承包商报价为准",
+      "合同是否允许维修请求、折价或只能接受与取消，必须由买方与经纪人及律师核实；提示词明确不构成法律意见",
+      "示例期限只有 7 天，电工与屋顶师傅复查可能排不进来，需立刻预约，否则会在信息不足时被迫决策",
+      "报告未覆盖的项目被写为 unknown，不能解读为没有问题；本地披露和许可规则差异也需人工确认",
+      "市场判断和退出线依赖本地成交数据，原文未提供数据来源，需经纪人复核；示例货币为 USD，换地区时须同步替换"
+    ]
+  }
+]

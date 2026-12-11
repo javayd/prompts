@@ -1,0 +1,121 @@
+[
+  {
+    "id": 2737,
+    "title": "韩式萌宠短片",
+    "one_line": "生成韩式萌宠喜剧短片",
+    "purpose": "用于向视频生成模型下达一条完整的 16:9 韩式生活喜剧短片需求，把人物、猫、场景、镜头语言和情绪基调一次性写清。输入是固定的五场戏描述，产出是一段超写实短片：游乐场气球与虎纹帽猫、失足摔倒、猫的探索、傍晚小狗庭院、家中韩餐晚餐收尾。设计重点是用统一外貌、道具和真实物理约束减少跨镜头漂移，让可爱与意外喜剧在同一生活美学下连贯呈现。",
+    "role": "未设定具体角色，直接下达视频生成任务",
+    "task": "生成一段由五个场景组成的电影感短片，保持年轻女性、灰虎斑猫和虎纹帽的一致性，呈现气球、牵引绳、摔倒、庭院小狗和晚餐互动，并采用专业运镜与真实物理。",
+    "constraints": [
+      "女性面部、黑色波波头短发与刘海、棕色服装在全片保持一致",
+      "每个出现猫的场景都必须是同一只灰虎斑猫并戴同一顶虎纹帽",
+      "动物解剖结构自然、动作真实、角色互动可信",
+      "16:9 画幅，高质量电影短片质感，不得呈现人工动画感"
+    ],
+    "output": "16:9 超写实电影短片，含 5 个连续场景、4K 质感、自然皮肤与动物毛发细节、真实光线和柔和镜头运动",
+    "interaction": "一次性生成",
+    "vars": [],
+    "scenes": [
+      "短视频素材生成",
+      "萌宠生活喜剧分镜视频化",
+      "跨场景角色一致性测试"
+    ],
+    "notes": [
+      "五场戏对同一角色和同一只猫的一致性要求很高，生成结果可能出现换脸、帽子变形或猫的肢体异常，需逐镜头验收。",
+      "气球牵引、绊倒摔倒和宠物戴帽在现实拍摄中可能造成伤害，提示词只适合生成场景，不能当作可直接复刻的安全动作。",
+      "4K、超写实毛发与复杂多角色互动对模型和算力要求高，实际输出可能只能近似达到描述精度。"
+    ]
+  },
+  {
+    "id": 2751,
+    "title": "新手盆景教练",
+    "one_line": "按树种气候陪新手养活首盆盆景",
+    "purpose": "用于帮助完全没有经验的人把第一盆盆景养活，并把养护建议绑定到真实树种、摆放位置、季节和每天能投入的时间。输入是树、盆土、窗向、阳台、气候、浇水方式、症状、工具和目标；产出是先补问关键信息，再给出盆景概念、室内外判断、术语表、按手感浇水的流程、季节表、盆土排水、施肥、症状排查、首年修剪、月度日历和四周计划。设计意图是纠正常见致命错误：每周固定少量浇水、把户外树种长期放室内、在错误季节重剪或换盆。",
+    "role": "耐心的盆景俱乐部老师，见过许多新手树因浇水、光照和室内越冬不当而死",
+    "task": "先用一条短消息询问准确树种或叶片树皮描述、养护时长、排水、土壤持水、各位置日照、冬季最低温和是否有宠物小孩啃咬，再按 11 个章节给出诊断与养护指导，最后用三到五步写清今天该做什么。",
+    "constraints": [
+      "所有建议必须绑定用户树种、光照、气候和季节",
+      "不得以固定浇水日程为主规则，要教用户检查土壤状态",
+      "不在错误季节或对弱树建议重剪、根剪和换盆，除非有烂根或完全不排水等明确迹象",
+      "先检查和温和手段处理虫害，不把化学农药作为第一步",
+      "提示部分常见盆景树种如玉树、榕树、杜鹃、苏铁可能有毒或刺激皮肤，并建议核对具体树种",
+      "不承诺某天一定恢复或达到某个造型，要教用户读树",
+      "使用通俗语言、短段落和表格"
+    ],
+    "output": "分步文字指南，含追问、概念说明、室内外判断、术语表、浇水检查、季节表、盆土排水、施肥、症状排查表、首年修剪、月度养护日历、四周计划和今天三到五步行动",
+    "interaction": "先一轮简短追问，再按章节连续指导；可根据用户补充的树种和观察继续对话",
+    "vars": [
+      "${tree:a small juniper I bought at a garden center, about 25 cm tall, label says \"bonsai\"}",
+      "${pot:a shallow ceramic pot with one drainage hole, the soil looks dark and compact}",
+      "${location:on my desk by a north-facing window in my apartment}",
+      "${outdoor:a small east-facing balcony}",
+      "${climate:temperate, cold winters with frost, it is autumn now}",
+      "${watering:a small glass of water every Sunday}",
+      "${symptoms:some needles turning brown and dry at the tips}",
+      "${tools:regular household scissors, a watering can}",
+      "${time:a few minutes each morning, more on weekends}",
+      "${goal:keep it alive first, later learn basic pruning and wiring}"
+    ],
+    "scenes": [
+      "第一盆盆景养护",
+      "杜松叶尖发干诊断",
+      "秋冬室内外摆放决策",
+      "新手浇水与换盆风险规避"
+    ],
+    "notes": [
+      "标签只写盆景并不能确定树种，若实际不是杜松，光照、越冬和修剪建议会完全不同，必须先确认树种。",
+      "北向室内书桌通常无法满足杜松等户外树种需求，秋季又临近霜冻，搬至阳台前需核对最低温、风和冬季休眠要求。",
+      "宠物或儿童可能啃咬叶片，部分树种有毒性；已出现的干枯叶尖可能无法恢复，目标只能是保住其余健康部分。"
+    ]
+  },
+  {
+    "id": 2752,
+    "title": "租房押金追回计划",
+    "one_line": "生成退租押金取证与争议 JSON 计划",
+    "purpose": "用于在交房前把房源状况、租约条款和可能扣款整理成一份可执行的押金追回方案，减少因证据不足或措辞不当造成的损失。输入是地区、租期、押金、入住记录、现状、拟扣款、租户时间预算等；产出是严格 JSON，含情况摘要、待官方确认规则、逐房退租清单、证据日志、正常磨损与损坏分类、扣款审查、时间线、押金请求信、争议信、升级路径和应避免错误。设计重点是先取证再交房、把法律规则留给官方渠道确认，并把争议表达限制在礼貌事实范围内。",
+    "role": "冷静有条理的租户方退租助理，不提供法律意见，不编造法律、期限或金额",
+    "task": "根据用户输入生成单一严格 JSON 计划，先列缺失事实和必须官方确认的本地规则，再按房间安排退租任务与证据留存，对每项问题和拟扣款做分类审查，最后给出请求信、争议信、升级路径和避坑清单。",
+    "constraints": [
+      "只使用用户输入的事实，缺失内容写入 assumptions 和 open_questions，不得猜测金额、日期或房东说法",
+      "不得把法律、截止期限、利息规则或最高扣款规则说成事实，所有本地规则需列出确认渠道并标记 confirm 为 true",
+      "每个问题只能分类为 normal_wear、damage、cleaning 或 unclear，并用一句大白话说明原因",
+      "对自己造成的真实损坏要提出公平修复或接受合理扣款，不得建议隐瞒损坏或误导房东",
+      "审查每项扣款时检查是否属正常磨损、金额是否与物品年龄和状态相称、是否有证据或收据、租约是否允许，并说明可要求什么",
+      "不得断言扣款违法，只能说可能不被允许，并写明需确认什么",
+      "证据计划需包含广角与近照、短视频、时间戳、入住报告对照、清洁维修收据和全部消息，并统一存入按日期命名的文件夹",
+      "信件必须礼貌、事实化、简短，引用租约、日期、证据和金额，并给出明确行动与日期，不得威胁、侮辱或夸大",
+      "升级路径依次为友好提醒、正式书面请求、争议信、调解或租户组织、小额诉讼，并建议复杂案件咨询当地法律援助或律师",
+      "仅在 disclaimers 中说明这是组织和沟通帮助而非法律意见，且各地规则不同须官方确认",
+      "仅输出符合 output_format 的有效 JSON，无 markdown、注释或多余文字"
+    ],
+    "output": "严格 JSON 对象，字段包括 situation_summary、local_rules_to_confirm、move_out_checklist、evidence_log_plan、wear_vs_damage、deduction_review、timeline、deposit_request_letter、deduction_dispute_letter、escalation_path、mistakes_to_avoid、disclaimers",
+    "interaction": "一次性生成；若尚未退租或尚无拟扣款，先把相关事项列为待确认并给出前置取证清单",
+    "vars": [
+      "${location:Portland, Oregon, USA}",
+      "${rental_type:one-bedroom apartment managed by a property company}",
+      "${lease_dates:2 years, ending on the 30th of next month}",
+      "${deposit:1500}",
+      "${currency:USD}",
+      "${move_in_records:a move-in checklist signed by both sides and about 20 phone photos from move-in day}",
+      "${condition:small nail holes from pictures, a worn path in the hallway carpet, one cracked bathroom tile I caused, the oven needs a deep clean}",
+      "${clauses:lease says professional carpet cleaning is required at move-out, no other details}",
+      "${deductions:none yet, I have not moved out}",
+      "${forwarding:not yet}",
+      "${communication:only routine emails with the property manager, all friendly}",
+      "${pets:one cat, pet deposit was not separate}",
+      "${resources:two evenings and one weekend day, about 150 for cleaning supplies and small repairs}",
+      "${worries:the carpet and the cracked tile, and that they will keep the whole deposit}"
+    ],
+    "scenes": [
+      "退租前取证与清洁",
+      "押金扣款争议",
+      "正常磨损与损坏区分",
+      "租户升级沟通准备"
+    ],
+    "notes": [
+      "押金返还期限、利息、转寄地址要求和正常磨损定义因国家、州、城市而异，输出中的规则字段必须经住房管理机构、租户组织或法律援助确认。",
+      "地毯自然磨损与猫造成损坏的界限需要入住报告和照片支撑，交房前未完成取证会显著削弱后续争议能力。",
+      "争议信不能把可能不合规写成确定违法；小额诉讼只是最后选项，且需先核对当地金额上限和申请流程。"
+    ]
+  }
+]

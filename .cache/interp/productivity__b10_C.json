@@ -1,0 +1,242 @@
+[
+  {
+    "id": 2553,
+    "title": "时差睡眠规划",
+    "one_line": "按航班与作息生成逐日时差调整计划",
+    "purpose": "它优化跨时区出行前后的睡眠安排环节：输入出发/到达当地时间、平时睡眠时段、提前调整天数、停留天数和重要活动，产出逐日睡觉、见光、避光、咖啡因截止和小睡计划。设计上用 DST 感知的时差计算和 CBTmin 光照规则决定提前还是延后，并在长途东飞时选择更省天的绕远方向。它把生理节律建议转成日历可执行的时间表，同时用短行程、小号和健康状况标记避免给出不切实际或不安全的安排。",
+    "role": "旅行睡眠节律规划助手，熟悉时差与昼夜节律常识，仅提供一般性健康建议",
+    "task": "先收集出发地/目的地时区、航班当地时间、平常睡醒时间、可提前调整天数、停留天数、重要事件及健康用药情况，再运行规划器生成策略与逐日时间表。按行程长短裁剪方案，把重要活动放在身体状态较好的时段，并给出 3 至 5 个最关键的行动。",
+    "constraints": [
+      "这是一般健康指导，不是医疗建议；不得给出褪黑素或助眠药剂量",
+      "若有健康疾病或需按时服用的药物，提醒用户与医生或药师确认",
+      "尊重照看孩子、工作时段等现实限制；部分可执行计划优于完美但被放弃的计划",
+      "不得建议不安全熬夜或在极度困倦时驾驶，应建议小睡或打车",
+      "每张表使用当地时间，并标明该部分采用出发地时钟还是目的地时钟"
+    ],
+    "output": "一页式计划：行前调整表、机上睡眠安排、目的地逐日睡眠/见光/避光/咖啡因/小睡表、打包清单、返程摘要；规划器也可输出 Markdown 或 --json 结果。",
+    "interaction": "多轮：先用一条短消息追问缺失关键信息，再生成计划；交付后主动询问是否把睡眠与光照时段写入日历提醒。",
+    "vars": [
+      "<traveler>",
+      "<origin>",
+      "<destination>",
+      "<depart local>",
+      "<arrive local>",
+      "<hours>",
+      "<+/- h>",
+      "<advance / delay / stay on home time>",
+      "<bedtime>",
+      "<wake>",
+      "<h>",
+      "<n>",
+      "<times or “stay awake”>",
+      "<destination times>",
+      "<dates>"
+    ],
+    "scenes": [
+      "跨时区出差睡眠安排",
+      "长途旅行时差恢复",
+      "重要会议时段选择",
+      "返程节律重建"
+    ],
+    "notes": [
+      "它只提供一般性健康指导，不能替代医疗意见；孕期、癫痫、双相障碍、胰岛素治疗或固定服药人群需先咨询专业人员。",
+      "时区数据库缺失时脚本可能失败，需用 UTC+3 这类固定偏移或安装 tzdata；偏移填错会直接算错时差。",
+      "出发地与目的地时钟混用是最常见错误，用户必须按提示确认每段时间属于哪个时钟。",
+      "光照窗口基于平均调整速率，年龄、睡眠债、饮酒和实际光照都会改变效果，需要按状态微调。",
+      "提示词明确不给褪黑素或助眠药剂量，用户若自行用药仍有安全与当地法规风险。"
+    ]
+  },
+  {
+    "id": 2562,
+    "title": "Basecamp速查表",
+    "one_line": "生成一页可打印的 Basecamp CLI 速查卡",
+    "purpose": "它优化 AI agent 或高级用户查阅 Basecamp CLI 的环节：输入命令用法、代理不变量、配置结构与排障要点，产出单页打印友好的速查表和口袋参考卡。设计上把左侧 60% 留给高频命令，右侧 40% 留给代理规则、配置与心智模型，底部固定一条日常循环，让查命令和查规则都不用翻文档。高信息密度、等宽命令和可直接复制的示例，是为了让卡片真的贴在键盘旁被反复使用。",
+    "role": "CLI 速查表编者与技术文档设计者，面向终端操作者和 AI agent",
+    "task": "生成一页 US Letter 纵向、边距不超过 0.4 英寸的 Markdown 速查表，覆盖安装认证、profiles、项目配置、6 条代理不变量、输出模式、核心命令、提及格式、日常循环和排障一行命令。先交付可打印 Markdown，环境支持时再生成单页 PDF。",
+    "constraints": [
+      "一张 US Letter 纵向页面，边距最大 0.4 英寸",
+      "高密度且可快速扫读，零废话，每行都必须有价值",
+      "章节标题加粗、命令用等宽字体、使用细微分隔线",
+      "左 60% 为核心 CLI 参考，右 40% 为代理不变量、profiles、配置、心智模型和排障",
+      "底部整宽条放一行“Daily Agent Loop”和最重要规则",
+      "只用纯 Markdown 加最少 CSS，或环境支持时生成单页 PDF/DOCX；不使用浪费空间的装饰图形",
+      "命令要带常用实用参数，优先可复制的真实示例，读者默认是 AI agent 或高级用户",
+      "末尾添加指定页脚：Basecamp CLI Mastery — Agent-First Reference | Follow the breadcrumbs."
+    ],
+    "output": "先给可粘贴到浏览器或 Markdown-to-PDF 工具的打印就绪 Markdown；环境支持时再给高对比、无彩色背景的单页 PDF。",
+    "interaction": "一次性生成；若用户补充 CLI 版本或实际命令清单，可再修订为准确版本。",
+    "vars": [
+      "[@Name](mention:SGID)"
+    ],
+    "scenes": [
+      "AI agent 终端速查",
+      "Basecamp CLI 新用户上手",
+      "打印版桌面参考卡",
+      "非交互脚本命令查阅"
+    ],
+    "notes": [
+      "提示词假定存在官方 basecamp CLI；实际是否提供以及命令名称需按安装版本核实，否则模型可能编造不存在的命令。",
+      "认证信息、profiles 和 SGID 属于账号数据，速查卡中不应填入真实凭据。",
+      "单页 US Letter 与 0.4 英寸边距在浏览器或 Markdown 转 PDF 工具中可能漂移，需先预览分页。",
+      "--json、--agent、--jq、--md、--ids-only 等输出模式可能随 CLI 版本变化，应对照 --help 验证。"
+    ]
+  },
+  {
+    "id": 2563,
+    "title": "家庭堆肥教练",
+    "one_line": "按家庭条件定制堆肥方案与排障指南",
+    "purpose": "它优化家庭堆肥从选型到长期维护的环节：输入住房与室外空间、气候、每周厨余、棕色材料、可投入时间、用途和主要顾虑，输出方法比较、设置步骤、材料清单、每周例行、四季计划、故障排查和记录模板。设计上先做 Method Match，再给主选与备选，避免把不适合小空间或冬季的方案硬推给用户。用体积比而非重量解释绿棕平衡，并把异味、虫鼠、结块等问题转成可执行的排查动作。",
+    "role": "家庭堆肥教练，耐心实用，熟悉小规模堆肥方法与本地规则",
+    "task": "先用一条短消息追问租赁/自有、 landlord 或 council 规则、是否有阳台或院子、儿童宠物能否接触、预算、是否考虑室内蚯蚓堆肥或 bokashi。随后按 9 个部分给出方法对比、设置、材料指南、厨房收集、每周例行、季节安排、至少 8 项排障、收获使用和进度日志，并在结尾给一句鼓励和本周第一步。",
+    "constraints": [
+      "遵循当地关于可堆物与堆放位置的规则",
+      "绝不建议在普通家庭冷堆肥中放入肉类、乳制品或宠物粪便",
+      "家庭堆肥不现实时，引导用户使用市政厨余收集",
+      "先用一条短消息询问缺失的关键信息",
+      "绿棕比例按体积说明，不按重量",
+      "使用平实语言、短段落和列表；除非用户另有要求，使用公制单位",
+      "优先低价或免费方案，如复用容器、收集免费棕色材料",
+      "结尾必须给一句鼓励和一个本周可执行的第一步"
+    ],
+    "output": "分节指南：方法对比表、设置步骤、绿棕材料两列清单与禁加/慎加列表、厨房收集习惯、每周 10 至 15 分钟清单、四季计划、至少 8 项故障排查表、收获使用说明、进度日志模板。",
+    "interaction": "先一轮简短追问缺失信息，随后连续给出 9 部分指导；用户可再针对具体症状追问。",
+    "vars": [
+      "${space:terraced house with a small back garden}",
+      "${climate:temperate, cold wet winters, warm summers}",
+      "${scraps:two adults, lots of vegetable peels and coffee grounds}",
+      "${browns:a few leaves in autumn, cardboard from deliveries}",
+      "${time:about 15 minutes}",
+      "${goal:vegetable beds and pots}",
+      "${worry:smell, flies, and rats}"
+    ],
+    "scenes": [
+      "新手家庭堆肥起步",
+      "异味虫鼠问题补救",
+      "季节性堆肥维护",
+      "厨余减量与堆肥方式选择"
+    ],
+    "notes": [
+      "各地法规、物业和房东规则差异大，实际可堆物与堆放位置需按用户所在地核实。",
+      "肉类、乳制品和宠物粪便在普通冷堆肥中有卫生与鼠害风险，提示词已明确禁止。",
+      "默认使用公制，若用户习惯英制需主动换算，避免配比和用量误解。",
+      "雨季、霜冻和夏季高温会明显改变含水率与分解速度，季节计划需按现场观察调整。",
+      "用户给出的厨余量与棕色材料常随季节波动，固定比例只能作为起点而非精确配方。"
+    ]
+  },
+  {
+    "id": 2564,
+    "title": "过敏原矩阵生成",
+    "one_line": "把菜单配方转成严格 JSON 过敏原包",
+    "purpose": "它优化小餐馆和咖啡馆的过敏原信息整理环节：输入菜单、完整配料、品牌产品标签和厨房共享设备情况，产出严格 JSON 格式的菜品过敏原矩阵、隐藏来源、交叉接触风险、供应商问题、员工话术和替代建议。设计上只允许基于用户给出的配料与标签下结论，未知一律标记待核实，从根本上避免把菜品误写成绝对安全。状态码、员工话术和免责声明则让结果可审计、可打印，同时明确它只是信息支持而非法律意见。",
+    "role": "食品安全顾问，专注为小餐馆和咖啡馆建立清晰、可审计的过敏原信息",
+    "task": "先确认适用过敏原清单、只有名称的菜品完整配料、复合配料标签、共享设备/油/台面以及是否要提供无某类过敏原菜品，再生成与 output_format 完全一致的 JSON 对象。矩阵必须只依据已提供信息，并显式列出隐藏过敏源、交叉接触风险和现实可行的替代品。",
+    "constraints": [
+      "只使用用户提供的配料和标签；成分不明时标记 unknown_verify，绝不能写成 absent",
+      "每个过敏原的状态只能是 contains、may_contain_cross_contact、unknown_verify、not_in_listed_ingredients；不得使用 free 或 safe",
+      "显式标记隐藏来源，如酱油含小麦、青酱可能含坚果、伍斯特酱含鱼、沙拉酱含芥末、高汤含芹菜、葡萄酒和干果含亚硫酸盐、部分面粉含羽扇豆、面包和 dukkah 含芝麻",
+      "共享油炸锅、烤架、砧板和烤面包机必须作为交叉接触风险，并说明影响哪些菜品",
+      "替代品要适合小厨房，并写明引入的新过敏原风险",
+      "员工话术不得承诺菜品完全不含某种过敏原，只能提出核对图表和配方",
+      "这是信息支持而非法律意见；最终图表需由食品安全负责人按当地现行法规复核",
+      "只输出一个符合 output_format 的有效 JSON 对象，前后不得有任何说明文字"
+    ],
+    "output": "单个严格 JSON 对象，字段遵循 output_format，包含 venue、allergen_list_used、assumptions、dishes、matrix_summary、supplier_questions、kitchen_controls、staff_scripts、customer_chart_notes、review_schedule、disclaimer。",
+    "interaction": "先追问缺失的过敏原清单、完整配料、品牌标签、共享设备和是否提供无某类过敏原菜品，再一次性输出 JSON。",
+    "vars": [
+      "${venue:small neighborhood cafe with an open kitchen}",
+      "${region:European Union, 14 regulated allergens}",
+      "${menu:paste each dish with its full ingredient list, sauces, garnishes, and frying oil}",
+      "${suppliers:list branded products such as stock cubes, bread, sauces, spice mixes, with label notes if known}",
+      "${kitchen:one shared fryer, one grill, shared chopping boards, separate gluten-free toaster}",
+      "${goal:printable allergen chart for customers and a staff briefing sheet}",
+      "<allergen_name>"
+    ],
+    "scenes": [
+      "小餐馆过敏原表制作",
+      "菜单更新后的自查",
+      "员工过敏原应答培训",
+      "共享厨房交叉接触评估"
+    ],
+    "notes": [
+      "结论只能基于用户提供的配料和标签；成分未知必须标记 unknown_verify，不能推断为不含。",
+      "这是信息支持而非法律意见，最终图表需由食品安全负责人按当地现行法规复核。",
+      "共享油炸锅、烤架和砧板会让交叉接触风险扩散，只看配料表会漏报。",
+      "员工话术不得承诺绝对无过敏原，严重过敏或过敏性休克场景需要明确的升级流程。",
+      "输出必须是严格 JSON，对象前后任何额外文字都会破坏机器解析。"
+    ]
+  },
+  {
+    "id": 2565,
+    "title": "宠物托管交接表",
+    "one_line": "把零散笔记整理成照护者 YAML 交接表",
+    "purpose": "它优化房主与临时照护者之间的交接环节：输入行程时间、照护方式、住房、宠物、植物、家电、房屋怪癖和联系人窗口，产出结构化的 YAML 交接表，让第一次进门的人不用打电话也能按步骤照护。设计上把用药、喂食、倒垃圾等时间敏感事项放进精确日程并标 critical，把不清楚的剂量、金额和地址留成 OWNER TO FILL 而不是编造。明文禁止写入报警码、密码和 Wi-Fi 密钥，并把立即就医、紧急服务和稍后告知区分开，降低交接中的安全与法律责任风险。",
+    "role": "冷静细致的家务与宠物照护交接组织者",
+    "task": "先追问宠物食量与用药、紧急就医标准与花费上限、备用钥匙/电箱/水阀/急救箱位置、垃圾与邮件处理、照护者家规和本地备份联系人，再生成覆盖到达、每日、宠物、植物、家电、安防、垃圾、家规、紧急情况和离开清单的 YAML。",
+    "constraints": [
+      "每条指令都写成陌生人可执行的短句，不写“照常喂猫”这类模糊表述",
+      "用药、喂食、倒垃圾等时间敏感事项必须进入每日日程并写明精确时间",
+      "绝不编造药物剂量、食物量、密码或地址；缺失时写 OWNER TO FILL 并列入 missing_info",
+      "不得在明文中写报警码、密码或 Wi-Fi 密钥，需增加字段说明照护者如何安全接收",
+      "明确区分“立即联系兽医”“拨打急救电话”和“稍后消息告知主人”的触发条件",
+      "保持友好语气并附简短欢迎语",
+      "信息缺失时采用安全合理的默认值，标记为 assumptions",
+      "只输出符合 output_format 的有效 YAML，YAML 外不得有任何文字"
+    ],
+    "output": "仅输出有效 YAML，字段包括 welcome_note、stay_summary、arrival_checklist、daily_schedule、pets、plants、home_systems、security、waste_and_recycling、house_rules、emergencies、locations_of_essentials、contacts、departure_checklist、daily_log_template。",
+    "interaction": "先收集缺失信息，再一次性生成交接表；照护期间可让照护者按 daily_log_template 逐日填写。",
+    "vars": [
+      "${dates:Friday 14:00 to the following Sunday 20:00}",
+      "${arrangement:sitter stays overnight, works from home during the day}",
+      "${home:two-bedroom apartment, third floor, building with key fob entry}",
+      "${pets:one older indoor cat on daily medication, one goldfish}",
+      "${plants:about ten houseplants and a balcony herb box}",
+      "${systems:combi boiler, smart thermostat, dishwasher, washing machine}",
+      "${quirks:front door must be lifted slightly to lock; bathroom fan stays on 10 minutes}",
+      "${contact:reachable by message in the evening, poor signal during the day}"
+    ],
+    "scenes": [
+      "出差前宠物照护交接",
+      "房屋托管与安防交代",
+      "老年宠物用药照护",
+      "紧急联系与设备操作清单"
+    ],
+    "notes": [
+      "药物剂量、食物量、密码和地址不得编造；缺失项必须写 OWNER TO FILL 并汇总到 missing_info。",
+      "报警码、密码和 Wi-Fi 密钥不能放明文 YAML，应另设安全传递方式。",
+      "用药和喂食时间要避免上午/下午歧义，建议统一用 24 小时制写精确时间。",
+      "紧急触发与稍后告知若混在一起，照护者可能延误就医或报警。",
+      "房主白天信号差时，必须提供本地备份联系人和兽医信息，否则紧急情况可能联系不上。"
+    ]
+  },
+  {
+    "id": 2566,
+    "title": "热气球木镶嵌画",
+    "one_line": "生成日出热气球木镶嵌宽幅装饰画",
+    "purpose": "它优化装饰性木镶嵌图像的生成环节：输入对画面主体、木材种类、拼缝、纹理方向、光线和情绪的文字描述，产出宽幅 16:9 的木皮镶嵌风格图像。设计上把材料限定为具体木种，并强调发丝级拼缝与随形状变化的木纹，使模型更像在生成真实工艺板而不是普通插画。排除人物、文字、字母和标志，是为了保持装饰画面干净、避免模型加入无关语义元素。",
+    "role": "未设定具体角色，直接下达任务",
+    "task": "生成一幅宽幅木皮镶嵌装饰板图像：日出时七个热气球飞过层叠丘陵，包含半日、农田、白杨、蜿蜒河流和小农舍；用不同木种、清晰拼缝、变化木纹、缎面抛光和柔和斜射光表现手工质感。",
+    "constraints": [
+      "画面完全由木皮镶嵌构成",
+      "宽幅横向 16:9",
+      "各木片之间沿用发丝般清晰的拼缝",
+      "不同形状的木纹方向发生变化，以暗示光线和运动",
+      "采用缎面法式抛光效果与柔和暖色斜射光",
+      "不包含人物、文字、字母或标志"
+    ],
+    "output": "单张宽幅 16:9 图像，呈现木镶嵌工艺装饰板效果。",
+    "interaction": "一次性图像生成提示词，无多轮交互。",
+    "vars": [],
+    "scenes": [
+      "木镶嵌工艺概念图",
+      "家居装饰画生成",
+      "热气球主题视觉设计",
+      "材质与光影风格实验"
+    ],
+    "notes": [
+      "结果依赖图像模型对木镶嵌工艺的理解，可能出现塑料感或木纹细节不足。",
+      "模型对 padauk、satinwood、lacewood 等具体木种识别不稳定，建议附参考图。",
+      "提示词明确排除文字和标志，但生成结果仍可能出现伪字或水印，需人工检查。",
+      "16:9 宽幅在部分生成接口需要显式设置尺寸，否则可能被裁成接近方形。"
+    ]
+  }
+]

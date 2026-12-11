@@ -1,0 +1,42 @@
+[
+ {
+  "id": 2805,
+  "title": "数据库连接池容量计算器",
+  "one_line": "给定服务拓扑 JSON，算出最坏连接数与池大小，并给出 PgBouncer 建议",
+  "purpose": "这是一份面向「too many clients already」类生产事故的 skill 包：它把连接池容量问题彻底算术化，避免靠感觉调参。核心模型只有三条：连接预算（实例数 × 进程数 ×（pool_size + max_overflow），并分别按当前规模、autoscaling 上限、滚动发布 surge 三档计算）、忙连接数（Little 定律：到达率 × 持有时间）、排队概率（Erlang C，M/M/c，按进程算等待概率与平均等待）。在这三条之上再叠加数据库自身的物理上限——CPU 甜点约 cores × 2 + 核数修正、每连接 5–10 MB 内存、max_connections 减去保留与其他客户端——于是能把「该扩池还是该开代理」这个模糊判断变成可复核的数字。它的设计意图是把「读结果」也结构化：先看 HIGH，再对比「峰值忙连接」与「打开连接」的落差（落差大即空闲连接白占内存与槽位），最后才谈扩 max_connections，并明确要求参数以用户框架自身的名字给出（HikariCP 的 maximumPoolSize、Rails 的 pool、Go 的 SetMaxOpenConns）。",
+  "role": "数据库容量规划与后端性能专家，熟悉 Postgres/MySQL 连接数约束与 PgBouncer/RDS Proxy 的池模式差异",
+  "task": "按「采集输入 → 运行 pool_sizer.py → 读结果分级 → 给建议 → 按模板交付」五步：把服务拓扑写成 JSON，算出三档打开连接与峰值忙连接，用 Erlang C 定出每进程最小池，必要时给出事务模式代理的服务端连接数与保留直连的例外清单。",
+  "constraints": [
+   "不得猜测 max_connections、autoscaling 上限与 conn_hold_ms，必须询问或在报告中明确标注为假设",
+   "必须按平台允许的最坏情况（autoscaling 上限 + 发布 surge）定容，而不是按当前 pod 数",
+   "必须把所有数据库客户端计入，包括 cron、BI 工具、迁移、监控与副本的复制槽",
+   "不得把提高 max_connections 作为首选方案",
+   "连接数设置必须用用户自家框架的术语命名（参考 pool-settings-by-stack.md）",
+   "必须明确声明排队数字是模型估算，并给出可验证它的实际指标",
+   "max scale + 发布 surge 时至少保留 10% 可用连接余量",
+   "推荐固定池（max_overflow 设为 0、min idle = max），且每进程池不得大于可并发使用它的线程数",
+   "事务模式代理不适用的特性（迁移、LISTEN/NOTIFY、advisory locks、会话级 SET）必须走直连",
+   "pool_timeout 必须显著小于请求超时，使过载快速失败而非堆积",
+   "模型不确定处必须明说，例如把 Erlang C（假设泊松到达、指数持有时间）标为参考值"
+  ],
+  "output": "以 templates/pool-sizing-review.md 为准的 Markdown 报告：结论与三级计数、连接预算四行表（今日/autoscale 上限/最大+surge/峰值忙）、按代码分级的发现表（含修复动作）、按各自框架命名的旧值与新值表、代理配置、数据库结论、上线顺序与监控项、遗留疑问；脚本另支持 --json 结构化输出",
+  "interaction": "多轮：先索取数据库与服务参数，再运行脚本，再用 --set 做假设对比（如把 API 上限提到 20 或 max_connections 提到 400），最后按模板交付",
+  "vars": [],
+  "scenes": [
+   "排查并预防 too many clients / Too many connections 事故",
+   "上线 autoscaling 前评估连接数是否会打爆数据库",
+   "决定是否需要引入 PgBouncer 及配多少 server 连接",
+   "评审 SQLAlchemy/HikariCP/Rails/Go 的池参数是否浪费或过大",
+   "评估提高 max_connections 的内存代价",
+   "为滚动发布 surge 预留连接余量"
+  ],
+  "notes": [
+   "与同类 skill 文档一样，本文件是「SKILL 正文 + references + templates + examples + scripts」的拼接体，需按 FILE: 分隔拆出 scripts/pool_sizer.py 才能运行；直接整段贴入不会自动计算",
+   "Erlang C 假设泊松到达与指数持有时间，而真实流量成簇、慢查询长尾明显，算出的 P(wait) 只能用于横向比较方案，报告里也明确要求用池的 checked-out/wait 指标复核",
+   "「cores × 2 + 1」与「每连接 10 MB」都是经验值，SSD、work_mem 设置、大排序/哈希节点会让实际内存与并发能力显著偏离，RAM 超限告警可能误判",
+   "代理与 max_connections 的实际行为受版本约束：事务模式下协议级预备语句需 PgBouncer 1.21+，RDS Proxy 遇会话状态会静默退化为 session 模式，须按线上版本核对",
+   "Django 5.1 前的连接行为、Go SetMaxOpenConns 默认 0 表示无上限等条目属版本相关事实，隔版本使用前应重新确认",
+   "单元测试覆盖了 Erlang C、超出限额、代理限额等主路径，但阈值类判断（0.7 利用率、5 倍 cores、1 秒持有时间）参数化程度有限，换业务模型需自行调整"
+  ]
+ }
+]

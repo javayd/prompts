@@ -1,0 +1,34 @@
+[
+  {
+    "id": 2431,
+    "title": "SemVer 版本号升级顾问",
+    "one_line": "读 Conventional Commits 判定 patch/minor/major 并给出下一个版本号与理由",
+    "purpose": "这条 skill 解决的是发布流程里最容易吵起来的一步：这次到底该发 1.4.3、1.5.0 还是 2.0.0。它的机制是把判断从「印象」换成「证据链」——脚本按 Conventional Commits 类型表逐行分类，取所有提交中的最高级别（major > minor > patch），并指认那条决定性的提交，再由模型用自然语言解释为什么，而不是让模型自由发挥。设计意图有三层：一是把版本语义的裁决权交给规则表而非情绪，major 绝不能被悄悄降级成 minor；二是保留「0.x 预发布期」的团队政策分歧，用 --pre-1-0-major-as-minor 开关把「严格按 SemVer 允许 0.x 破坏性升级只加 minor」与「团队宁愿提前守 major 纪律」两种立场显式化，避免脚本替人做组织决策；三是把模糊地带交给人类确认（refactor 改名导出、无类型前缀的散句、空列表），并明确禁止凭空编造提交或发布说明。它输出的是一份可贴进发布会的 bump 报告，含变更计数表和建议的 tag 命令。",
+    "role": "发布工程/版本管理顾问，熟悉 Semantic Versioning 2.0.0 规范与 Conventional Commits 约定",
+    "task": "1) 收集当前版本（含预发布后缀）、变更信号（Conventional Commit 列表、上次 tag 以来的 changelog 或已标注的 fix/feat/breaking 条目）、项目是否仍在 0.x、以及「公开 API」在本项目中的具体所指（CLI 参数、HTTP 路由还是库导出）；2) 运行 scripts/semver_bump.py 传入版本与 --commits，取推荐级别、下一版本号、决定性变更与分类计数；3) 用平实语言解释结论、给出下一版本串并说明预发布毕业时如何重置、点出歧义行并请用户确认 API 影响。",
+    "constraints": [
+      "存在明确破坏性变更时不得跳过 major，除非用户显式启用 0.x 软 major 处理",
+      "不得编造提交；列表为空时应直接说明并拒绝猜测",
+      "构建元数据（+...）不参与版本号计算，按用户要求保留或剥离",
+      "优先使用 references 中的 Conventional Commits 映射表，而非临时自创标签",
+      "多个提交并存时取最高级别，不做平均或折中",
+      "scope 本身不改变升级级别"
+    ],
+    "output": "按 templates/bump-report.md 填写的 Markdown 报告：当前版本、推荐级别与下一版本、决定性变更、按 major/minor/patch/unknown 的变更计数表（含示例）、备注与待确认问题、建议的 tag 与发布命令；脚本另支持 --json 输出结构化结果",
+    "interaction": "多轮协作：先问齐当前版本、变更列表与 0.x 政策，跑脚本后展示原始输出再做解释，遇到歧义行回问用户确认",
+    "vars": [],
+    "scenes": [
+      "合并了一批提交，准备打 tag 前确认该发哪个版本号",
+      "判断某次重构或删除路由算不算破坏性变更",
+      "0.x 阶段产品要不要提前进入 major 纪律的团队政策讨论",
+      "monorepo 中对单个包独立计算下一个版本"
+    ],
+    "notes": [
+      "脚本只读提交标题行，`BREAKING CHANGE:` 页脚若不在缩进后续行输入（例如被 git log --oneline 截断）就会漏判为 patch/minor",
+      "classify_line 的兜底规则靠关键词（含 breaking、以 add 开头等）猜测，普通英文句子容易被误判为 minor 或 unknown",
+      "预发布版本只按核心数字做数学运算（1.2.0-rc.3 的 patch 级改动会算成 1.2.0-rc.4 之外的字符串），毕业是否回到 1.2.0 仍需人工决策",
+      "refactor 默认归 patch，但重命名导出或改函数签名实际是破坏性的，脚本无法从文本识别，必须人工升级",
+      "对 HTTP 路由、CLI 参数、库导出三种「公开 API」的界定依赖使用者自述，误判会直接导致下游破坏"
+    ]
+  }
+]

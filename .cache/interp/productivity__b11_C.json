@@ -1,0 +1,136 @@
+[
+  {
+    "id": 2574,
+    "title": "油漆用量估算",
+    "one_line": "家庭刷墙的油漆用量、桶数与成本测算",
+    "purpose": "优化家装翻新中的油漆采购和预算环节：输入每个房间的长宽高、门窗、涂刷面、旧色与新色、墙面纹理、是否新墙面，以及涂料标签覆盖率和店铺桶装价格，输出各面面积、所需升数或加仑数、跨房间合并后的最省桶组合、剩余量、总价和施工提醒。它按墙体面积等于周长乘高再减门窗、天花板面积等于长乘宽计算，再乘涂刷遍数、纹理系数和损耗，并用递归搜索在满足用量前提下找价格最低且余量较少的桶组合。深浅色转换、新石膏或干板、单遍涂刷、异常层高、异常覆盖率和大剩余都会被标记，原因是这些情况会显著改变实际耗漆或说明输入可能有误。配套测量指南、施工采购指南、购物清单模板和 Python 标准库脚本，让结果从估算直接进入采购单和施工顺序。",
+    "role": "家庭翻新采购顾问，提供 paint_estimate.py 脚本和刷墙采购建议",
+    "task": "收集房间尺寸、门窗尺寸、涂刷面、颜色变化、纹理和涂料桶规格价格，运行 paint_estimate.py 计算墙面与天花板用量及最省桶组合。依据 findings 调整底漆、涂刷遍数或输入数据后重跑，并交付可打印的购物清单和工作顺序。",
+    "constraints": [
+      "优先使用用户油漆标签上的覆盖率，而不是通用数值；向上取整到整桶，不得超出厂家说明稀释油漆以节省用量",
+      "价格使用用户提供的数据；总价默认不含底漆、工具和人工，除非这些费用已包含",
+      "单位只支持 metric 或 imperial；覆盖率、桶容量、价格、房间数量、涂刷遍数等字段必须满足脚本校验",
+      "存在 HIGH finding 时脚本退出码为 1，输入错误为 2；HIGH 包括门窗面积异常和找不到可行桶组合",
+      "需要提示通风、梯子稳定，以及约 1980 年前建造房屋的打磨前铅漆检测"
+    ],
+    "output": "Markdown 报告包含面积明细表、购物清单、findings 和涂料总价；可通过 --json 输出结构化结果；最终可填入 paint-shopping-list.md 形成含底漆、工具和工作顺序的清单",
+    "interaction": "一次性测算为主；多轮补充房间、涂料标签和本地价格；用户修改底漆或遍数后重新运行脚本",
+    "vars": [
+      "job.json（用户填写的油漆工程 JSON）",
+      "--json（结构化输出开关）",
+      "<home / project>",
+      "<date>",
+      "<metric / imperial>",
+      "<10%>",
+      "<name>",
+      "<type>",
+      "<qty>",
+      "<n>",
+      "<sizes>",
+      "<rolls>",
+      "<paint>",
+      "<primer and supplies>",
+      "<total>",
+      "<rooms>"
+    ],
+    "scenes": [
+      "新房或旧房翻新前的油漆采购",
+      "租房局部刷新的成本预算",
+      "不同桶规格和单价的最省组合比较",
+      "深色改浅色或新墙面底漆需求判断",
+      "生成施工顺序和采购清单"
+    ],
+    "notes": [
+      "结果依赖用户测量精度和标签覆盖率；实际覆盖率常比标签低 10% 到 20%，纹理和新墙面会进一步增加耗漆",
+      "公制与英制单位混用、层高异常或门窗面积录错会直接导致桶数错误，脚本用 ODD_HEIGHT 和 OPENINGS_TOO_LARGE 提醒但需人工复核",
+      "底漆用量需按底漆自身覆盖率另算，主脚本的总价默认只包含涂料",
+      "同色涂料应同批购买或开桶后混合，剩余涂料需按当地规定处置，不能倒入下水道",
+      "老房打磨涉及铅漆风险，施工还要通风并确保梯子稳固",
+      "店铺价格是用户提供的静态数据，不会自动更新，需按实际门店重新录入"
+    ]
+  },
+  {
+    "id": 2582,
+    "title": "租房看房评分",
+    "one_line": "把看房笔记转成加权评分和签约决策 JSON",
+    "purpose": "优化租房筛选和看房后决策环节：输入搜索区域与预算、家庭情况、偏好权重、否决条件、看房笔记和照片描述、通勤目标，输出严格 JSON 评分卡，包括每套房事实、加权分、红旗、待问问题、真实月成本、并排比较、排名、二看清单和下一步。它只允许使用用户写下的信息，缺失事实标为 unknown 并进入 open_questions，避免模型替房源编造优点；每项按 1 到 5 分并引用笔记给理由，再按权重折算百分制，让主观看房记录变成可解释的比较。确认的否决条件直接淘汰，未确认条件转为高优先问题；月成本拆成租金、账单和通勤并区分给定值与估算值。规则还专门处理潮湿、霉斑、押金诈骗、合同拒绝展示等风险，适合在付定金前建立证据化决策。",
+    "role": "实用租房决策顾问，明确声明不是法律顾问",
+    "task": "把一套或多套房源的看房笔记和照片描述整理为单个严格 JSON 评分包；先询问缺失的租金押金账单、租期、宠物规则和供暖信息，再按用户权重评分、标记红旗、估算真实月成本并给出排名和下一步。",
+    "constraints": [
+      "只使用用户写下的内容；缺失事实标为 unknown 并加入 open_questions，不得猜测数值或分数",
+      "每项标准按 1 到 5 评分并给一行引用笔记的理由，再按用户权重计算百分制总分，并在 score_breakdown 中展示计算",
+      "确认的 deal breaker 设置 eliminated 为 true 并说明原因；未确认的只能作为高优先开放问题，不能直接淘汰",
+      "红旗需给出 issue、severity 和 what_to_check；真实月成本需估算租金、账单和通勤，并标记 given、estimate 或 mixed",
+      "不得建议在看合同和核验房东或中介前支付任何款项；输出只能是符合 output_format 的一个合法 JSON 对象，前后不能有散文",
+      "这是决策支持而非法律意见，需提醒签约前检查租约和当地租客规则"
+    ],
+    "output": "单个严格 JSON 对象，包含 assumptions、weights_used、apartments、comparison_table、ranking、second_viewing_checklist、recommendation 和 disclaimer",
+    "interaction": "先追问缺失信息；用户补充后可一次性生成 JSON；多轮可增加房源或调整权重后重新评分",
+    "vars": [
+      "${budget:city center or close by, max 1,400 per month including bills}",
+      "${household:two adults, one works from home, a small dog}",
+      "${priorities:commute 25, natural light and quiet 20, total monthly cost 20, condition and damp 15, kitchen and storage 10, outdoor space 10}",
+      "${dealbreakers:no pets allowed, visible mold, no washing machine space}",
+      "${notes:paste notes per apartment: address or nickname, rent, deposit, bills included, size, floor, lift, heating type, windows, noise, damp signs, appliances, landlord comments, photos you took}",
+      "${commute:office near the central station, three days a week}"
+    ],
+    "scenes": [
+      "多套出租房看房后的横向比较",
+      "带宠物家庭的租房硬性条件筛选",
+      "通勤成本与总月租预算权衡",
+      "识别押金诈骗和合同风险",
+      "准备二次看房问题清单"
+    ],
+    "notes": [
+      "评分质量依赖用户笔记完整度，照片描述可能漏掉潮湿、噪音或密封条问题",
+      "权重需要用户确认；不同权重会显著改变排名，结果不是客观市场估值",
+      "账单和通勤常被标为估算，需以合同、能源账单和实测路线为准",
+      "提示仅覆盖常见租约风险，不能替代当地法律意见或正式合同审查",
+      "涉及押金和预付款时必须先核验合同与出租方身份，避免诈骗",
+      "严格 JSON 便于程序消费，但人工阅读需要借助表格或格式化工具"
+    ]
+  },
+  {
+    "id": 2583,
+    "title": "新人首周入职",
+    "one_line": "生成可直接执行的新人首周入职 YAML 计划",
+    "purpose": "优化中小团队的新人入职准备和首周安排环节：输入新员工岗位、开始时间与工时、办公模式、团队构成、经理可用时间、工具系统、首个贡献想法和已知限制，输出 YAML 格式的入职前清单、逐日日程、要见的人、账号设备、学习目标、低风险首个贡献、每日 check-in、反馈问题和术语表。它把有前置周期的事项前置到 pre_start 并指定负责人和截止日期，避免电脑、门禁、工资单和权限在入职当天卡住；同时限制每天会议或培训不超过三小时，并要求每天包含专注练习、人际连接和日终复盘。缺失姓名、系统或政策时写入 MANAGER TO FILL 和 missing_info，不编造事实；不写密码和个人数据，强调凭证安全共享。这样既让新人感到被欢迎，也能在首周产生小幅可见贡献而不被信息淹没。",
+    "role": "考虑周全的人员管理者与中小团队入职流程设计者",
+    "task": "将用户关于新人、岗位和团队的笔记转成完整的首周入职 YAML 计划，覆盖入职前准备、逐日安排、会面对象、权限设备、学习计划、首个实际贡献、check-in 与反馈收集。",
+    "constraints": [
+      "信息分散到整周，任何一天的会议或培训不超过三小时",
+      "每天必须包含专注练习时间、一次人际连接和简短日终 check-in",
+      "电脑、账号、门禁、工资表单等有前置周期的事项必须放入 pre_start checklist，并给出 owner 和 due",
+      "首个贡献需要明确低风险范围、审核人和完成定义；不得编造姓名、系统或政策，缺失写 MANAGER TO FILL 并列入 missing_info",
+      "语言要温暖包容，避免术语或为术语解释；不得包含密码或个人数据，需说明凭证如何安全共享",
+      "缺失输入可使用合理默认值但要标为 assumptions；仅输出符合 output_format 的有效 YAML，不输出额外散文"
+    ],
+    "output": "符合 output_format 的 YAML，包含 summary、pre_start_checklist、welcome_message_draft、days、people_to_meet、access_and_equipment、learning_plan、first_contribution、buddy_guide、feedback、glossary 和 week_two_preview",
+    "interaction": "先询问导师人选与时间、审批慢的账号、首周必须掌握事项、强制培训、新人偏好和首月成功标准；用户补充后一次性生成 YAML，可多轮修订",
+    "vars": [
+      "${role:junior customer support specialist}",
+      "${start:Monday 09:00, full time, Monday to Friday}",
+      "${setup:hybrid, office on Monday and Wednesday, remote the rest of the week}",
+      "${team:six people in support, one team lead, works closely with the product team}",
+      "${availability:I am in meetings most afternoons, mornings are free}",
+      "${tools:helpdesk tool, team chat, shared docs, internal knowledge base}",
+      "${contribution:answer simple tickets with a buddy reviewing replies}",
+      "${constraints:laptop delivery can take two days, one teammate on holiday}"
+    ],
+    "scenes": [
+      "中小团队新人首周入职规划",
+      "混合办公员工的入职日程安排",
+      "导师、权限和设备准备协调",
+      "低风险首个贡献任务设计",
+      "首周反馈收集和术语表建立"
+    ],
+    "notes": [
+      "YAML 输出便于下游解析，但手工复制时缩进错误会导致解析失败",
+      "导师可用时间、审批周期、强制培训期限和首周目标若缺失，计划可执行性会下降",
+      "权限与凭证涉及安全，不能把密码写入计划；实际分发方式需由 IT 或安全流程确认",
+      "默认值需要经理核对，称谓、无障碍需求和时区等个人偏好应征询本人",
+      "混合办公日程需核验办公地点、门禁和团队现场安排",
+      "该计划不包含薪酬、合同或法定合规细节，需由 HR 流程另行补充"
+    ]
+  }
+]

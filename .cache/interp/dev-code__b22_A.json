@@ -1,0 +1,165 @@
+[
+  {
+    "id": 2608,
+    "title": "荷兰黄金时代静物早餐",
+    "one_line": "按 1630 年代哈勒姆画派风格写实油画描述生成静物图",
+    "purpose": "这是一条面向图像生成的高密度静物描述，模仿 1630 年代 Haarlem 画派的银行家静物（banketje）传统。构图被逐件锚定：左侧锡盘上三只开壳牡蛎，前方半剥柠檬的长条螺旋皮垂过桌沿，中央是一只倾倒的高脚银杯、金黄的圆面包与散落榛子，右侧是带凸点的玻璃罗默杯盛白葡萄酒，旁边揉皱的蕾丝亚麻餐巾滑出桌角。技法层也写得具体——左上方单侧窗光、透明罩染、金属玻璃与蚝壳的高光、深阴影、清漆上的细密龟裂，这些词直接指向油画质感而非照片。整体设计意图是用材质与光线语言替代“画一幅静物画”这类空指令，并靠无字、无签名、无人物剪掉常见伪影。",
+    "role": "未设定具体角色，直接下达图像描述任务",
+    "task": "按描述生成一张 16:9 横幅的荷兰黄金时代风格静物油画，深棕黑背景、静置餐桌、单侧窗光。",
+    "constraints": [
+      "宽幅横向 16:9",
+      "画面中不得出现文字",
+      "不得有画家签名",
+      "不得出现人物",
+      "保持博物馆级品质与宁静沉思的氛围"
+    ],
+    "output": "图像（提示词本身未规定文本输出格式）",
+    "interaction": "一次性生成图像",
+    "vars": [],
+    "scenes": [
+      "AI 绘画 / 图像生成的古典静物提示词",
+      "油画风格与材质表现的基准测试",
+      "复古餐饮、酒类品牌的视觉概念稿"
+    ],
+    "notes": [
+      "柠檬皮的螺旋、倾倒银杯的透视与罗默杯的凸点玻璃是三个最难还原的细节，生成时常被简化成普通杯体",
+      "“fine craquelure”（龟裂）这类修复痕迹用词可能被模型理解为画面脏污或噪点",
+      "对 17 世纪大师风格的直接模仿涉及艺术史传承与商业素材的版权判断，商用需谨慎",
+      "16:9 之外的比例需重写左右空间布局，直接改宽高比会破坏桌沿与器物的相对位置"
+    ]
+  },
+  {
+    "id": 2615,
+    "title": "陈旧 Git 分支清理审计器",
+    "one_line": "逐分支判定删除/打标签归档/问作者，产出待审的清理脚本",
+    "purpose": "共享远端上堆积的几百个分支既拖慢 fetch 又藏着别人未合入的工作，硬删会丢代码。这条提示词把清理做成可审计的决策流程：按固定优先级逐个分支分流——受保护分支永不删、已合入或 PR 已 squash 合并的可直接删、空闲已达阀值（默认 90 天）的未合入分支先打 `archive/<branch>` 标签再删、空闲 30 天以上的先问作者、其余算活跃。它特别处理了两个隐蔽陷阱：squash/rebase 合并在 git 历史里表现为“未合入”，必须靠 PR 状态判断；仅大小写不同的分支名会让 macOS/Windows 克隆失败，列为 HIGH 并优先修。脚本本身从不删分支，只打印可直接复核的 tag-then-delete 命令，这是整个设计的核心安全边界。",
+    "role": "Git 仓库治理顾问，以 skill 包形式提供审计脚本、清理规则参考、数据导出指南、团队通知模板与含各类典型分支的示例数据",
+    "task": "1) 取分支数据（优先 `git fetch --prune` 后的本地克隆配 `--repo`，否则用导出的 TSV/CSV），并收集 base 分支、PR 状态、保护模式与命名规范；2) 运行 `scripts/branch_audit.py`；3) 按 DELETE_MERGED → ARCHIVE_AND_DELETE → ASK_OWNER → findings 的顺序与用户逐项过，先修 CASE_COLLISION；4) 填通知模板（含每作者清单与通常 7 天的期限），交付生成脚本并建议先执行已合并的删除、期限后再执行归档删除。",
+    "constraints": [
+      "绝不自行删除分支，也不替用户执行脚本，只打印命令供复核",
+      "未合入的工作必须先打成 `archive/<branch>` 标签再删分支，保证可恢复",
+      "squash 与 rebase 合并会让分支在 git 里显示为未合入，必须相信 PR 状态而不只看 `--merged`",
+      "受保护分支、release 分支与 base 分支永远不进删除清单，即使看起来空闲",
+      "触碰未合入工作前必须先问作者，并给出明确期限",
+      "仅用 Python 3 标准库",
+      "脚本退出码 1 表示存在 HIGH 级发现，2 表示输入有误"
+    ],
+    "output": "Markdown 审计报告（动作分类表、按作者分组的待问清单、findings）＋可复核的 sh 清理脚本（已合并删除在前、归档删除在后）",
+    "interaction": "多轮：取数 → 跑脚本 → 逐项复核（含阈值调整）→ 出通知与脚本",
+    "vars": [
+      "<repository>（通知标题中的仓库名）",
+      "<deadline date>（作者答复期限）",
+      "<N>（分支总数）",
+      "<remote>（远端名，默认 origin）",
+      "<base>（基线分支，默认 main）",
+      "<n>（各类动作的分支数）",
+      "<stale days> / <ask days>（空闲阈值）",
+      "<name>（作者名）",
+      "<branch, branch>（该作者的分支列表）",
+      "<keep / archive / merge by deadline>（对作者的处置要求）",
+      "<channel/thread>（回复渠道）"
+    ],
+    "scenes": [
+      "共享仓库的分支卫生月度清理",
+      "迁移或重构后回收大量遗留分支",
+      "分支命名规范与 PR 陈旧问题治理",
+      "大小写冲突导致克隆失败的排查"
+    ],
+    "notes": [
+      "“空闲”取分支尖端提交的 committer 日期，任何人做一次 rebase 就会把陈旧分支变成“活跃”，审计结果可被这一动作轻易绕过",
+      "归档标签会永久保留提交（无 GC），标签数量大时污染 tag 列表，需要另建归档远端",
+      "缺少 PR 数据时 squash-merged 分支只能靠 `git diff --stat` 人工判断，容易误判为未合入",
+      "示例中的仓库名与日期（2026-10-24）是固定值，实际使用必须替换为真实窗口；作者信息来自提交记录，按清单要求只能在团队内共享",
+      "脚本内 `set -e` 与多行 tag 命令串联，任一 push 失败即中断，部分已删分支需人工续跑"
+    ]
+  },
+  {
+    "id": 2617,
+    "title": "Django 工程范式清单",
+    "one_line": "固化 Django 的用户模型、分层、安全与部署的默认口径",
+    "purpose": "Django 的问题几乎都出在“事后补”上：项目起步没写自定义 user model，后期改不动；业务逻辑散在 view、serializer 和 signal 里，流程不可读也难测；只有表单校验没有数据库约束；迁移文件写完不看就提交。这条清单把 21 条默认决策前置：一开始就上 AbstractUser（哪怕暂时没有额外字段）、settings 按环境拆且密钥从环境变量读、业务逻辑放进 service 函数或模型方法、核心流程避开 signal 而显式调用副作用、用 UniqueConstraint/CheckConstraint 在库内兜底、多步写入包 transaction.atomic 且后台任务用 transaction.on_commit 入队。生产侧则把 `check --deploy`、DEBUG=False、ALLOWED_HOSTS 与 gunicorn/uvicorn 写成硬要求。",
+    "role": "Python 后端工程师的 Django 工程品味（taste）设定",
+    "task": "在项目初始化、分层设计、ORM 查询、迁移编写、API 与部署配置时按这 21 条执行，并对偏离项说明理由。",
+    "constraints": [
+      "每个项目一开始就使用自定义 user model（AbstractUser），即使暂时不加字段",
+      "settings 按环境拆分，密钥与 URL 从环境变量读取（django-environ 之类）",
+      "app 保持小而聚焦领域，一个 app 引入半个项目就该拆或合",
+      "业务逻辑放在普通 service 函数或模型方法里，不放 view、serializer、signal",
+      "核心流程避免用 signal，显式调用副作用以保持可读与可测",
+      "有意识地使用 select_related 与 prefetch_related，并用 django-debug-toolbar 或 assertNumQueries 核对查询数",
+      "在数据库层加 UniqueConstraint、CheckConstraint 等约束，不能只靠表单或 serializer 校验",
+      "每个生成的迁移都要先审查再提交，已在生产执行过的迁移绝不改写",
+      "数据迁移用 RunPython 配 apps.get_model，绝不直接 import 模型",
+      "API 用 Django REST Framework 或 django-ninja，写显式 serializer 或 schema，不用 fields = “__all__”",
+      "多步写入包 transaction.atomic，后台任务用 transaction.on_commit 入队",
+      "慢活或外部调用交给 Celery 等任务队列，任务须幂等并显式重试",
+      "测试用 pytest-django 配 factory_boy，不用签入的 JSON fixtures",
+      "保留 admin 给内部运营用，定制 list_display、search_fields、list_select_related 以保持性能",
+      "静态文件用 WhiteNoise 或 CDN，用户上传走对象存储，绝不放应用服务器磁盘",
+      "运行在 gunicorn 或 uvicorn 之后，DEBUG=False、设好 ALLOWED_HOSTS，CI 中 `manage.py check --deploy` 必须通过",
+      "依赖用 lock 文件锁定，按计划升级 Django LTS 版本",
+      "用 Ruff 做 lint 与格式化，用 mypy 加 django-stubs 做类型检查"
+    ],
+    "output": "无固定输出格式，作为项目结构、分层、迁移与部署配置的约束基线",
+    "interaction": "一次性注入为背景约束",
+    "vars": [],
+    "scenes": [
+      "Django 新项目骨架与 settings 分层设计",
+      "ORM 查询性能与 N+1 排查",
+      "迁移脚本审查与数据迁移编写",
+      "生产部署与安全检查清单实施"
+    ],
+    "notes": [
+      "原清单存在拼写错误（Celery、factory_boy、WhiteNoise、HTMX、mypy、django-ninja 等），模型可能照抄错误包名导致装错依赖",
+      "自定义 user model 只有项目起始时可行，中途切换在 Django 里代价极高，接手旧项目时此条无法照办",
+      "HTMX 只有 0.65 置信度，属于可推翻项，且与前后端分离、移动端复用 API 的策略冲突",
+      "class-based generic view（0.70）在复杂权限与流程下反而更难读，清单自身给出了用函数视图的例外"
+    ]
+  },
+  {
+    "id": 2619,
+    "title": "Compose 工程清单",
+    "one_line": "固化 Compose 的状态提升、单向数据流与模块化默认做法",
+    "purpose": "Compose 的 recomposition 与状态管理是主要复杂度来源：状态藏在 composable 里、flow 用错收集方式导致后台继续订阅、副作用直接写在 body 里反复触发、Modifier 顺序随写随改。这条清单用 21 条把工程默认值固定下来：界面全用 Compose、View 只作 interop；ViewModel 用 StateFlow 暴露单一不可变 UiState 并接收事件，形成单向数据流；flow 用 collectAsStateWithLifecycle 收集；状态尽量提升到调用方，使多数 UI 函数无状态且可预览；每个可复用 composable 的第一个可选参数是 Modifier；副作用只放在 LaunchedEffect、DisposableEffect 或 ViewModel。它还覆盖了 Hilt 注入、Room 加 Retrofit/Ktor 的仓库模式、类型安全导航、Gradle 版本目录与约定插件、Material 3 主题、以及 R8 加 Baseline Profile 的启动优化。",
+    "role": "Android 工程师的 Jetpack Compose 工程品味（taste）设定",
+    "task": "在新建界面、状态提升、副作用处理、依赖注入、数据层、构建配置与测试时按这 21 条执行。",
+    "constraints": [
+      "新界面完全用 Jetpack Compose 构建，旧代码仅在 interop 边界保留 Views",
+      "全应用使用 Kotlin 配协程与 Flow，不新增 RxJava 或 Java 代码",
+      "遵循单向数据流：ViewModel 暴露一个不可变 UiState 作为 StateFlow，并接收事件",
+      "在 composable 中用 collectAsStateWithLifecycle 收集 flow，不用普通 collectAsState",
+      "把状态提升出 composable，使多数 UI 函数无状态且可预览",
+      "每个可复用 composable 把 Modifier 参数作为第一个可选参数传入",
+      "副作用只放在 LaunchedEffect、DisposableEffect 或 ViewModel 里，绝不直接写在 composable body 中",
+      "UI 模型标为不可变，使用稳定集合以降低重组成本",
+      "用 Hilt 做依赖注入，避免服务定位器与全局单例",
+      "采用仓库模式，本地用 Room、网络用 Retrofit 或 Ktor，关键处离线优先",
+      "导航使用类型安全的 Navigation Compose 路由，不用字符串拼接目的地",
+      "应用超过若干界面后按功能模块化，并设共享 core 模块",
+      "依赖用 Gradle 版本目录与约定插件管理，不复制粘贴构建文件",
+      "使用 Material 3 配自定义主题与动态取色，界面中不硬编码颜色与字号",
+      "为每个界面状态写 @Preview：加载、空、错误、有内容、深色模式与大字体",
+      "ViewModel 用 Turbine 配 kotlinx-coroutines-test 测试，UI 用 Compose 测试 API",
+      "每张有意义的图片和图标按钮都加 contentDescription 或 semantics，支持 TalkBack",
+      "可延迟的后台工作交给 WorkManager，绝不在 ViewModel 里长期持有长任务",
+      "启用 R8 并测试 keep 规则，交付 Baseline Profile 以加快启动",
+      "CI 中跑 ktlint 或 detekt 与 Android Lint，把新警告当错误处理",
+      "从第一天起把字符串放进资源文件，避免日后为本地化重构"
+    ],
+    "output": "无固定输出格式，作为界面实现、数据层、模块化与构建配置的约束基线",
+    "interaction": "一次性注入为背景约束",
+    "vars": [],
+    "scenes": [
+      "Compose 新界面与状态提升设计",
+      "单向数据流（MVI）改造与 UiState 建模",
+      "Gradle 版本目录与约定插件落地",
+      "重组性能与启动优化评审"
+    ],
+    "notes": [
+      "原文有多处拼写错误（Hilt、Retrofit、Ktor、Turbine、ktlint、detekt、WorkManager 等），模型可能沿用错误名称生成依赖坐标",
+      "collectAsStateWithLifecycle 来自 lifecycle-runtime-compose，缺少该依赖时编译失败",
+      "“不可变模型 + 稳定集合”要求开发者自行判断 stability，编译器报告未启用时该条只是建议无法验证",
+      "Baseline Profile 需要额外 Gradle 插件与设备测量流程，接入成本明显高于清单的一句话描述"
+    ]
+  }
+]

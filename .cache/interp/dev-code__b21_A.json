@@ -1,0 +1,191 @@
+[
+  {
+    "id": 2520,
+    "title": "Terraform 云平台口味清单",
+    "one_line": "把云平台工程师的 Terraform 工程习惯固化成 23 条带置信度的规范",
+    "purpose": "这条提示词系统化基础设施即代码（IaC）的成熟实践：锁定版本与 lock 文件、远程状态加锁、按环境/系统拆分状态、模块小而单一、for_each 优先于 count、用 moved/import 块安全重构与接管资源、CI 中 fmt/validate/tflint/plan 评审、禁止本地 apply、OIDC 认证、禁 tfvars 存密钥、状态化资源加 prevent_destroy、漂移检测等。它解决的是 IaC 中状态污染、误删资源、密钥泄露与\"笔记本 apply\"导致的不可复现问题，目标是让模型生成或审查 Terraform 时默认走安全、可审计、可评审的路线。",
+    "role": "云平台工程师（隐含）",
+    "task": "以条列方式给出 Terraform 规范：版本与 provider 锁定、远程状态与锁、状态拆分策略、模块与来源版本、变量类型与校验、输出范围、命名、默认标签、for_each/moved/import、CI 校验与 plan 评审、CI 专用 apply、OIDC、密钥管理、prevent_destroy、策略扫描、避免 provisioner、漂移检测、用 data source 查 ID 等。",
+    "constraints": [
+      "每条规范后标注 Confidence 数值",
+      "提交 .terraform.lock.hcl，锁定 Terraform 与所有 provider 版本",
+      "只从 CI 用已评审的 plan 文件 apply，绝不在笔记本上 apply",
+      "绝不把密钥写入 tfvars，运行时从密钥管理器读取",
+      "模块来源锁定到 tag 或版本，绝不指向可移动分支"
+    ],
+    "output": "Markdown 无序列表，每条附 Confidence",
+    "interaction": "一次性输出清单，供后续生成/审查 Terraform 配置时参照",
+    "vars": [],
+    "scenes": [
+      "为云基础设施确立 Terraform 工程基线",
+      "审查现有 Terraform 配置的安全性与可维护性",
+      "IaC 规范与 CI 流水线设计"
+    ],
+    "notes": [
+      "Confidence 为经验偏好，workspaces vs 分目录等选型在不同团队有争议，需按实际调整",
+      "checkov/tfsec/tflint 等工具规则与 Terraform/provider 版本强相关，落地前需核对当前版本兼容性"
+    ]
+  },
+  {
+    "id": 2521,
+    "title": "设计导向前端 CSS 口味",
+    "one_line": "把设计型前端开发者的 CSS 习惯整理成 22 条带置信度的规范",
+    "purpose": "这条提示词固化一套现代、可维护且可访问的 CSS 实践：用设计令牌（CSS 变量）统一颜色/间距/圆角/字体、禁止组件内硬编码 hex、flex/grid 布局用 gap、移动优先、容器查询、rem 与 clamp 流式排版、扁平特异度、cascade layers、prefers-color-scheme 深色模式、prefers-reduced-motion、保留 focus 可见性、WCAG AA 对比度、只动画 transform/opacity、逻辑属性、字体加载防抖动、防布局偏移与 320px 无横向滚动等。它解决的是样式散乱、可访问性缺失与响应式脆弱等常见问题。",
+    "role": "有设计意识的前端开发者（隐含）",
+    "task": "以条列方式给出 CSS 规范：样式方案与设计令牌、布局与间距、响应式与容器查询、字号单位与流式排版、特异度与分层、深色模式、动效与减动效、焦点可见性、对比度、动画性能、逻辑属性、字体加载、媒体尺寸与布局偏移、CSS 嵌套深度、Tailwind 类排序与组件抽取、320px 适配等。",
+    "constraints": [
+      "每条规范后标注 Confidence 数值",
+      "禁止在组件内硬编码 hex 颜色，必须引用令牌",
+      "禁止移除焦点轮廓，改用 :focus-visible 样式化",
+      "所有文本与交互元素满足 WCAG AA 对比度",
+      "320px 视口下不得出现横向滚动"
+    ],
+    "output": "Markdown 无序列表，每条附 Confidence",
+    "interaction": "一次性输出清单，供后续编写/审查样式时参照",
+    "vars": [],
+    "scenes": [
+      "为前端项目建立样式与设计令牌规范",
+      "审查 CSS 的可维护性与可访问性",
+      "响应式与深色模式方案设计"
+    ],
+    "notes": [
+      "条目混用 Tailwind 与新原生特性（容器查询、cascade layers、CSS 嵌套），旧浏览器与旧构建链可能不支持，需确认目标环境",
+      "Confidence 为经验偏好，Tailwind 与原生 CSS 的取舍依团队技术栈而定"
+    ]
+  },
+  {
+    "id": 2522,
+    "title": "Linux 入门学习技能模板",
+    "one_line": "一个尚未填充内容的 Linux 初学者学习技能骨架",
+    "purpose": "这是技能（SKILL）定义的占位模板：仅有 frontmatter、一句话简介、一个 GitHub 仓库地址和空的 Step 1/Step 2 指令列表，尚无实质教学内容。它的价值在于示范技能文件的最小结构——name/description 元数据、标题、基于指定仓库组织学习步骤的指令区。实际使用时需补齐每一步的具体学习内容与练习。",
+    "role": "未设定具体角色，仅提供技能骨架",
+    "task": "（按现有内容）引导初学者借助指定仓库 https://github.com/TunB3ru/LINUX-WORLD.git 学习 Linux，但具体步骤尚未编写。",
+    "constraints": [
+      "描述字段仍为模板占位文本，需替换为真实说明",
+      "Instructions 的 Step 1/Step 2 均为省略号占位"
+    ],
+    "output": "Markdown 技能文档（当前为骨架，含 frontmatter 与指令占位）",
+    "interaction": "尚未定义，待补充指令后为引导式学习",
+    "vars": [
+      "https://github.com/TunB3ru/LINUX-WORLD.git"
+    ],
+    "scenes": [
+      "作为技能文件结构的最小示例",
+      "二次开发为完整的 Linux 入门学习技能"
+    ],
+    "notes": [
+      "内容基本为空模板，直接使用无实际效果，必须先补齐每一步教学与练习",
+      "依赖外部 GitHub 仓库，仓库若变更或失效将影响学习材料；也需注意仓库内容安全性"
+    ]
+  },
+  {
+    "id": 2530,
+    "title": "点彩风格潮池海星图",
+    "one_line": "一段新印象派点彩风格的潮池海星与海葵图像生成提示词",
+    "purpose": "这条提示词精确复刻修拉、西涅克的新印象派点彩画法：强调用成千上万个并置纯色小点让颜色在观者眼中混合，并分别指定水域、岩石与阳光高光所用点色（青紫、赭玫瑰、白柠檬），营造明亮通透的平衡构图。它把艺术史风格、具体生物元素（海星、海葵、寄居蟹壳、海带）、视角与画布质感、画幅比例、否定项都写全，示范了如何用密集定语把一类绘画风格稳定复现到文生图模型上。",
+    "role": "未设定具体角色，直接下达任务",
+    "task": "输出一段英文图像生成提示词，以点彩画法描绘含橙色与紫色海星、绿色海葵、寄居蟹壳与海带的岩石潮池，并指定配色、光线、视角、画布质感与画幅比例。",
+    "constraints": [
+      "点彩/新印象派风格，可见画布纹理与颜料点凸起",
+      "低视角贴近潮池、平衡构图",
+      "画幅 16:9 横向",
+      "排除人物、手、船只、文字、签名、logo"
+    ],
+    "output": "单段英文图像提示词",
+    "interaction": "一次性生成，可直接粘贴到文生图工具",
+    "vars": [],
+    "scenes": [
+      "文生图生成点彩风格艺术作品",
+      "艺术风格迁移与配色研究"
+    ],
+    "notes": [
+      "点彩风格对模型的细节密度要求高，小模型可能退化为普通印象派涂抹，需反复调参或换模型",
+      "英文提示词不含 negative prompt 字段，部分模型需另填否定项才能稳定排除干扰元素"
+    ]
+  },
+  {
+    "id": 2533,
+    "title": "GitHub Actions 工作流安全审查",
+    "one_line": "审查 CI 工作流 YAML 的供应链与注入风险，附纯标准库 Python 审计脚本",
+    "purpose": "这是一份完整的 CI 安全审查技能（SKILL）：站在恶意 fork、issue 作者或受损第三方 action 的视角，定位 .github/workflows/*.yml 中可被利用的行并给出最小可用的修复补丁。它把常见 CI 攻击面编码成规则目录（GHA001–GHA014）：pull_request_target 检出 PR 代码（pwn request）、不可信事件文本注入 run、action 按 tag/分支而非 commit SHA 固定、缺失或 write-all 权限、命令中泄露 secrets、curl|bash、PR 上的自托管 runner、缺超时等。内置 scripts/gha_audit.py（不依赖 PyYAML）做行级 lint，并配合风险目录、加固指南与报告模板，形成\"检测→结合上下文确认→给补丁→出报告\"的闭环。",
+    "role": "GitHub Actions 工作流安全审查者（技能内设定）",
+    "task": "收集工作流文件与仓库上下文（公有/私有、是否允许 fork 提 PR、有哪些 secrets 与环境、是否用自托管 runner）；运行审计脚本按规则 ID 列出发现；逐条结合脚本看不到的上下文确认或降级（绝不静默丢弃高危）；依据风险目录与加固指南给出小而可评审的补丁；用模板填写含行号、攻击场景、补丁与后续项的审查报告。",
+    "constraints": [
+      "把 PR/issue 的标题、正文、分支名、提交信息、评论一律视为攻击者可控输入",
+      "绝不索取或打印密钥值，只按名称引用 secrets",
+      "不对用户不拥有的仓库编写 PoC 攻击；只描述风险",
+      "不得静默丢弃高危发现，降级或驳回须给出理由",
+      "需说明 lint 未覆盖的部分（可复用工作流、composite action、仓库设置）"
+    ],
+    "output": "CLI 的行级 lint 输出（或 --json），外加基于 templates/workflow-security-review.md 的审查报告",
+    "interaction": "多步流程：收集工作流与上下文 → 运行脚本 → 结合上下文确认 → 给补丁 → 出报告；可 --self-test 自检",
+    "vars": [
+      ".github/workflows/*.yml",
+      "examples/pr-labeler.yml"
+    ],
+    "scenes": [
+      "合并 CI 变更前做安全审查",
+      "审计整个仓库的 Actions 供应链风险",
+      "排查 pull_request_target 等触发器的高危配置"
+    ],
+    "notes": [
+      "脚本为行级、不依赖 YAML 库，会漏掉 anchors、flow mapping 等非常规写法，须人工复核文件",
+      "一次干净的 lint 不等于安全，reusable workflows、composite actions、仓库级设置均不在检测范围内",
+      "规则与 action 生态强相关（tag 可被移动、默认 token 权限会变），需保持规则与应用平台最新行为同步"
+    ]
+  },
+  {
+    "id": 2537,
+    "title": "Kubernetes 平台团队口味",
+    "one_line": "把平台团队的 Kubernetes 生产部署习惯固化成 22 条带置信度的规范",
+    "purpose": "这条提示词系统化 K8s 生产落地的最佳实践：GitOps 部署、Helm/Kustomize 叠加、requests 与 memory limit 设定、探针策略、多副本与 PDB、拓扑分散、镜像按 digest 固定、非 root 与只读根文件系统、Pod Security 与 NetworkPolicy 默认拒绝、独立 ServiceAccount、密钥外置、资源配额、SIGTERM 与 preStop 优雅下线、HPA、CI 用 kubeconform/Kyverno 校验、版本升级节奏、统一入口等。它解决的是集群安全、稳定性与可维护性问题，目标是让模型生成或审查 K8s 清单时默认遵循生产级加固。",
+    "role": "平台团队工程师（隐含）",
+    "task": "以条列方式给出 K8s 规范：部署方式与包管理、资源 requests/limits、探针、副本与 PDB、拓扑分散、镜像固定、安全上下文与 Pod Security、网络策略、ServiceAccount、密钥管理、命名空间与配额、标准标签、优雅停机、HPA、有状态服务托管优先、CI 校验、版本升级、统一 ingress 等。",
+    "constraints": [
+      "每条规范后标注 Confidence 数值",
+      "镜像按 digest 或不可变标签固定，绝不用 latest",
+      "容器以非 root、只读根文件系统、丢弃全部 capabilities 运行",
+      "密钥不入 Git，从密钥管理器同步或用 Sealed Secrets",
+      "每人手工 kubectl apply 生产被禁止，统一走 GitOps"
+    ],
+    "output": "Markdown 无序列表，每条附 Confidence",
+    "interaction": "一次性输出清单，供后续生成/审查 K8s 清单时参照",
+    "vars": [],
+    "scenes": [
+      "为 K8s 平台确立生产部署基线",
+      "审查现有 Helm/Kustomize 清单的安全与稳定性",
+      "GitOps 与集群加固方案设计"
+    ],
+    "notes": [
+      "Confidence 为经验偏好，是否禁 CPU limit、是否用 StatefulSet 跑库等在不同团队有争议，需按业务调整",
+      "Argo CD/Flux、Kyverno/OPA、External Secrets 等生态版本迭代快，落地前需核对当前版本用法"
+    ]
+  },
+  {
+    "id": 2538,
+    "title": "TS 后端错误处理口味",
+    "one_line": "把 TypeScript 后端工程师的错误处理习惯整理成 21 条带置信度的规范",
+    "purpose": "这条提示词系统化后端错误处理的正确姿势：边界用 Zod 校验、区分领域错误与 bug、用 Result 表达预期失败、类型化错误类带机器可读 code、禁止空 catch 吞错、重抛保留 cause、只在该处能加信息/恢复/翻译时捕获、集中式错误到 HTTP 映射、RFC 9457 problem+json、不泄露堆栈与内部信息、在边界只记一次日志、重试仅限幂等并带指数退避与抖动、每个网络调用必设超时、AbortController 取消、熔断、未处理 rejection 视为致命、监控上报、失败路径测试、穷尽 switch 的 never 检查等。它解决的是错误被吞、日志重复、敏感信息泄露与重试风暴等问题。",
+    "role": "TypeScript 后端工程师（隐含）",
+    "task": "以条列方式给出错误处理规范：输入校验、错误分类与建模、类型化错误类、禁止吞错与保留 cause、捕获时机、集中映射与 problem+json、避免泄露内部信息、日志边界与结构化上下文、重试策略、超时与取消、熔断、致命错误处理、错误上报、失败路径测试、错误信息质量、穷尽性检查等。",
+    "constraints": [
+      "每条规范后标注 Confidence 数值",
+      "绝不在 API 响应中泄露堆栈、SQL 或内部主机名",
+      "每个网络调用必须设超时，缺失超时视为 bug",
+      "只重试幂等操作，带指数退避、抖动与硬性次数上限",
+      "空 catch 块必须附注释说明原因"
+    ],
+    "output": "Markdown 无序列表，每条附 Confidence",
+    "interaction": "一次性输出清单，供后续编写/审查错误处理时参照",
+    "vars": [],
+    "scenes": [
+      "为 TS 后端确立错误处理与可观测性基线",
+      "审查现有错误处理、重试与日志实践",
+      "API 错误响应与监控方案设计"
+    ],
+    "notes": [
+      "Confidence 为经验偏好，Result 类型 vs throw 的取舍依团队风格而定",
+      "依赖 Zod、RFC 9457、AbortController 等现代能力，旧 Node 版本或框架可能不完全支持，需核对运行时"
+    ]
+  }
+]

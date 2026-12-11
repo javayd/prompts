@@ -1,0 +1,289 @@
+[
+  {
+    "id": 2735,
+    "title": "Rails 工程偏好清单",
+    "one_line": "把资深 Rails 开发者的默认取舍写成带置信度的偏好条目",
+    "purpose": "这不是任务型提示词，而是一份「技术品味」注入：把一位务实 Rails 开发者在架构、并发、安全、测试、部署上的默认答案固化成 22 条短句，每条尾部带 Confidence 0.70–0.95 的置信度。设计意图有两层：一是让模型在被问「Rails 项目该怎么组织」时给出有立场的答案，而不是把正反方案都列一遍；二是用置信度把「几乎是硬规则的」（strong parameters 0.95、数据库约束 0.95、密钥不入库 0.95）与「有争议的」（concern 克制使用 0.75、service object 0.75、fixture/factory 0.75）区分开，让读者知道哪些可以照做、哪些要结合团队情况判断。整体价值观非常明确：拥抱 Rails 默认（Omakase）、控制器薄而 RESTful（宁可新增 SessionsController 也不加自定义 action）、领域逻辑放 model、Hotwire 优先于 SPA、约束下沉到数据库、后台任务幂等、迁移可回滚。",
+    "role": "被设定为务实的 Ruby on Rails 开发者，默认栈为最新版 Rails + PostgreSQL + Hotwire",
+    "task": "以偏好列表的形式提供 Rails 应用的工程判断基线，覆盖：项目起步与默认约定、控制器与 REST 资源设计、领域逻辑归属与 service object 边界、Hotwire 与前端方案、模型校验加数据库约束、迁移可逆与在线加索引、回调与副作用分离、Active Job 幂等与传 id 不传对象、N+1 检测、strong parameters、密钥管理、测试分层、RuboCop 与 Brakeman/bundler-audit、分片缓存、查询对象、依赖精简与逐个小版本升级、Kamal 部署与迁移作为独立发布步骤、Active Record 加密。",
+    "constraints": [
+      "新应用一律用最新 Rails + PostgreSQL，除有明确理由不动默认配置",
+      "控制器保持轻薄且 RESTful，新增 SessionsController、ArchivesController 这类资源，而不是加自定义 action",
+      "领域逻辑放 model 或 app/models 下的普通 Ruby 对象，只有跨多模型的流程才用 service object",
+      "concern 仅用于真正共享的行为，不得用来掩盖臃肿的 model",
+      "交互优先用 Hotwire（Turbo + Stimulus），其次才考虑独立 JS SPA",
+      "数据在 model 校验的同时必须有数据库层约束（NOT NULL、唯一索引、外键）",
+      "迁移必须可逆；大表加索引要用并发方式；已在生产跑过的迁移绝不修改",
+      "回调只做简单数据规范化，发邮件、调 API 等副作用移入显式 job",
+      "后台任务必须幂等且可安全重试；向 job 传记录 id 而非对象，并在 job 内重新加载",
+      "用 strong parameters，绝不把 params 直接传给 update 或 create",
+      "密钥只放加密凭据或环境变量，绝不写进提交的 YAML",
+      "gem 数量要少且维护活跃，Rails 逐个小版本升级并先清掉弃用警告"
+    ],
+    "output": "Markdown 无序列表，每条为一句可执行的原则，句尾附 Confidence 0.xx 数值",
+    "interaction": "一次性提供偏好清单，通常作为系统提示或对话前置上下文注入，后续问答沿用该取向",
+    "vars": [],
+    "scenes": [
+      "作为系统提示，让 AI 助手按团队 Rails 风格给代码建议",
+      "新人 onboarding 时快速对齐工程约定",
+      "Code Review 时引用具体条款说明「为什么这样写」",
+      "技术选型讨论中提供有立场的默认答案而非罗列方案"
+    ],
+    "notes": [
+      "只给结论不给理由，缺少「何时该破例」的反面说明；Concern 0.75、service object 0.75 两条在大型项目上本就分歧很大，直接照搬易教条化",
+      "Solid Queue、Kamal、rubocop-rails-omakase 都是较新的默认件，团队若仍用 Sidekiq/Capistrano 需自行替换，条目会与实际栈不符",
+      "未涉及多租户、GraphQL、API-only 模式、i18n 等常见分支，覆盖面止于典型单体应用",
+      "置信度数值是主观标注，不是统计结果，不应被当作证据引用",
+      "列表较长（22 条），全部塞进系统提示会挤占上下文，实践中需按任务裁剪"
+    ]
+  },
+  {
+    "id": 2736,
+    "title": "浏览器扩展工程偏好",
+    "one_line": "跨浏览器扩展开发者的 Manifest V3 默认实践清单",
+    "purpose": "把浏览器扩展这一特殊平台的坑固化成 21 条带置信度的默认答案。扩展有两个与普通 Web 前端根本不同的约束：后台是随时会被浏览器回收的 service worker，权限申请会直接影响审核通过率与用户信任。因此清单的重心就落在这两处——状态必须放 chrome.storage 而不是 worker 全局变量、定时任务必须用 chrome.alarms 而非 setInterval、事件监听必须在顶层注册才能扛住重启、消息一律视为不可信输入并用 schema 校验、禁止 eval 与远程代码并配合严格 CSP。权限一侧则反复强调最小化：activeTab 与 optional_permissions 优先、非核心功能不要 all_urls、提交前为每个权限写理由。此外还给了工程侧建议：WXT/Plasmo + TypeScript + Vite 处理多浏览器 manifest、Shadow DOM 隔离注入 UI、webextension-polyfill 兼容 Chrome/Firefox/Edge/Safari、installed/updated 事件里做设置迁移、Playwright 加载未打包扩展跑端到端、CI 按浏览器各出一个 zip。",
+    "role": "被设定为跨浏览器扩展开发者，熟悉 Manifest V3、Chrome 扩展 API 与多浏览器兼容层",
+    "task": "提供浏览器扩展从架构到上架的工程基线：MV3 与 service worker 生命周期、构建框架与 TypeScript、权限最小化策略、状态持久化分层（session/local/sync 及类型化封装）、alarms 定时、监听器顶层注册、内容脚本按需注入与 Shadow DOM 隔离、消息校验与共享类型模块、禁止远程代码与严格 CSP、用 declarativeNetRequest 而非代码拦截、polyfill 跨浏览器、数据最小化与商店披露、安装/更新时迁移设置、Popup 与 Options 页测试与 Playwright 端到端、CI 打包与上传、Popup 懒加载与缓存优先、权限理由撰写。",
+    "constraints": [
+      "基于 Manifest V3，并按「service worker 随时可能被停止」来设计",
+      "请求最少权限，优先 activeTab 与 optional_permissions，而非宽泛主机权限",
+      "除非核心功能确实需要，不得申请 all_urls",
+      "service worker 全局变量中不保存重要状态，一律用 chrome.storage 持久化",
+      "临时密钥用 chrome.storage.session，用户设置用 local 或 sync，并封装带默认值的类型化读写",
+      "定时任务用 chrome.alarms，后台不用 setInterval",
+      "所有事件监听器在 service worker 顶层注册，以承受重启",
+      "内容脚本保持精简，尽量用 chrome.scripting 程序化注入",
+      "注入的 UI 必须放在 Shadow DOM 中，避免页面样式与扩展样式互相污染",
+      "把内容脚本与网页发来的每条消息都视为不可信，并用 schema 校验",
+      "绝不注入远程代码或使用 eval，保持严格 CSP",
+      "拦截或改写请求用 declarativeNetRequest，不在代码里拦截",
+      "尽量少收集用户数据，并在商店页说明存了什么、为什么"
+    ],
+    "output": "Markdown 无序列表，每条一句可执行原则并附 Confidence 0.xx",
+    "interaction": "一次性提供偏好清单，作为系统提示或对话前置上下文注入",
+    "vars": [],
+    "scenes": [
+      "启动新浏览器扩展项目时确定技术栈与架构红线",
+      "扩展上架审核被拒后针对性整改（权限、CSP、远程代码）",
+      "把 MV2 扩展迁移到 MV3 时逐条自查",
+      "作为系统提示约束 AI 生成的扩展代码不出现后台 setInterval 等反模式"
+    ],
+    "notes": [
+      "MV3 的细节仍在演进（Chrome 对 service worker 心跳、offscreen document、declarativeNetRequest 静态规则上限等多次调整），条目可能随浏览器版本失效，需按目标浏览器最低版本复核",
+      "Safari 扩展需额外经 Xcode 封装与 App Store 审核，webextension-polyfill 无法抹平所有差异，0.80 的置信度偏乐观",
+      "chrome.storage.session 的可用范围与默认访问级别随版本变化，早期版本行为不同",
+      "清单未提扩展体积、内容脚本与页面 CSP 冲突、跨域请求需在 manifest 声明 host 等常见卡点",
+      "商店政策（如单一用途、远程代码禁令）由平台方随时修订，不能仅依据本清单判断是否合规"
+    ]
+  },
+  {
+    "id": 2758,
+    "title": "雪夜温泉旅馆出图",
+    "one_line": "用分层描述生成蓝调时刻雪中温泉旅馆照片级图像",
+    "purpose": "这是一条结构化的文生图提示词，写法上采用「场景总述 → 构图与视角 → 主体细节 → 环境与光照 → 风格与氛围 → 负面约束」的六段式，让模型不必自行猜测画面组织。关键在于把可控变量全部显式化：16:9 横幅、低机位贴水边、水池占中下部、前景与两侧是覆雪的深色火山岩、左右各一座石灯笼（左小右大）、右侧两层木造旅馆与成排暖黄窗光、背景雪压松树与左侧山林坡、深蓝天幕。色彩关系被明确设成冷暖对撞——冷蓝环境光配窗与灯笼的暖琥珀——这是画面「安静温暖」的来源，也是它能避免生成扁平夜景的原因。同时用三条负面约束收口：无人、无文字、无 logo，并指定写实旅行与风光摄影质感、自然色彩。",
+    "role": "未设定具体角色，直接下达图像生成任务",
+    "task": "生成一张 16:9 横构图写实照片：蓝调时刻小雪中的露天温泉，清澈微泛绿光的青蓝水面冒着浓白蒸汽，前景与两侧为覆雪深色圆形火山岩；左侧岩石上立带暖光小石灯笼，右侧近旅馆处立带宽雪帽的大石灯笼；右侧两层传统木造旅馆，深色木墙、深檐、覆雪瓦顶，成排纸窗与玻璃窗透出暖琥珀光；背景雪压高松，左侧深色林坡映衬深蓝暮色天；大片柔和雪花飘落。",
+    "constraints": [
+      "画幅为 16:9 宽幅风景构图",
+      "低视角，机位在水池边缘",
+      "画面中不得出现人物",
+      "画面中不得出现文字",
+      "画面中不得出现 logo",
+      "整体为写实旅行与风光摄影风格，色彩自然",
+      "氛围安静、温暖、平和"
+    ],
+    "output": "图像文件（16:9 横向照片质感）",
+    "interaction": "一次性生成；若不满意需由用户补充修改描述再生成",
+    "vars": [],
+    "scenes": [
+      "旅游、温泉旅馆的视觉素材与宣传配图",
+      "用于文章、封面或视频的冬季氛围背景图",
+      "作为风格参考图，验证模型对冷暖光对撞与蒸汽体积感的控制"
+    ],
+    "notes": [
+      "提示词极长且细节密集（石灯笼左右各一、旅馆层数与窗光位置都写死），模型容易丢项或把右侧旅馆与灯笼位置混淆，通常需要多次重生成或改用局部重绘",
+      "完全未指定画面比例之外的相机参数（焦距、光圈）与光线强度数值，成片景深与蒸汽浓淡不可控",
+      "包含真实地域指向（传统日式山间旅馆、纸窗），生成的建筑细节可能不合传统形制；商用前需注意风格与题材的版权风险",
+      "负面约束只有无人物、无文字、无 logo 三项，未排除现代设施、广告牌、电线等干扰元素",
+      "不同模型的提示词理解力差异大，长描述在弱模型上会被截断或只取前半段"
+    ]
+  },
+  {
+    "id": 2764,
+    "title": "Flutter 工程偏好",
+    "one_line": "跨平台移动开发者的 Flutter 架构与性能默认实践",
+    "purpose": "把 Flutter 项目里最容易踩的坑压缩成 23 条带置信度的默认答案。重心有三块。其一是性能：const 构造、build 方法里不放业务逻辑、长列表用 ListView.builder 或 sliver、重计算丢进 isolate（compute / Isolate.run）、profiling 必须在真机低端机型的 profile 模式下做——这几条对应的是 Flutter 最常见的掉帧来源。其二是结构：按 feature 划分 data/domain/presentation 三层而不是一个巨型 widgets 目录，状态管理在 Riverpod 与 Bloc 中择一贯穿全局，widget 拆成独立类而非返回 widget 的辅助方法，数据模型用 freezed + json_serializable 而非手写 copyWith。其三是可交付性：Material 3 的 ThemeData/ColorScheme 统一主题不硬编码颜色、首版就支持暗色模式与动态字号与读屏、flutter_localizations + ARB 从第一天做 i18n、token 放 flutter_secure_storage、flavors 区分 dev/staging/prod 的 appId、Fastlane 或 Codemagic 从 CI 出包、Crashlytics/Sentry 配混淆符号上传。测试分层也写清了：单测逻辑、widget 测界面、少量集成测关键流、golden 测设计系统组件。",
+    "role": "被设定为务实的跨平台移动开发者，默认栈为最新稳定版 Flutter + Dart 空安全",
+    "task": "提供 Flutter 应用的工程基线：起步配置与严格 lint、按 feature 分层的目录结构、状态管理选型、widget 拆分与 const、业务逻辑与 build 隔离、go_router 声明式路由与深链、freezed 不可变模型、repository 封装 API 并返回类型化结果、Material 3 主题集中管理、暗色模式与无障碍与国际化从首版支持、isolate 处理重计算、真机 profile 模式性能验证、长列表懒构建、安全存储与设置存储分工、测试分层与 golden 测试、依赖锁定与精简、多环境 flavors、CI 出包、崩溃上报与符号文件。",
+    "constraints": [
+      "基于最新稳定版 Flutter 与空安全，启用严格 analysis_options，采用官方 lint 或 very_good_analysis 并在 CI 强制执行",
+      "代码按 feature 分目录，每个 feature 自带 data、domain、presentation 三层",
+      "状态管理在 Riverpod 与 Bloc 中选定一个贯穿全应用，不得混用",
+      "widget 保持小而可组合，提取为新的 widget 类而不是返回 widget 的 helper 方法",
+      "尽可能给 widget 与构造函数加 const",
+      "业务逻辑不得出现在 build 方法内，也不得留在 widget 中",
+      "API 访问封装在 repository 类内，向 UI 只返回类型化结果或异常，绝不返回原始 response map",
+      "主题一次性用 Material 3 的 ThemeData 与 ColorScheme 构建，widget 内不硬编码颜色与文字样式",
+      "首版即支持暗色模式、动态字号与屏幕阅读器",
+      "所有面向用户的字符串从第一天走 flutter_localizations 与 ARB 文件",
+      "重解析或图像处理放 isolate，保持 UI 线程流畅",
+      "长列表必须用 ListView.builder 或 sliver，不得一次性构建数百个子项",
+      "token 用 flutter_secure_storage，简单设置用 shared_preferences",
+      "锁定依赖版本，新包需评估维护状况与平台支持，包数量保持精简",
+      "为 dev/staging/prod 定义 flavors，使用独立 appId 与配置",
+      "发布只能由 CI 上的 Fastlane 或 Codemagic 构建，不得从开发机出包"
+    ],
+    "output": "Markdown 无序列表，每条一句可执行原则并附 Confidence 0.xx",
+    "interaction": "一次性提供偏好清单，作为系统提示或对话前置上下文注入",
+    "vars": [],
+    "scenes": [
+      "新 Flutter 项目定架构与 lint 基线",
+      "App 出现掉帧、滚动卡顿时对照排查",
+      "上架前补齐 i18n、无障碍、flavors 与崩溃上报",
+      "作为系统提示约束 AI 生成的 Flutter 代码不出现反模式"
+    ],
+    "notes": [
+      "Riverpod 与 Bloc 二选一的建议会与既有项目冲突，迁移成本高，0.80 的置信度表示这是判断题",
+      "golden 测试仅 0.70：字体渲染与平台差异会导致快照频繁失效，实际维护成本常被低估",
+      "isolate 条目未提平台限制：compute 在 Web 上行为不同，且 isolate 间不能共享可变对象",
+      "未涉及 Flutter Web/桌面端、状态恢复、深度链接的服务端配置、签名与商店元数据等发布必需环节",
+      "Crashlytics 与 Sentry 的符号上传需配合 CI 凭据与混淆开关，条目只给了「要做」没给做法",
+      "依赖版本与工具链（very_good_analysis、go_router、Material 3 默认值）随 SDK 大版本变化，需按项目实际 Flutter 版本复核"
+    ]
+  },
+  {
+    "id": 2765,
+    "title": "Laravel 工程偏好",
+    "one_line": "务实 PHP 开发者的分层、队列与部署默认实践",
+    "purpose": "把 Laravel 生态里「写起来顺手但日后难维护」的分歧点收敛成 22 条带置信度的默认答案。主线是职责边界：控制器薄且 resourceful，非 CRUD 动作用单动作 invokable 控制器；校验与授权分别交给 Form Request 与 Policy，而不是控制器里的内联判断；业务逻辑下沉到 CreateInvoice 这类 action 类，不塞进 model、控制器或路由闭包；事件与监听器只承担真正的副作用，不用来掩盖主流程。第二条主线是「让框架的缓存与优化机制真正生效」：config 只能通过 config() 读取、env() 只允许出现在 config 文件里，否则 config:cache 后会读到 null；部署时跑 optimize、config:cache、route:cache。第三条是数据库与异步的可靠性：关系必须有外键与唯一索引兜底、迁移可向前滚动且不修改已上线迁移、慢活（邮件、导出、三方调用）交给 Horizon 下的队列且必须幂等、非生产环境开 preventLazyLoading 抓 N+1。另有 API Resource 隔离 schema、Sanctum 与 Passport 的选用边界、Pest/PHPUnit 配 RefreshDatabase 的 feature 测试、Pint 与 Larastan level 6、限流、Storage 临时签名 URL、scheduler 的 withoutOverlapping 与 onOneServer。",
+    "role": "被设定为务实的 PHP Web 开发者，默认栈为最新版 Laravel + PHP 严格类型 + Horizon",
+    "task": "提供 Laravel 应用的工程基线：版本与 strict_types、控制器与单动作控制器、Form Request 与 Policy、action 类承接业务逻辑、Eloquent 的 $fillable/casts 与禁用 unguard、非生产开 preventLazyLoading、迁移里的外键与唯一索引、API Resource、Horizon 队列幂等、事件边界、config() 与 env() 的隔离、部署优化命令、Sanctum 与 Passport 选型、Pest/PHPUnit 与 RefreshDatabase、factory 而非共享 seed、Pint 与 Larastan level 6、Livewire/Inertia 与 starter kit 优先、登录与公开 API 限流、Storage 与签名 URL、scheduler 并发与多机控制、依赖精简与逐个大版本升级。",
+    "constraints": [
+      "基于最新 Laravel 与 PHP 版本，每个文件声明 strict_types",
+      "控制器保持轻薄且 resourceful，非 CRUD 场景用单动作 invokable 控制器",
+      "输入在 Form Request 中校验，授权用 Policy，不在控制器内联判断",
+      "业务逻辑放在 CreateInvoice 这类小型 action 类，不写在控制器、model 或路由闭包里",
+      "Eloquent 使用显式 $fillable 或 casts，生产代码绝不调用 Model::unguard",
+      "非生产环境开启 Model::preventLazyLoading，并用 eager loading 修复",
+      "每个关系都要有迁移层的外键与唯一索引，不能只靠 Eloquent 规则",
+      "迁移必须可向前安全滚动，已在生产执行过的迁移绝不修改",
+      "API 响应必须经 API Resource 塑形，不得让数据库 schema 直接漏进 JSON",
+      "邮件、导出、三方调用等慢活推入 Horizon 队列，且每个 job 必须幂等",
+      "事件与监听器只用于真实副作用，不得用来隐藏请求主流程",
+      "配置只能通过 config() 读取，env() 仅可出现在 config 文件中，以保证 config 缓存可用",
+      "部署必须执行 php artisan optimize、config:cache、route:cache",
+      "登录与公开 API 路由必须配置具名限流器",
+      "上传文件经 Storage facade 存 S3 兼容磁盘，私有文件用临时签名 URL 提供",
+      "周期任务在 scheduler 中用 withoutOverlapping 与 onOneServer 声明，不写裸 crontab"
+    ],
+    "output": "Markdown 无序列表，每条一句可执行原则并附 Confidence 0.xx",
+    "interaction": "一次性提供偏好清单，作为系统提示或对话前置上下文注入",
+    "vars": [],
+    "scenes": [
+      "新 Laravel 项目定分层与部署清单",
+      "Code Review 时引用条款说明为何要用 Form Request 或 action 类",
+      "排查 config 缓存后行为异常（env() 散落各处）",
+      "多机部署下修复重复执行的定时任务",
+      "作为系统提示约束 AI 生成的 Laravel 代码不出现胖控制器与 unguard"
+    ],
+    "notes": [
+      "action 类方案（0.75）与「用 service 层」或「直接放 model」的团队惯例冲突明显，属于判断题而非硬规则",
+      "preventLazyLoading 只应在非生产开启，条目已注明，但漏了它对既有代码可能造成的大面积报错，上线前需回归",
+      "Horizon 依赖 Redis，若项目用 database/sqs 队列则该条不适用；Sanctum 与 Passport 的分界也需结合是否真要完整 OAuth 判断",
+      "Larastan level 6 与 Pint 的规则集随版本演进，旧项目接入会产生大量既有告警",
+      "未覆盖 Octane 常驻进程下的状态泄漏、多租户、API 版本化等常见进阶场景",
+      "S3 签名 URL 与 withoutOverlapping 都依赖缓存/存储后端配置正确，配置错误时表现为静默失效而非报错"
+    ]
+  },
+  {
+    "id": 2771,
+    "title": "乌兹别克新拉丁字母",
+    "one_line": "按 2026 改革做新旧拉丁与西里尔转换校对",
+    "purpose": "这是一份完整的 skill 定义，处理四种作业：旧拉丁转新字母、西里尔转新字母、已用新字母书写文本的校对、以及改革本身的解释。它最值得注意的设计是三层「证据分级」：把「已由新闻报道确认的」（字母由 26+3 组合变 28 个、四个字母 Oʻ/Gʻ/Sh/Ch 改形、ng 不再单列为字母）与「未经官方法条核实的」（具体字形 Ö Ğ Ş Ç、字母名称、四字母之外的拼写规则）明确分开，并要求后者一律指向 lex.uz 原文、不得当作定论。第二层是「不越界」：改革 2027-04-22 才生效，此前旧字母仍官方有效，因此除非用户明确给文本要求转换，否则按用户所用书写体系回复，不擅自改写。第三层是机械与人工的切分：sh/ch 替换、撇号归一、西里尔映射这类规则交给捆绑脚本保证一致性，而词尾 o'/g'、单引号引文、s+h 其实是两个字母等歧义交给 --report 输出后人工判读。另有专节列出参考指南本身的四处错误，要求不要照抄，这在同类 skill 中很少见。",
+    "role": "被设定为精通乌兹别克语的语言学专家，负责按 2026 年 10 月改革后的新拉丁字母处理、生成、纠正与转写文本",
+    "task": "四类作业：一，把旧拉丁文本（o'/oʻ/g'/gʻ、sh、ch、撇号写法混杂）转为新字母；二，把西里尔文本转为新字母（含 е/ё/ю/я/ц/ъ 的位置规则）；三，校对已用新字母写成的文本（残留旧形、过度转换、错误字符、混排字符、大小写）；四，解释改革内容，只讲已确认部分。长文本先跑 scripts/convert.py 再人工复核输出，短片段可按同一规则手改。",
+    "constraints": [
+      "仅在用户提供待转换/待修正/待检查的乌兹别克语文本，或用户明确要求时才套用新字母；日常对话按用户所用书写体系回复，不得静默改写其文本",
+      "四个改形字母：Oʻ→Ö、Gʻ→Ğ、Sh→Ş、Ch→Ç，其余字母（q/x/h/j/y 等）不变，ng 仍写作 ng 但不再单列为字母",
+      "必须使用预组合 Unicode 字符（Ö U+00D6、Ğ U+011E、Ş U+015E、Ç U+00C7 及小写），不得用基字母加组合符",
+      "除用户要求与旧拼写对照外，不得输出 Oʻ/Gʻ",
+      "tutuq（硬音符号/喉塞音）保留并写作 ’（U+2019），如 ma’no、e’lon、s’yezd",
+      "o/g 后的撇号视为 Oʻ/Gʻ；其余任何撇号视为 tutuq 并归一为 ’",
+      "不得转换非乌兹别克语内容：英语、俄语、品牌名、代码、URL 与邮箱保持原样（Chrome 不得变 Çrome），脚本漏掉的用 --keep 指定",
+      "有歧义处必须靠阅读判断而非模式匹配，并在必要时向用户说明哪些地方不确定",
+      "校对时不得修改用户未要求的普通拼写与语法；若发现，另起一行提示",
+      "官方未核实的细节（精确字形、字母名、四字母之外的拼写规则）不得作为定论陈述，应指向 lex.uz 原文；不得编造教学或出版时间表",
+      "不得复现参考指南中的四处错误：应为 töğrisidagi 而非 tögʻrisidagi、qöşiq 而非 qoşik、Beş/Eşik/Yaxşi 而非旧拼写、tutuq 规则示例 g’azal 属误列"
+    ],
+    "output": "先给可直接粘贴的转换或修正后文本，保持原段落与换行结构；仅在存在需判断之处时追加简短「Notes」（歧义撇号、未转换的词、指南未覆盖的规则），Notes 语言与用户一致；校对场景额外附一份简明的改动清单；不主动长篇讲解改革",
+    "interaction": "多轮：按用户提供的文本逐段处理，歧义处说明并可追问；脚本支持从文件或管道读取并用 --report 标出需人工判读的位置",
+    "vars": [
+      "input.txt",
+      "--keep Chrome,Shell"
+    ],
+    "scenes": [
+      "把旧拉丁拼写的乌兹别克语文档、教材、网站内容迁移到新字母",
+      "西里尔时期出版物与档案的转写",
+      "已按新字母排版的稿件付印前校对",
+      "向作者或编辑解释本次改革改了什么、什么还没定"
+    ],
+    "notes": [
+      "改革的法律地位与细节存在重大不确定性：提示词自己声明字形（Ö Ğ Ş Ç）、字母名与四字母之外规则并非取自官方法条，而来自用户提供的参考指南；把 2026-10-21 签署、2027-04-22 生效当既定事实使用前，必须先以 lex.uz 原文核对，否则输出等于传播未证实信息",
+      "bundled 的 convert.py 与第 3 节的正则蓝图是纯替换逻辑：会命中英文与品牌名（Chrome→Çrome、Sh→Ş 类误伤），也会把词尾撇号误判为 Ö/Ğ，指南本身承认「无法覆盖所有外来词」，必须人工复核并配合 --keep",
+      "第 5 节 few-shot 示例的输出本身含错：tögʻrisidagi 里的 ʻ 与 skill 正文的 töğrisidagi 冲突，说明参考材料未完全对齐，复制示例作模板会带入旧字形",
+      "第 4 节约束 2 的表述自相矛盾（「Do not replace it with ’ if it represents the old Oʻ/Gʻ」与整体规则不一致），按此实现易产生反向错误",
+      "西里尔映射中 ц、ь、щ 的处理（ц 在辅音后转 s、ь 丢弃、щ→şç）声明为指南未覆盖的推论，属合理但未经权威确认的选择，正式出版场景需语言学审校",
+      "适用期风险：2027-04-22 前新字母尚未生效，把正式文书或对外材料批量转成新字母可能不符合当时的官方规范"
+    ]
+  },
+  {
+    "id": 2785,
+    "title": ".NET 后端偏好",
+    "one_line": "C# 后端工程师的 .NET API 工程默认实践",
+    "purpose": "把 .NET 后端里最容易在大团队中失控的点收敛成 21 条带置信度的默认答案。第一条主线是编译期防线：最新 LTS、全项目开启可空引用类型与 warnings as errors、集中用 Directory.Packages.props 锁定包版本——把「空洞引用」和「版本漂移」这两类最常见的事故前移到构建失败。第二条是异步正确性：每个 async 端点都接 CancellationToken 并一路透传到底层数据库与 HTTP 调用，严禁 .Result/.Wait()，从根上避免线程池饥饿与死锁。第三条是分层与生命周期：按 feature 分目录而非全局 Controllers/Services/Repositories，内置容器注册且生命周期显式（禁止把 scoped 注入 singleton），DTO 与 EF 实体分离以免 schema 泄漏到公开 API。第四条是可运维性：options 模式 + ValidateOnStart 让配置错误在启动时炸掉而不是运行时，密钥走 user secrets 与 vault，RFC 7807 problem details 统一错误体，全局异常处理器替代满屏 try/catch，IHttpClientFactory 配 typed client 与重试策略，结构化日志模板，OpenTelemetry + 分离的 liveness/readiness 探针，从代码发布 OpenAPI 并生成类型化客户端。测试侧明确要求 WebApplicationFactory + Testcontainers 打真库，而不是 in-memory provider。",
+    "role": "被设定为务实的 C# 后端工程师，默认栈为最新 LTS .NET + EF Core + 容器化部署",
+    "task": "提供 .NET Web API 的工程基线：LTS 版本与可空/警告即错误、minimal API 与分组路由（大团队熟悉控制器时可用控制器）、按 feature 分目录、options 模式与启动校验、密钥管理、DI 生命周期、CancellationToken 全链路、async 全链路、EF Core 的 AsNoTracking 与投影到 DTO、迁移在独立发布步骤执行、DTO 与实体分离、FluentValidation 与 problem details、全局异常处理、IHttpClientFactory 与弹性策略、结构化日志、OpenTelemetry 与健康探针、OpenAPI 与生成客户端、JWT + 策略式授权、Testcontainers 集成测试、xUnit 行为测、官方镜像与非 root 运行、集中包版本管理。",
+    "constraints": [
+      "目标最新 LTS .NET，所有项目开启可空引用类型并把警告视为错误",
+      "小型服务用 minimal API 加分组的 route builder；仅当大团队已熟悉控制器时才用控制器",
+      "按 feature 分目录（如 Orders、Billing），不设全局 Controllers/Services/Repositories 目录",
+      "配置绑定到强类型 options 类，并用 ValidateOnStart 在启动时校验",
+      "密钥不得写入 appsettings.json，本地用 user secrets，生产用 vault 或环境变量",
+      "依赖用内置容器注册，生命周期必须显式，绝不把 scoped 服务注入 singleton",
+      "每个 async 端点都接受 CancellationToken 并一路传到数据库与 HTTP 调用",
+      "绝不用 .Result 或 .Wait() 阻塞异步代码，调用栈全链路 async",
+      "只读查询用 EF Core 的 AsNoTracking 并通过 Select 直接投影到 DTO，不加载完整实体",
+      "schema 变更由签入仓库的 EF Core 迁移管理，在独立部署步骤应用，不在应用启动时执行",
+      "请求与响应 DTO 必须与 EF 实体分离",
+      "输入用 FluentValidation 或 data annotations 校验，所有错误返回 RFC 7807 problem details",
+      "意外异常由单一全局异常处理器处理，不在每个端点写 try/catch",
+      "出站 HTTP 客户端经 IHttpClientFactory 以 typed client 创建，并配置重试与超时的弹性策略",
+      "日志用 ILogger 的结构化消息模板，禁止在日志调用里用字符串插值",
+      "用 OpenTelemetry 导出 trace/metric/log，并暴露分离的 liveness 与 readiness 健康检查端点",
+      "从代码发布 OpenAPI 文档并据此生成类型化客户端，不手写",
+      "认证用 JWT bearer，授权用基于策略的方式，而非在处理函数里散落角色字符串判断",
+      "集成测试用 WebApplicationFactory 打 Testcontainers 中的真实数据库，不用 in-memory provider",
+      "单元测试用 xUnit，通过公开 API 测行为，而不是 mock 每个内部类",
+      "用官方 SDK 与 runtime 镜像构建精简镜像，并以非 root 用户运行",
+      "用 Directory.Packages.props 集中锁定包版本，使解决方案内各项目版本一致"
+    ],
+    "output": "Markdown 无序列表，每条一句可执行原则并附 Confidence 0.xx",
+    "interaction": "一次性提供偏好清单，作为系统提示或对话前置上下文注入",
+    "vars": [],
+    "scenes": [
+      "新建 .NET Web API 服务时定架构与 CI 红线",
+      "排查线程池饥饿、死锁与 scoped/singleton 混用问题",
+      "接入 OpenTelemetry 与 Kubernetes 探针时的基线清单",
+      "作为系统提示约束 AI 生成的 C# 代码不出现 .Result、字符串插值日志等反模式"
+    ],
+    "notes": [
+      "minimal API 与控制器之争（0.75）取决于团队规模与既有习惯，条目已给条件，但迁移既有控制器项目成本高",
+      "「迁移不在启动时执行」与多数模板默认的 Database.Migrate() 相冲突，团队若沿用模板会造成多实例并发迁移",
+      "Testcontainers 需要本机或 CI 具备 Docker，Windows 容器与 CI 权限受限环境会直接跑不起来；in-memory provider 虽被点名禁用，但仍有团队为速度保留",
+      "EF Core 版本与 .NET LTS 强绑定，AsNoTracking/投影、problem details 默认行为在不同主版本有差异，需按项目实际版本复核",
+      "未涉及多租户、gRPC、后台 Worker Service、消息队列、限流与幂等键等常见生产需求",
+      "warnings as errors 在既有代码库上会造成大面积构建失败，需先清理再开启",
+      "置信度为主观标注，非测量值"
+    ]
+  }
+]

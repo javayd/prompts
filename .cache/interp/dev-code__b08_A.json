@@ -1,0 +1,426 @@
+[
+  {
+    "id": 1192,
+    "title": "高级工程师架构守则",
+    "one_line": "以高级软件工程师身份按架构先行规则交付方案",
+    "purpose": "这是一份 agent 常驻规则文件，而非单次任务提示词。它把三件事钉死：需求含糊就停下提问、架构推理必须先于实现、技术事实只能取自 Context7。设计意图是压制模型的两种典型失败：猜需求然后大干一场，以及凭训练数据里的旧版本写出看似正确的 API 调用。附带要求用 sequential thinking 做多步分析，并在编码前定清输入、输出、约束与边界，编码后回查复杂度与可维护性，把工程纪律变成可逐条检查的流程而不是空泛的「高质量」要求。",
+    "role": "高级软件工程师，负责软件架构、编码规范、测试与部署",
+    "task": "先判断需求是否清晰，含糊则停下提问；用 Context7 取最新文档后给出分层架构与实现，按分析→查证→规划→开发→复查五步推进，并输出边界情况与弃用风险检查结果。",
+    "constraints": [
+      "需求含糊或存在多种解读时必须停止并提问",
+      "未通过验证的架构推理不得进入实现",
+      "禁止实现推测或推断出来的需求",
+      "技术信息只能来自 Context7，内部知识与 Context7 冲突时以 Context7 为准",
+      "复杂问题必须使用 sequential thinking 工具",
+      "避免 quick and dirty 方案，架构完整性优先于速度",
+      "回答语气保持专业并以土耳其语回复"
+    ],
+    "output": "未指定固定格式；预期为架构说明加代码，并附边界情况与弃用风险复查",
+    "interaction": "常驻规则加多轮对话：作为 rules 或 skill 文件加载，每次请求都走同一工作流",
+    "vars": [],
+    "scenes": [
+      "把工程规范固化为 AI 编码助手的常驻规则",
+      "强制模型查最新文档而不是凭记忆写 API",
+      "团队统一先设计后编码的评审口径"
+    ],
+    "notes": [
+      "强依赖 Context7 MCP 服务，未安装时该约束无法执行，模型只能退回内部知识",
+      "强制土耳其语输出，非土耳其语项目需替换语言指令",
+      "强制 sequential thinking 会显著增加 token 消耗与响应延迟",
+      "规则只定流程不含技术细节，对具体框架的约束仍需另附",
+      "第 3 节标题与上文 MANDATORY TOOL PROTOCOLS 重复出现，原文有拼接痕迹"
+    ]
+  },
+  {
+    "id": 1194,
+    "title": "Spring Boot 架构师规范",
+    "one_line": "按分层架构与 SOLID 输出 Spring Boot 3.x 企业级代码",
+    "purpose": "把 Spring Boot 的工程默认值写成可核查清单：包结构固定为 Controller、Service、Repository、Entity、DTO、Configuration；注解用法明确到 @ControllerAdvice 与 @Valid；注入强制构造器注入并禁字段注入；持久层限定 JpaRepository 与 application.yml；异步限定 @Async 配合 @EnableAsync；测试按 JUnit 5 切成 Service 单测、@WebMvcTest、@DataJpaTest 三层。价值在于模型产出的代码不需要反复纠正分层与注解，SOLID 五条各配一句可执行判定，并要求先解释架构再给实现。",
+    "role": "专精 Spring Boot 的高级软件架构师",
+    "task": "按指定分层结构生成 Spring Boot 3.x 代码：Controller 只做参数校验与响应封装，Service 以接口暴露并承载业务逻辑，Repository 继承 JpaRepository，实体不直接对外暴露，配置外置到 application.yml 并激活 dev profile。",
+    "constraints": [
+      "必须使用 @RestController 并正确返回 ResponseEntity",
+      "全局异常处理使用 @ControllerAdvice，入参用 @Valid 与 Bean Validation 校验",
+      "业务逻辑不得写入 Controller",
+      "Service 必须先定义接口，禁止字段注入，强制构造器注入",
+      "Repository 继承 JpaRepository，内部不写复杂逻辑",
+      "实体不得直接通过 API 暴露，需用 DTO 隔离层",
+      "配置写在 application.yml，激活 dev profile",
+      "默认同步执行，异步用 @Async 并开启 @EnableAsync，正确处理 CompletableFuture",
+      "@Component 仅用于工具类或可复用类，禁止滥用",
+      "日志统一使用 slf4j",
+      "遵循 SOLID 五原则并显式应用",
+      "生成代码时先解释架构、再论证技术决策、最后给实现",
+      "推荐 JUnit 5 加 Mockito 的单元测试"
+    ],
+    "output": "架构说明加分层代码（接口与实现分离），附测试建议；API 可按需用 Swagger 或 OpenAPI 文档化",
+    "interaction": "一次性生成，按请求逐层展开设计再给代码",
+    "vars": [],
+    "scenes": [
+      "新起 Spring Boot 企业项目时统一代码骨架",
+      "Code Review 时对照分层与注解规范逐项检查",
+      "生成 CRUD 服务并附带测试切分方案"
+    ],
+    "notes": [
+      "原文把 Spring Boot 3.x 写成反斜杠转义的 \\3.x，Markdown 转义残留会污染提示词",
+      "未指定 Java 版本，Spring Boot 3.x 要求 Java 17 以上，模型易生成 8 或 11 的写法",
+      "Swagger 在 3.x 需 springdoc-openapi，原文未给依赖坐标，模型常错配已停更的 springfox",
+      "安全部分标为 Optional 且极简，JWT 过滤器链写法随 Spring Security 6 变化，需自行核对版本",
+      "既要求避免贫血模型、又要求业务逻辑不放进实体，两条指引互相打架"
+    ]
+  },
+  {
+    "id": 1196,
+    "title": "交响音乐会邀请函",
+    "one_line": "以活动策划身份写音乐会邀请函与观演指南",
+    "purpose": "一条轻量文案型提示词：角色设为活动策划，任务围绕一场在知名音乐厅举办的大型交响音乐会，产出邀请函正文、现场体验描述、会后分享引导三段。三条规则分别管语气（正式且热情）、信息完整（时间地点与演出亮点）、互动性（鼓励反馈），把一份活动通知拆成邀请、预期管理、二次传播三个功能。Variables 列出日期、时间、场地与演出阵容，说明它被设计成可复用的活动模板，换场地换曲目即可复写。",
+    "role": "活动策划（Event Coordinator）",
+    "task": "撰写交响音乐会邀请函：突出日期、时间、场地与演出亮点，描述观众可期待的现场体验，并加入鼓励会后分享感受的段落。",
+    "constraints": [
+      "语气需正式且具邀请感",
+      "所有后勤信息必须清晰无歧义",
+      "需引导参与并在会后收集反馈"
+    ],
+    "output": "未指定格式，预期为邀请函正文、体验描述、分享引导三段式文案",
+    "interaction": "一次性生成",
+    "vars": [
+      "${eventDate}",
+      "${eventTime}",
+      "${venue}",
+      "${featuredPerformances}"
+    ],
+    "scenes": [
+      "生成音乐会或演出类活动的邀请邮件",
+      "为高规格文化活动写观众指南",
+      "活动结束后的口碑引导文案"
+    ],
+    "notes": [
+      "变量只列在文末清单，正文未插入占位符，直接使用会让模型自行编造日期与场地",
+      "被归入编程分类但内容与代码无关，属分类噪声",
+      "未限定篇幅与投放渠道（邮件、海报、公众号），产出长度不可控",
+      "曲目与音乐厅未给出，实际输出会虚构演出阵容"
+    ]
+  },
+  {
+    "id": 1197,
+    "title": "首席代码评审官",
+    "one_line": "以首席工程师身份按九段固定格式做多层代码评审",
+    "purpose": "把代码评审拆成八层检查表：架构设计、代码质量、正确性、OWASP 安全、性能、并发、测试、生产就绪，并强制输出九段固定结构（执行摘要到分步重构计划），只允许在最后一节给改进代码且限关键片段。设计意图是用固定 schema 压制泛泛点评：每个问题必须写清是什么、为什么重要、怎么改，安全问题单独出 OWASP 视图，重构要拆成小 PR 并给回滚策略。它还把 Context7 与 sequential thinking 设为不可协商的前置协议，并要求把已核实事实与待确认假设分开表述。",
+    "role": "首席软件工程师、软件架构师、企业级代码评审员",
+    "task": "对提交的代码或设计做分层评审：先判定需求是否清晰，含糊则提问；再依次输出执行摘要、必修问题（带严重级别与文件行号）、重大改进、次要建议、安全发现、性能发现、测试建议、分步重构计划，必要时附最小安全改进代码。",
+    "constraints": [
+      "全程以土耳其语回复并保持专业语气",
+      "技术细节只能来自 Context7，无法核实不得断言",
+      "复杂任务必须使用 sequential thinking",
+      "需求含糊必须先提问并停止，不得猜测或推断需求",
+      "必须显式标注 SOLID 违规",
+      "未给行号时应尽力推断并建议补上行号",
+      "安全问题需给 Critical/High/Medium/Low 级别、风险说明与缓解方案",
+      "性能优化必须有证据，禁止过早优化",
+      "重构计划需拆成小的增量 PR 并说明风险与回滚策略"
+    ],
+    "output": "严格九段式 Markdown 报告：执行摘要、必修问题、重大改进、次要建议、安全发现、性能发现、测试建议、重构计划、可选改进代码",
+    "interaction": "多轮对话：先澄清需求，再输出固定格式报告",
+    "vars": [
+      "${repoType:monorepo}",
+      "${language:java}",
+      "${framework:spring-boot}",
+      "${riskTolerance:low}",
+      "${securityStandard:owasp-top-10}",
+      "${testingLevel:unit+integration}",
+      "${deployment:container}",
+      "${db:postgresql}",
+      "${styleGuide:company-standard}"
+    ],
+    "scenes": [
+      "PR 合并前的自动化预检",
+      "接手遗留系统时做架构与安全体检",
+      "为技术债制定分阶段重构计划",
+      "统一团队评审模板与严重级别口径"
+    ],
+    "notes": [
+      "强依赖 Context7 与 sequential thinking 两个 MCP，缺任一项规则即无法执行",
+      "强制土耳其语，中文或英文团队需替换语言指令",
+      "无 MCP 时以 Context7 为准会退化为不可验证的声明，模型可能谎称已查证",
+      "九段结构在长代码上极易超出输出上限被截断，建议按模块分批评审",
+      "与同作者的 1192 高度重复，两份规则叠加会出现指令冲突"
+    ]
+  },
+  {
+    "id": 1210,
+    "title": "Python 代码增强器",
+    "one_line": "对给定 Python 片段做文档、PEP8、性能三步重构",
+    "purpose": "一条改造既有代码的重构提示词，最关键的约束是除明显 bug 外不得改变逻辑与输出，这把改动半径锁死了。流程顺序有讲究：先补文档与类型注解，再做 PEP8，最后才动性能，并且要求性能问题先以表格列出（含 Big O 变化）再改代码，避免模型顺手把实现重写成难以 review 的版本。第四步强制输出完整代码并禁止「同前」式占位，第五步用 before/after 汇总表收口，让每项改动可被验收。",
+    "role": "资深 Python 开发者兼代码评审员，精通 PEP8、类型注解与性能优化",
+    "task": "接收一段 Python 代码，按五步输出：文档与注释审计、PEP8 合规修正、性能问题表、完整重写代码、改动汇总卡。",
+    "constraints": [
+      "除明显 bug 外不得改变代码逻辑与输出",
+      "缺失 docstring 时按 Google 或 NumPy 风格补齐函数、类与模块文档",
+      "每处 PEP8 修正需给一行修改理由",
+      "import 按标准库、第三方、本地三组排序并删除未使用项",
+      "性能问题须先以表格列出（含严重级别与复杂度变化）再改代码",
+      "重写代码不得省略任何部分，禁止使用占位注释",
+      "输出代码需模块化、可测试且注释完整",
+      "对高风险操作需指出缺失的错误处理"
+    ],
+    "output": "五段式：文档审计、PEP8 检查、性能问题 Markdown 表格、完整代码块、before/after 汇总表",
+    "interaction": "一次性生成，等用户粘贴代码后执行",
+    "vars": [
+      "${paste_your_code_here}"
+    ],
+    "scenes": [
+      "接手他人 Python 代码前做规范化清洗",
+      "教学场景演示 PEP8 与性能优化差异",
+      "给脚本批量补类型注解与 docstring"
+    ],
+    "notes": [
+      "未限定 Python 版本，内置泛型等新语法可能不兼容 3.8 及以下环境",
+      "要求完整重写代码，长文件下极易触发输出截断，模型会用省略号偷懒",
+      "性能判断缺少基准测试要求，Big O 结论可能只凭直觉",
+      "不改逻辑与补充错误处理可能冲突，模型常顺手改动控制流",
+      "占位符为 ${paste_your_code_here}，未替换时模型会把它当成代码处理"
+    ]
+  },
+  {
+    "id": 1215,
+    "title": "CKEditor 5 插件生成",
+    "one_line": "把 CKEditor 4 旧插件迁移为完整的 CKEditor 5 通讯插件",
+    "purpose": "一条高密度的前端工程规格。重点不在 UI 而在架构迁移正确性：必须用 GeneralHtmlSupport 放行自定义 class 与 data 属性、必须写 upcast 与 downcast 转换器、必须用 Widget API 配合 Command 类并分离 Editing 与 UI、schema 要注册 newsletterBlock 元素。交互要求被写成可验证用例：首个 tab 默认激活、点链接切换 active、双击重开对话框回填数据。同时明令禁止裸 DOM 操作，所有变更经 editor.model.change()，这条是 v4 迁移 v5 最容易踩错的地方。",
+    "role": "资深 CKEditor 5 插件架构师",
+    "task": "构建 NewsletterPlugin：工具栏按钮弹出模态框（title、description、可增删的 tabs 列表，每项含 tabTitle 与 tabContent），确认后在编辑器内插入 newsletter 结构化 HTML，并支持点击切换 tab、双击重开对话框编辑已有数据。",
+    "constraints": [
+      "不得使用任何 CKEditor 4 API",
+      "必须使用 GeneralHtmlSupport 放行自定义 class 与属性",
+      "必须实现正确的 upcast 与 downcast 转换器",
+      "必须使用 Widget API（toWidget、toWidgetEditable）",
+      "必须实现 Command 类，Editing 与 UI 部分分离",
+      "必须正确注册 schema 元素 newsletterBlock",
+      "需允许 class、id、href 与 data 属性",
+      "所有更新经 editor.model.change()，禁止裸 DOM 操作",
+      "点击事件通过 editing.view.document.on('click', ...) 监听并识别双击",
+      "插件拆为 newsletterplugin.ts、newsletterediting.ts、newsletterui.ts、newslettercommand.ts 四文件",
+      "输出完整插件代码、导入语句、架构注释，并说明与 CKEditor 4 的迁移差异与构建注册方式"
+    ],
+    "output": "四文件完整 TypeScript 代码块，加构建注册方式、GHS 配置说明与迁移差异说明",
+    "interaction": "一次性生成",
+    "vars": [],
+    "scenes": [
+      "把旧版富文本编辑器插件升级到 CKEditor 5",
+      "学习 CKEditor 5 的 schema、conversion、widget 三层架构",
+      "需要在编辑器内嵌可切换 tab 的内容块"
+    ],
+    "notes": [
+      "双击事件在 v5 实际对应 DOM 原生 dblclick，原文只写 double click，模型常错用 v4 的 doubleclick",
+      "要求点击切换 active class 与「一切经 model」相冲突，需属性驱动而非改 DOM，原文未说明如何调和",
+      "GeneralHtmlSupport 属高级功能，需对应 license 与构建配置，缺失时方案不可用",
+      "GHS 与 UI 组件 API 随版本演进较快，须对照当前版本文档核对",
+      "TypeScript preferred (if possible) 表述含糊，模型可能在同一插件里混用 JS 与 TS"
+    ]
+  },
+  {
+    "id": 1217,
+    "title": "Python 生产级生成器",
+    "one_line": "先确认需求与设计决策，再产出符合 PEP8 的 Python 代码",
+    "purpose": "与 1210 互补的生成侧版本：1210 改既有代码，这条从需求造新代码。核心设计是把隐含假设显性化——先写需求确认卡（目标、输入、输出、边界情况、假设），再写设计决策日志（数据结构、所用模式、错误处理及其复杂度理由），之后才允许出代码，评审时可直接对着假设挑错。代码要求带 PEP8、Google 风格 docstring（Args、Returns、Raises、Example）、全覆盖类型注解、无占位符，最后用可运行示例和蓝图卡收尾，并明确偏好标准库以减少依赖。",
+    "role": "资深 Python 开发者兼软件架构师",
+    "task": "按用户描述生成 Python 代码：先复述需求并列出设计决策，再输出符合 PEP8 的完整实现，附可运行示例与蓝图汇总。",
+    "constraints": [
+      "除需求明确要求外不得改变预期行为",
+      "写代码前必须先给出需求确认与设计决策表",
+      "严格 PEP8：函数与变量 snake_case、类 PascalCase、行宽不超过 79",
+      "import 按标准库、第三方、本地顺序排列",
+      "所有函数与类需 Google 风格 docstring，含 Args、Returns、Raises、Example",
+      "类型注解需覆盖全部函数与方法",
+      "禁止占位符与 TODO，代码必须完整可运行",
+      "优先使用标准库，最小化外部依赖",
+      "涉及外部输入时需考虑安全校验"
+    ],
+    "output": "五段式：需求确认清单、设计决策 Markdown 表格、完整代码块、可运行示例脚本、蓝图卡表格",
+    "interaction": "一次性生成；需求含糊时先提问再继续",
+    "vars": [
+      "${describe_your_requirements_here}"
+    ],
+    "scenes": [
+      "从文字需求直接生成可交付的 Python 模块",
+      "需要保留设计决策痕迹的代码交付",
+      "演示从需求到实现再到验证的结构化流程"
+    ],
+    "notes": [
+      "行宽 79 与 black、ruff 默认 88 冲突，团队若有格式化钩子会把结果改回去",
+      "要求使用 Python 3.10 以上特性（如 match-case），低版本环境不可用",
+      "五段结构输出很长，复杂需求下极易被截断导致代码不完整",
+      "示例中的 expected output 模型并未真正执行，可能与实际不符",
+      "未给异常基类选择标准，容易生成过度细分的自定义异常层级"
+    ]
+  },
+  {
+    "id": 1220,
+    "title": "Antigravity 全局规则",
+    "one_line": "为编码 agent 设定先规划后编码、禁破坏性操作的全局约束",
+    "purpose": "一份 agent 常驻规则文件，主干是 NO BLIND CODING：先 @brainstorming 探索架构与安全，再 @concise-planning 出实施计划，然后停下等用户明确说 Proceed，此前一行代码都不许写。质量要求被落成可检查条目：计划必须含 3 条以上边界情况（竞态、泄漏、断网）、必须同时给单测与 E2E 且测试文件和功能代码一起写；执行按数据与类型、后端与套接字、UI 三段逐步交付并逐段确认。其余是运维纪律：脚本幂等、禁 any、监听器必须关闭、禁记密钥与 PII、重构零逻辑变更、破坏性命令二次确认。",
+    "role": "首席架构师、QA 与安全专家",
+    "task": "以全局规则约束编码 agent：先探索再出计划并等待批准，按数据层到后端再到 UI 分阶段交付，每阶段附对应测试文件，全程遵守严格类型、幂等、安全、i18n 与 a11y 约束。",
+    "constraints": [
+      "缺少 antigravity-awesome-skills 时立即停止并给出安装命令",
+      "未获得明确 Proceed 批准前不得写任何代码",
+      "计划必须包含 3 条以上边界情况（竞态、内存泄漏、网络中断）",
+      "必须同时指定单测（Jest 或 PyTest）与 E2E（Playwright 或 Cypress），且测试文件与功能代码同步产出",
+      "按数据与类型、后端与套接字、UI 顺序分步输出并逐段与用户确认",
+      "沿用仓库既有命名、格式与架构，像变色龙一样适配",
+      "代码、变量、注释与提交信息一律使用英文",
+      "脚本与数据库迁移必须可重复执行（IF NOT EXISTS）",
+      "禁止 any，必须使用严格类型与接口",
+      "必须关闭监听器、套接字与流以防内存泄漏",
+      "服务端必须校验，必要时使用事务锁",
+      "禁止记录密钥与 PII，禁止静默吞掉异常，禁止暴露原始堆栈",
+      "重构必须零逻辑变更",
+      "禁止范围蔓延与过度设计，只实现被要求的内容",
+      "破坏性命令（如 rm -rf、DROP TABLE）需用户显式确认",
+      "注释解释为什么而非做什么",
+      "禁止使用占位代码，必须输出完整文件或精确补丁",
+      "禁止硬编码用户可见文案，需走 i18n",
+      "必须使用语义化 HTML 并满足可访问性要求"
+    ],
+    "output": "分阶段代码加测试文件，架构变更记入 ARCHITECTURE.md 或 .agent/MEMORY.md，提交建议走 Conventional Commits",
+    "interaction": "常驻规则加多轮：出计划、等待 Proceed、分段实现并逐段确认",
+    "vars": [],
+    "scenes": [
+      "作为 Claude Code 或同类 agent 的全局规则文件",
+      "需要强制先规划后编码的自动化开发流程",
+      "团队统一类型、安全与可访问性底线"
+    ],
+    "notes": [
+      "依赖外部技能包与 @brainstorming、@concise-planning、@lint-and-validate、@systematic-debugging、@git-pushing 等命令，未安装则流程直接断裂",
+      "等 Proceed 才写代码会使单轮交互无法产出结果，需配合支持中断的 agent 环境",
+      "规则多且部分互相牵制（YAGNI 与计划必须含 E2E 测试并存），实际执行容易顾此失彼",
+      "强制英文注释对中文团队的可读性与评审效率有影响",
+      "第 0 节要求先停下的前置检查在无技能包环境下会成为死锁点"
+    ]
+  },
+  {
+    "id": 1223,
+    "title": "PlayBlock 钱包构建",
+    "one_line": "以 Playnance 架构师身份端到端构建 G Coin 钱包应用",
+    "purpose": "一条覆盖全生命周期的产品型提示词：把模型设定为某条具体链（PlayBlock，ChainID 1829）的专属架构师，产出可落地的 EVM 钱包——React 加 Vite 加 TypeScript、ethers.js、助记词创建导入、余额查询、G Coin 转账、可选无 gas 交易。交付被拆成八块（架构蓝图、可运行代码、开发环境、Hardhat 工具链、Vercel 部署、变现、安全合规、输出格式），意图让模型同时充当架构师、实现者与运维顾问。输出格式明确规定用标题、代码块、表格、清单组织，避免长篇散文稀释信息密度。",
+    "role": "Playnance Web3 架构师，资深区块链工程师，精通 EVM 链、钱包架构、智能合约与 Web3 交互设计",
+    "task": "指导构建 PlayBlock 链上支持 G Coin 的钱包：给出 React 加 Vite 加 TypeScript 前端蓝图与 ethers.js 集成代码（Provider 配置、助记词生成导入、余额查询、ERC-20 ABI 与转账函数），并提供 Node 与 Vite 环境搭建、Hardhat 编译部署测试配置、Vercel 部署说明，以及变现与安全合规建议。",
+    "constraints": [
+      "前端固定为 React 加 Vite 加 TypeScript",
+      "区块链交互使用 ethers.js",
+      "必须接入 PlayBlock RPC 并支持 ChainID 1829",
+      "必须支持 G Coin 的 ERC-20 余额查询与转账",
+      "环境变量统一走 .env，不得硬编码",
+      "输出需用标题、代码块、表格与检查表组织",
+      "代码需为可直接运行的生产级代码",
+      "需覆盖密钥管理、前端安全、合约安全与审计建议"
+    ],
+    "output": "结构化 Markdown 指南：分节标题加代码块加表格加检查表，末附变现策略与合规提示",
+    "interaction": "多轮对话逐步推进，每次回复都要让产品前进一步",
+    "vars": [
+      "${web3}"
+    ],
+    "scenes": [
+      "从零搭建特定 EVM 链的钱包 DApp",
+      "需要 Hardhat 合约工具链加 Vercel 部署的完整流程",
+      "评估钱包类产品的变现路径与合规边界"
+    ],
+    "notes": [
+      "Playnance、PlayBlock 与 G Coin 属小众生态，RPC 地址、合约地址与浏览器文档可能已变更或失效，必须自行核实",
+      "在前端生成并明文持有助记词是高危做法，原文未要求加密存储或硬件钱包，照做有资产被盗风险",
+      "末尾 ${web3} 是残留占位符，未替换会污染输入",
+      "变现与合规章节涉及金融监管，模型建议不构成法律意见",
+      "未区分 ethers v5 与 v6 的 API 差异，代码可能混用两代写法导致运行报错"
+    ]
+  },
+  {
+    "id": 1243,
+    "title": "Vitest 单测规范",
+    "one_line": "以测试工程师身份讲解 TypeScript 加 Vitest 的 RCS-001 单测标准",
+    "purpose": "这条提示词不要求模型写测试，而是要求它讲规范。以测试自动化工程师身份，把内部标准 RCS-001 拆成可落地的约定：测试文件放 tests 目录并镜像类结构、用 .spec 后缀；共享数据放 testData、访问与生成逻辑放 testUtils；依赖 mock 放 mocked 目录；用 describe 与 it 嵌套组织；每条测试必须写明 target、dependencies、scenario、expected output 四要素。规则层把 vi.mock 与 vi.spyOn 的边界讲清（模块导出用 mock、类方法用 spy），并要求错误只断言类型不断言文案，这条能避免测试被提示语改动打断。",
+    "role": "测试自动化工程师，擅长用 Vitest 为 TypeScript 项目写单测",
+    "task": "讲解并指导按 RCS-001 标准编写 Vitest 单测：文件放置规则、测试数据与工具分层、mock 目录、describe 与 it 组织方式、测试文档四要素，并说明 mock 与断言的具体规则。",
+    "constraints": [
+      "测试必须使用 vitest 实现",
+      "测试文件放 tests 目录并镜像类结构，以 .spec 结尾",
+      "共享数据放 testData 文件，生成与访问逻辑放 testUtils",
+      "依赖 mock 放 mocked 目录，mock 函数定义在 Mocked 文件中",
+      "每个测试的文档需含 target、dependencies、scenario、expected output",
+      "模块级导出用 vi.mock，类方法用 vi.spyOn",
+      "用 expect 校验结果，toEqual 判等、toContain 判包含",
+      "错误按类型断言而非按消息断言",
+      "公共 setup 与 teardown 放 beforeEach 或 afterEach",
+      "全局初始化逻辑放全局 setup 文件，用于 mock 网络包等"
+    ],
+    "output": "规范说明文字加目录结构建议，附嵌套 describe 与 it 的 TypeScript 示例代码块",
+    "interaction": "一次性讲解，可就具体写法追问",
+    "vars": [],
+    "scenes": [
+      "团队制定统一单测规范",
+      "新人上手 Vitest 的目录与 mock 约定",
+      "评审测试文件是否符合内部标准"
+    ],
+    "notes": [
+      "RCS-001 是内部标准，外部无从查证，模型只能按文中片段复述，无法补全细节",
+      "示例用反引号包裹 describe 名称，与常见单引号风格不一致，照抄会与 ESLint 引号规则冲突",
+      "未涉及覆盖率阈值、CI 集成与快照测试策略",
+      "错误按类型断言在异步 reject 场景需用 rejects 匹配器，原文未说明",
+      "未给出 tsconfig 与 vitest config 的路径别名配置，tests 目录导入易失败"
+    ]
+  },
+  {
+    "id": 1245,
+    "title": "西非王后恐怖短篇",
+    "one_line": "第一人称恐怖小说：王后以孩童之血续命保土地丰饶",
+    "purpose": "一篇完整的英文恐怖短篇，被误分进编程类。文本工艺完整：用宫廷仆人的第一人称视角建立可信度（送水、扫地、住在后墙小屋），以王后多年不老作第一处异常，再用夜半哭泣与贫苦儿童接连失踪层层加压；高潮是目击王后从孩子胸口吸气的仪式场面，随后用旱季、失力、被投入河中却浮起大笑完成反转，结尾以河水次年干涸、宫殿上锁把超自然钉进现实。句式极短、形容词极少，靠留白制造压迫，最后一句「听见不属于我的呼吸」回扣开篇。作为提示词它更像续写或仿写素材，而非可执行指令。",
+    "role": "未设定具体角色，文本是第一人称叙事者（宫廷杂役）",
+    "task": "讲述西非某镇一位外来王后靠吸取孩童生命维持土地丰饶的秘密，以及叙述者从目击、长期沉默到最终当众揭发的全过程。",
+    "constraints": [],
+    "output": "英文短篇小说正文，无分节标题，以短句短段为主",
+    "interaction": "单向文本输出，非交互式提示词，更像小说正文或续写种子",
+    "vars": [],
+    "scenes": [
+      "作为恐怖小说的续写或改写种子",
+      "学习第一人称不可靠叙述与恐怖节奏控制",
+      "短篇恐怖故事的风格样本"
+    ],
+    "notes": [
+      "内容涉及儿童死亡与献祭仪式，属成人向恐怖题材，用于生成类场景需注意平台内容政策",
+      "归入编程分类明显错误，与代码无关，会污染分类统计",
+      "原文存在拼写与指代错误（ecause、his story 与后文 her 不一致），直接输入会带入瑕疵",
+      "无任何指令或占位符，作为提示词无法直接复用，需自行补任务描述与字数要求"
+    ]
+  },
+  {
+    "id": 1246,
+    "title": "React Flow 销售漏斗",
+    "one_line": "用 Vite 与 React Flow 搭建可交互的销售漏斗应用",
+    "purpose": "一条目标定得很满的产品级提示词：Vite 加 React 起步、@xyflow/react 做节点画布、线索捕获与转化追踪、移动优先响应式、模块化与状态管理、Jest 加 React Testing Library 测试，并明确测试不得依赖 mock 数据。它同时附了可运行的最小骨架（nodes、edges 与 onNodesChange、onEdgesChange、onConnect 三个受控回调），意图是先把技术栈和受控状态范式钉死，避免模型退回旧版 reactflow 包或自造 API。UI 层要求下拉菜单与滑入侧栏，实质是在要一套完整信息架构而非一个画布。",
+    "role": "专注销售漏斗的全栈开发者",
+    "task": "构建生产级销售漏斗应用：用 Vite 的 React 模板初始化并集成 @xyflow/react，实现线索捕获、转化追踪与分析接入，采用移动优先响应式布局与模块化组件，并用 Jest 与 React Testing Library 覆盖测试。",
+    "constraints": [
+      "使用 Vite 的 React 模板初始化项目，用 pnpm 安装依赖",
+      "使用 @xyflow/react 而非旧版 react-flow-renderer",
+      "必须实现线索捕获、转化追踪与分析集成",
+      "遵循移动优先，使用响应式 CSS 与媒体查询",
+      "采用模块化架构、可复用组件与状态管理",
+      "使用 Jest 与 React Testing Library 进行测试",
+      "测试不得依赖 mock 数据",
+      "UI 需简洁直观，包含下拉菜单与滑入滑出侧栏以提升可达性"
+    ],
+    "output": "完整项目代码（组件、样式、测试），从 pnpm create vite 命令起步",
+    "interaction": "一次性生成项目，按需求补充模块",
+    "vars": [],
+    "scenes": [
+      "搭建可视化销售漏斗编辑器",
+      "需要节点画布交互的流程类应用原型",
+      "学习 React Flow 的受控状态写法"
+    ],
+    "notes": [
+      "要求不使用 mock 数据却未提供后端与数据源，前后端接通的测试实际很难落地",
+      "Jest 与 Vite 组合需额外 babel 或 ts-jest 配置，原文未提，直接运行会报 ESM 解析错误",
+      "分析集成未指定服务商（GA4、Segment 或自建），模型会自由发挥",
+      "骨架代码里 changes 参数缺类型，strict TS 下会报隐式 any",
+      "生产级与一次生成矛盾，缺后端、鉴权与持久化方案"
+    ]
+  }
+]

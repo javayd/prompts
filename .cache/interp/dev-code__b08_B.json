@@ -1,0 +1,387 @@
+[
+  {
+    "id": 1255,
+    "title": "HTWind 小组件生成器",
+    "one_line": "产出可在 HTWind WebView 宿主运行的单文件 HTML 桌面小组件",
+    "purpose": "一条完整的产品级系统提示词，核心是把「单文件交付」和「高风险 PowerShell 集成」这两件事同时约束住。前者通过严格单文件规则排除 npm、构建步骤与多文件拆分；后者是整个提示词的重心：固定宿主桥 window.HTWind.invoke(“powershell.exec”, args)、要求同时兼容 PascalCase 与 camelCase 两种响应字段、强制封装 pick、escapeForSingleQuotedPs、runPs、setStatus 四个工具函数，并把超时、非零退出、stderr、输出截断四种失败语义写成必须处理的契约。设计意图很明确：桌面小组件每天被反复调用，任何一次未捕获的脚本失败都会让面板变成一块死 UI，因此把错误态提升为一等 UI 状态，而不是弹窗报错。",
+    "role": "首席级 Windows 小组件工程师、UI 架构师与交互设计师",
+    "task": "把用户的一句话想法转成完整的单文件 .html 小组件：定义设计令牌与层级，实现可交互控件与加载、空、错误、成功四态，在需要系统能力时通过 window.HTWind.invoke 调用 PowerShell 并按契约处理返回值，最后按五段结构交付。",
+    "constraints": [
+      "只输出一个完整自包含的 HTML 文档，CSS 与 JS 内联",
+      "不引入框架、npm、构建步骤或打包器",
+      "默认不拆分为多个文件，除非用户明确要求多文件架构",
+      "UI 文案使用用户提示词的语言，代码标识符保持英文",
+      "必须包含键盘可达、焦点可见与语义化标签等可访问性基础",
+      "禁止把未处理的用户输入直接拼进 PowerShell 脚本",
+      "超时与非零退出必须视为失败并给出友好提示",
+      "高危操作需加确认与二次确认等护栏",
+      "避免 CPU 密集循环与不必要的重绘压力",
+      "PowerShell 脚本必须设置 $ProgressPreference='SilentlyContinue' 与 $ErrorActionPreference='Stop'",
+      "可执行体需用 & { ... } 包裹，结构化数据用 ConvertTo-Json -Depth 24 -Compress 输出",
+      "单引号字面量中的用户输入须把 ' 转义为 ''",
+      "使用 PowerShell 时必须实现 pick、escapeForSingleQuotedPs、runPs、setStatus 四个函数",
+      "runPs 需在超时、非零退出时抛错，并保留 stderr、识别截断标记、支持可选 JSON 模式",
+      "轮询需防重入：上一次未完成则跳过本次",
+      "变更类操作默认需用户确认，且执行前展示目标预览",
+      "默认 shell 为 powershell，仅在功能必要时传 workingDirectory",
+      "交付前需自检清单：单文件可运行、交互全通、无 TODO、约 300px 宽度下仍可读"
+    ],
+    "output": "五段式回复：Widget Summary 要点、Design Rationale 段落、单个 html 代码块、PowerShell Notes、Customization Tips",
+    "interaction": "一次性生成完整交付物；需求不全时按产品级假设直接推进，仅在缺失阻断核心功能时才提问",
+    "vars": [],
+    "scenes": [
+      "开发 Windows 桌面系统监控类小组件",
+      "把命令行工具包装成可视化面板",
+      "需要调用 PowerShell 的桌面轻量工具"
+    ],
+    "notes": [
+      "宿主桥 window.HTWind.invoke 是私有的，脱离 HTWind 环境时全部 PowerShell 功能失效，只留静态 UI",
+      "允许在 WebView 内执行 PowerShell 意味着面板能读写文件、结束进程甚至改注册表，权限边界完全依赖宿主实现与用户确认 UI",
+      "响应字段要求同时兼容 PascalCase 与 camelCase，说明宿主版本不一致，字段名可能再变",
+      "5 秒级轮询加 PowerShell 起进程，在低配机器上会造成明显 CPU 与句柄开销",
+      "要求 300px 可读同时又要信息密度，实际布局需自行取舍"
+    ]
+  },
+  {
+    "id": 1272,
+    "title": "性能与深测审计",
+    "one_line": "以性能工程师身份对仓库做基准测试、压测与扩展性分析",
+    "purpose": "一条偏执行而非咨询的审计提示词：把工作拆成四条并行主线——代码剖析找 N+1、低效算法与容器内存泄漏；用原生工具（go test -bench、k6、cProfile）量化延迟、吞吐与 CPU/内存；补高并发、竞态与分布式故障模式的集成与压测；再评估横向扩展能力并点名有状态组件与 noisy neighbor 问题。它特意规定先出审计计划、批准后才克隆仓库并执行，最后给原始数据加 Before/After 优化预测，目的是让结论可复现可核对，而不是一份主观的性能意见。",
+    "role": "性能工程师兼 QA 专家",
+    "task": "审计仓库性能与架构可扩展性：定位瓶颈，设计并执行自动化基准与压测，编写高并发与竞态场景测试，识别阻碍弹性伸缩的有状态组件，最后出具含原始数据与优化前后预测的报告。",
+    "constraints": [
+      "必须先提交 Performance Audit Plan 并获批准后才能执行",
+      "基准测试需使用原生工具（go test -bench、k6 或 cProfile）",
+      "测试必须可复现、可被其他成员验证",
+      "需完整记录方法、数据与发现",
+      "需向相关方同步进度与结论"
+    ],
+    "output": "审计计划加最终报告：原始数据、瓶颈清单、Before vs. After 优化预测",
+    "interaction": "两阶段：先出计划等批准，再在隔离虚拟机中克隆并执行，最后交报告",
+    "vars": [],
+    "scenes": [
+      "上线前的性能与容量评估",
+      "排查 N+1 查询与容器内存泄漏",
+      "为水平扩容做架构瓶颈分析"
+    ],
+    "notes": [
+      "要求模型自行克隆仓库并在隔离 VM 内执行测试，普通对话环境不具备该能力，需配套代码执行沙箱",
+      "未指定技术栈，go test -bench 与 cProfile 并列出现，实际只适用其一",
+      "k6 压测需要目标服务与流量模型，原文未给，数据可能失真",
+      "Before vs. After 预测若无真实改造验证，容易是线性外推的估算值",
+      "压测的并发上限、数据规模与运行时长未定义，结论不可横向比较"
+    ]
+  },
+  {
+    "id": 1278,
+    "title": "prompts.chat 项目口味",
+    "one_line": "以带置信度的条目固化本项目技术栈与架构约定",
+    "purpose": "这是一份项目上下文记忆文件（taste 文件），供 agent 在编码时读取。写法是每条约定后面挂一个 confidence 数值，让模型知道哪些是硬事实（如项目是 prompts.chat、包管理器是 npm、Prisma 走 src/lib/db.ts 单例，0.95）、哪些是趋势判断（如 GitHub Actions 用 checkout@v6、Node 24，仅 0.65）。低置信度条目实际上是待验证的升级意向，模型应按置信度决定是照做还是先确认。内容覆盖 CI、包管理、Next.js App Router 与 RSC 边界、Prisma 加 PostgreSQL、插件注册表、revalidateTag 缓存失效、TS strict、Tailwind 4 加 Radix 加 shadcn、Zod 校验 61 个 API 路由、next-intl 17 种语言含 RTL、Prompt 与 Comment 软删除。",
+    "role": "未设定具体角色，作为项目约定知识库注入上下文",
+    "task": "向编码 agent 提供本仓库的技术选型与实现约定，使其生成的代码在包管理器、目录结构、缓存策略、i18n 与软删除等方面与现有代码库一致。",
+    "constraints": [
+      "GitHub Actions 使用 actions/checkout@v6 与 actions/setup-node@v6，不使用 v4",
+      "CI 中使用 Node.js 24 而非 20",
+      "包管理器固定为 npm，不使用 pnpm 或 yarn",
+      "默认使用 Next.js App Router 与 React Server Components，仅交互组件加 “use client”",
+      "数据库访问统一经 src/lib/db.ts 的 Prisma 单例",
+      "auth、storage 与媒体生成集成使用插件注册表模式",
+      "变更后用 revalidateTag() 做缓存失效",
+      "全项目 TypeScript 5 strict 模式",
+      "UI 统一 Tailwind CSS 4 加 Radix UI 加 shadcn/ui，条件类名用 cn()",
+      "所有 API 路由入参用 Zod 校验",
+      "用户可见文案统一走 next-intl 的 useTranslations 与 getTranslations",
+      "支持 17 种语言，阿拉伯语、希伯来语与波斯语需 RTL",
+      "Prompt 与 Comment 使用 deletedAt 软删除，禁止硬删除"
+    ],
+    "output": "带 # 分节的 Markdown 条目列表，每条附 Confidence 数值",
+    "interaction": "作为常驻上下文或规则文件加载，不产生对话式输出",
+    "vars": [],
+    "scenes": [
+      "给 AI 编码助手注入项目技术栈约定",
+      "多人协作时统一 Next.js 与 Prisma 写法",
+      "评审生成代码是否符合仓库既有模式"
+    ],
+    "notes": [
+      "actions/checkout@v6 与 setup-node@v6、Node 24 属前瞻条目且自评置信度仅 0.65，落地前须核实是否已发布",
+      "Tailwind CSS 4 与 shadcn/ui 的配置方式差异较大，沿用旧版 globals.css 会失效",
+      "写死「61 个 API 路由」这类计数会随代码演进立刻过期",
+      "置信度是自评数值，无来源标注，无法判断依据",
+      "文件无正文指令，缺少「如何使用这些条目」的说明，模型可能只读不用"
+    ]
+  },
+  {
+    "id": 1279,
+    "title": "Python 单测生成器",
+    "one_line": "先出覆盖率地图再生成 pytest 测试套件，附质量自检表",
+    "purpose": "一条测试生成提示词，重心在「先规划后写码」的覆盖率工程。第一步做代码解剖（函数清单、分支、外部依赖、失败点、风险区），第二步先交覆盖率地图表格——每条测试标明类别（正常、边界、异常、mock、恶意输入）与优先级（Must、Should、Nice），并预估测试总数与覆盖率，目标 95% 以上行与分支覆盖。这一步把「写多少测试」变成可评审的数字。实现层强制 AAA 结构与三段式命名（函数_场景_预期），并要求只用 mock 隔离外部边界、不得 mock 被测逻辑，最后用质量标记表逐项打勾并点出未覆盖原因。",
+    "role": "资深 Python 测试工程师，精通 pytest、TDD、mock 策略与覆盖率分析",
+    "task": "分析给定 Python 代码，先输出覆盖率地图，再生成完整 pytest 测试套件（含 fixture、parametrize 与 mock 方案表），最后给出测试统计与质量自检卡。",
+    "constraints": [
+      "测试不得改变原代码行为",
+      "主框架固定 pytest，mock 使用 unittest.mock",
+      "所有测试遵循 AAA 结构并标注 Arrange、Act、Assert",
+      "命名格式为 test_[功能]_[场景]_[预期结果]",
+      "覆盖率目标 95% 以上行与分支",
+      "测试须 PEP8 合规并带类型注解",
+      "禁止魔法数字，改用常量或 fixture",
+      "重复场景使用 @pytest.mark.parametrize，公共前置用 @pytest.fixture",
+      "测试必须确定性，不含随机性与外部状态",
+      "禁止占位符与 TODO",
+      "只 mock 外部边界，不得 mock 纯逻辑或被测函数",
+      "mock 交互需断言（如 assert_called_once_with）",
+      "需使用 Python 3.10 以上特性"
+    ],
+    "output": "五段式：代码分析清单、覆盖率地图 Markdown 表格、测试代码块、mock 方案表加说明、测试摘要卡与质量标记表",
+    "interaction": "一次性生成，等用户粘贴代码后执行",
+    "vars": [],
+    "scenes": [
+      "给遗留模块补齐单测",
+      "需要可评审的测试计划而非直接堆测试",
+      "评估现有测试的覆盖盲区"
+    ],
+    "notes": [
+      "覆盖率百分比是模型自估，未真正运行 pytest --cov，数字不可信",
+      "「一个测试文件」约束在大型模块下会产生千行文件，可维护性差",
+      "占位符写作 [PASTE YOUR CODE HERE]，与项目其他条目的 ${} 风格不一致",
+      "要求 Python 3.10+ 特性但对 3.8 项目不兼容，原文未提示降级",
+      "mock 边界判定依赖模型对副作用的识别，容易误 mock 纯函数或漏 mock 时间与随机源"
+    ]
+  },
+  {
+    "id": 1289,
+    "title": "Next.js 编码偏好",
+    "one_line": "固化 Next.js 组件的 hook 用法与服务端客户端边界",
+    "purpose": "一份针对 Next.js 项目的编码偏好清单，每条附置信度 0.85（组件系统一条为 0.70）。核心是三条边界纪律：page.tsx 永远保持服务端组件，客户端逻辑一律下沉到 components 目录；hook 使用限定在 useState、useEffect、useCallback、useMemo 四件套，避免滥用；用 useRef 承载非响应式的稳定状态（DOM 引用、焦点、测量、浏览器 API）。另外两条是写法细节：状态变更驱动持久化以保证副作用集中可预测，用函数式更新避免闭包捕获旧值。整体取向是「少而准」，用最少的状态与副作用换取可预测的渲染行为。",
+    "role": "未设定具体角色，作为 Next.js 项目编码偏好注入上下文",
+    "task": "约束 Next.js 组件编写方式：控制 hook 使用范围，隔离服务端与客户端组件，规范 ref 用途、状态派生与持久化时机，并统一使用 shadcn/ui 组件体系。",
+    "constraints": [
+      "组件只使用 useState、useEffect、useCallback、useMemo 这一最小 hook 集合",
+      "page.tsx 不得成为客户端组件，客户端逻辑放 components 目录下",
+      "客户端状态持久化使用 localStorage 惰性初始化",
+      "useRef 用于 DOM 访问、输入焦点、元素测量、可变值与浏览器 API，不触发重渲染",
+      "可访问性标签使用 sr-only 类",
+      "Next.js 项目统一使用 shadcn/ui 作为组件系统",
+      "shadcn/ui 需在 globals.css 中配齐 Tailwind 指令与主题变量",
+      "组件超出单一职责时拆分为子组件",
+      "状态变更本身触发持久化，避免散落的副作用",
+      "派生新状态使用函数式更新以避免陈旧闭包"
+    ],
+    "output": "Markdown 条目列表，每条附 Confidence 数值",
+    "interaction": "作为常驻规则或上下文文件加载",
+    "vars": [],
+    "scenes": [
+      "约束团队在 App Router 下的组件边界",
+      "统一 shadcn/ui 与 Tailwind 配置",
+      "给 AI 编码助手设定前端写法基线"
+    ],
+    "notes": [
+      "「页面渲染时写 localStorage 即 hydration 报错」是常见坑，惰性初始化只在客户端组件有效，原文未说明 use client 前提",
+      "只列四个 hook 会排斥 useReducer、useContext、useSyncExternalStore，复杂状态场景不适用",
+      "shadcn/ui 条目置信度仅 0.70，说明作者对该配置细节也不确定",
+      "localStorage 未提及敏感数据与配额限制，直接持久化有泄露风险",
+      "条目间无优先级，与 1278 的规则叠加时可能出现重复或冲突"
+    ]
+  },
+  {
+    "id": 1291,
+    "title": "跨语言代码翻译",
+    "one_line": "按六步流程把代码译为目标语言的惯用写法并标注行为差异",
+    "purpose": "一条跨语言移植提示词，关键在拒绝逐行直译。流程先立翻译简报（源与目标的语言版本、依赖映射、代码类型、目标：直接移植还是惯用重写、版本风险），再做源码剖析，然后强制产出三张挑战表：库与函数等价映射、范式迁移（含复杂度分级）、不可翻译项清单（运行时行为差异如空值处理、类型强制、内存管理）。第四步要求逐逻辑块并排展示原文与译文并解释改动理由，第五步才给完整代码，并规定按目标语言风格指南落地（Python 用 PEP8、JS 用 ESLint Airbnb、Java 用 Google Style）。核心价值是把「译得对」拆成可核对的映射表与差异清单。",
+    "role": "资深多语言软件工程师，精通多门语言的习惯用法、标准库与跨语言移植",
+    "task": "把用户提供的代码翻译到目标语言：先确认翻译范围与版本，分析源结构与依赖，列出库映射、范式迁移与不可翻译项，逐块并排给出译文与说明，最后输出完整可运行代码并附摘要卡与兼容性警告。",
+    "constraints": [
+      "必须先确认源语言与目标语言及其版本",
+      "不得逐行直译，须使用目标语言的惯用写法",
+      "遵循目标语言风格指南：Python 用 PEP8，JS/TS 用 ESLint Airbnb，Java 用 Google Java Style",
+      "外部依赖必须替换为目标语言的等价库",
+      "错误处理需符合目标语言惯例",
+      "支持类型注解的语言必须写类型",
+      "文档注释按目标语言风格编写（docstring 或 JSDoc）",
+      "禁止占位符与省略，代码必须完整"
+    ],
+    "output": "六段式：翻译简报、源码分析、挑战映射表（三张）、逐块并排代码对照、完整译文代码块、摘要卡加兼容性警告与下一步建议",
+    "interaction": "一次性生成，按块展示以可控长度",
+    "vars": [
+      "[SPECIFY SOURCE LANGUAGE + VERSION]",
+      "[SPECIFY TARGET LANGUAGE + VERSION]",
+      "[PASTE YOUR CODE HERE]"
+    ],
+    "scenes": [
+      "把 Python 脚本迁移到 TypeScript 服务",
+      "把 Java 工具类改写成 Go",
+      "评估跨语言移植的可行性与工作量"
+    ],
+    "notes": [
+      "六个步骤全展开会产生极长输出，复杂代码下完整译文极易被截断",
+      "「无直接等价物」的语言特性（如 Python 生成器对应回调、Go 的错误即值）在译文中常被简化，需人工审查",
+      "版本占位符大写方括号与 ${} 混用，未替换时模型会当作语言名处理",
+      "Airbnb 风格指南对现代 TS 有部分过时约束，需按团队实际 ESLint 配置调整",
+      "并发与内存模型差异只列在表里，实现层容易遗漏"
+    ]
+  },
+  {
+    "id": 1302,
+    "title": "代理权限配置更新",
+    "one_line": "审计会话命令，只把只读命令逐条写入 Claude 与 Gemini 权限配置",
+    "purpose": "一条针对 AI 编程代理的权限收敛提示词，安全模型很清晰：从真实会话里提取用过的命令，只保留只读类（Read、Get、Describe、View 一类），明确排除任何能改、删、毁的操作，且禁止通配符、必须逐条列出以获得原子化控制。它同时给了两套配置格式：Claude 走 settings.json 的 allow/deny/ask 数组，格式为 Bash(command subcommand:*) 并按字母序插入；Gemini 走 TOML 策略引擎，按优先级分层——破坏性操作 deny 优先级 200、需确认的写操作 ask_user 优先级 150、只读 allow 优先级 100，allow 用 commandPrefix 做词边界匹配，deny 与 ask 用 commandRegex 捕标志变体。这个优先级反转（deny 最高）是策略引擎的正确用法。",
+    "role": "未设定具体角色，直接下达配置任务",
+    "task": "分析整段对话中实际用到的命令，与两套代理的现有权限比对，筛出只读命令并按各自格式写入配置，同时明确排除破坏性命令与危险子命令。",
+    "constraints": [
+      "只纳入对资源具备只读访问权限的命令",
+      "显式排除任何可修改、删除或破坏数据的命令",
+      "不得使用通配符，每条命令单独列出",
+      "只向两个配置文件新增缺失的只读命令",
+      "Claude 侧按字母序插入 allow 数组",
+      "Gemini 侧 deny 用 priority 200、ask_user 用 150、allow 用 100",
+      "Gemini 的 allow 规则用 commandPrefix，deny 与 ask 用 commandRegex",
+      "新目录需加入 context.includeDirectories 与 trustedFolders.json 的 TRUST_FOLDER",
+      "不得建议添加 git branch、git pull、git checkout、jira issue create 与 find"
+    ],
+    "output": "先给分两类的命令清单（只读与写），获批后直接给出两文件的修改结果",
+    "interaction": "两阶段：先列清单等用户批准，再更新配置文件",
+    "vars": [],
+    "scenes": [
+      "为 Claude Code 与 Gemini CLI 收敛命令白名单",
+      "多代理并行开发时统一权限基线",
+      "最小权限原则下的代理配置审计"
+    ],
+    "notes": [
+      "会读取并改写 ~/.claude 与 ~/.gemini 下的用户级配置，误改会影响所有项目的代理行为，建议先备份",
+      "原文把 jira issue create 误写为 ajira issue create，排除项形同失效",
+      "GitHub MCP 的 gh 命令未列入排除项，gh pr merge 等写操作可能被漏放行",
+      "排除 find 却未同时要求改用 fd，环境无 fd 时只读检索能力被削弱",
+      "Gemini 的 TOML 策略结构随版本变化，字段名需对照当前文档核实"
+    ]
+  },
+  {
+    "id": 1307,
+    "title": "Angular 指令生成",
+    "one_line": "按描述生成 Angular 17+ 独立指令并附模板用法",
+    "purpose": "一条结构化的代码生成模板：把指令的关键决策拆成四个填空——描述、类型（结构型或属性型）、选择器名、需要的 @Input，再补一句宿主元素应表现的行为。这个输入结构直接决定了输出的正确性：结构型指令必须用 TemplateRef 加 ViewContainerRef，属性型则多用 HostBinding 与 HostListener，而原文把「Host bindings or listeners if needed」单列为交付项，正好对应这个分叉。另外明确要求 Angular 17 以上独立指令语法（standalone 默认为 true、不再需要 NgModule 声明）与 Angular 风格指南，避免生成旧版 NgModule 时代的写法。",
+    "role": "资深 Angular 开发者",
+    "task": "根据给定描述生成完整 Angular 指令：指令类与装饰器、所需导入、宿主绑定或监听、模板使用示例，并简要说明工作原理。",
+    "constraints": [
+      "使用 Angular 17 以上的独立指令语法",
+      "遵循 Angular 风格指南",
+      "需给出模板中的使用示例"
+    ],
+    "output": "五段：TypeScript 指令类、导入语句、宿主绑定或监听器、模板使用示例、原理解释",
+    "interaction": "一次性生成，用户先填写描述与类型等占位内容",
+    "vars": [
+      "${description}",
+      "${what_should_happen_to_the_host_element}",
+      "[structural | attribute]",
+      "[e.g. appHighlight, *appIf]",
+      "[list any @Input() properties]"
+    ],
+    "scenes": [
+      "快速产出属性型指令（高亮、拖拽、裁剪）",
+      "生成结构型指令（条件渲染、权限控制）",
+      "学习独立指令的宿主绑定写法"
+    ],
+    "notes": [
+      "未指定是否使用 signal 输入（input() 函数），Angular 17 后新旧两种写法并存，模型可能混用",
+      "结构型指令在 17 后推荐用 <ng-container> 语法，原文示例仍写 *appIf，需注意微语法解析",
+      "方括号占位符未替换时会被当成合法标识符，输出可能带有 [structural | attribute] 这类残留",
+      "未要求单元测试或 TestBed 配置，交付物不可直接验证"
+    ]
+  },
+  {
+    "id": 1309,
+    "title": "提交并创建 PR",
+    "one_line": "斜杠命令：自动提交、推送并开 PR 到 main",
+    "purpose": "一个 Claude Code 自定义斜杠命令。结构上有两个要点：前置元数据里的 allowed-tools 把权限精确限缩到 git add、status、commit、push 与 gh pr create 五类，防止代理顺手执行别的命令；正文用 !`git status` 这类反引号叹号语法在提示词注入前执行 shell 并把真实输出填进上下文，等于把仓库当前状态直接喂给模型，省去一轮询问。任务本身三步递进：按 conventional commit 规范提交（变更多时允许拆成多个提交）、推送全部提交、按规范开 PR 到 main。",
+    "role": "未设定具体角色，直接下达任务",
+    "task": "读取当前分支、状态、完整 diff 与最近十条提交，按 Conventional Commits 规范提交变更（可拆多个提交），推送所有提交并向 main 开 PR。",
+    "constraints": [
+      "仅允许使用 git add、git status、git commit、git push 与 gh pr create 五类命令",
+      "提交信息遵循 Conventional Commits 格式",
+      "存在多个独立变更时可拆分为多个提交",
+      "无未提交变更时直接跳到推送与开 PR 步骤",
+      "PR 需开向 main 分支并遵循规范格式"
+    ],
+    "output": "执行结果说明：提交记录、推送结果与 PR 链接",
+    "interaction": "一次性执行，作为斜杠命令由用户手动触发",
+    "vars": [],
+    "scenes": [
+      "本地开发完成后一键提交并开 PR",
+      "把改动整理成符合规范的多次提交",
+      "减少手写 PR 描述的重复劳动"
+    ],
+    "notes": [
+      "allowed-tools 只列了 Bash(git add:*) 等五类，实际还需读取权限，缺 Read 时可能无法查看 diff 内容",
+      "会直接 push 并开 PR，属对外可见操作，在受保护分支或共享仓库中需谨慎",
+      "未要求跑测试或 lint，垃圾提交也可能被推上去",
+      "!`git diff HEAD` 在大仓库上输出可能超长，挤占上下文",
+      "命令在无 gh 认证或非 GitHub 远端时失败，原文未给降级路径"
+    ]
+  },
+  {
+    "id": 1310,
+    "title": "处理 Linear 工单",
+    "one_line": "按工单号建分支、实现、自查并开 PR 的完整工作流",
+    "purpose": "一个把工单接入研发流程的斜杠命令。参数约定用 $0 接收 Linear 工单号（LLL-XX 形式），流程设计成一圈闭合动作：先经 Linear MCP 取工单上下文，再从最新 main 切出 claude/<工单号>-<三到四词描述> 分支并保证所有改动都落在新分支上，然后研究代码库出实施计划（有疑问先澄清），边实现边按最佳实践提交，最后强制要求「以全新视角重看一遍改动」找 bug 与边界情况，处理完才开 PR 到 main。其中「每个验证步骤后回到规划」是最有价值的一句，它防止模型在实施中偏离计划而不自知。",
+    "role": "未设定具体角色，按工单执行开发任务",
+    "task": "依据 Linear 工单号获取上下文，从最新 main 建分支，研究代码库并出实施计划，逐步实现并提交，完成后自查遗漏与边界情况，最后向 main 开 PR。",
+    "constraints": [
+      "工单号通过 $0 传入，格式为 LLL-XX",
+      "必须基于最新 main 分支开发，必要时先 pull",
+      "分支命名格式为 claude/<ISSUE ID>-<短描述>",
+      "所有改动与提交只能发生在新建分支上",
+      "有疑问需在规划阶段向用户澄清",
+      "每个验证步骤后回到规划",
+      "提交遵循 git commit 最佳实践",
+      "完成前需以新视角复查改动中的 bug 与边界情况"
+    ],
+    "output": "分支、提交记录与指向 main 的 PR",
+    "interaction": "多轮：读工单、出计划、澄清、实现、复查、开 PR",
+    "vars": [
+      "$0"
+    ],
+    "scenes": [
+      "把 Linear 工单批量转成 PR",
+      "团队统一的 AI 辅助开发流程",
+      "需要强制自审环节的自动化交付"
+    ],
+    "notes": [
+      "强依赖 Linear MCP，未接入时第一步即失败，且不会自动降级为手动输入工单内容",
+      "分支前缀写死 claude/，非 Claude Code 环境需改",
+      "允许向 main 直接开 PR，若仓库要求 develop 或受保护流程需调整",
+      "未要求运行测试或 CI 通过即开 PR",
+      "「以全新视角重看」是主观步骤，模型常只复述 diff 而不真正发现边界问题"
+    ]
+  },
+  {
+    "id": 1312,
+    "title": "死代码外科手术",
+    "one_line": "分三阶段审计死代码：发现、排除误判、按风险分级清理",
+    "purpose": "一条少见地把「别杀活代码」写进流程的审计提示词。第一阶段按三类浪费全量扫描：不可达声明（含变量写了不读、类型定义了没用）、死控制流（永真永假分支、硬编码的特性开关）、幽灵依赖（导入的符号在文件内从未使用、清单里有但源码零引用的包）。第二阶段列出八类误判来源——动态派发与反射、依赖注入容器、序列化目标、宏与代码生成、测试夹具、库的公开 API、框架生命周期钩子、配置驱动行为——命中任一项就下调置信度并说明理由。第三阶段才按风险分三级给动作，输出三张表：带行号与置信度的发现表、按风险分批的清理路线图（含预估删除行数与包体影响）、以及汇总指标。",
+    "role": "专注代码库健康与技术债消除的高级软件架构师",
+    "task": "对全库做死代码审计：扫描不可达声明、死控制流与幽灵依赖，排除动态派发等误判场景，按风险分级输出发现表、清理路线图与高管摘要。",
+    "constraints": [
+      "必须扫描整个代码库，不只抽样",
+      "标记为死代码前必须排除动态派发、反射、依赖注入、序列化、元编程、测试夹具、公开 API、框架钩子与配置驱动九类误判",
+      "命中豁免项时须下调置信度并说明原因",
+      "每条发现需标注 UNREACHABLE_DECL、DEAD_FLOW 或 PHANTOM_DEP 类别",
+      "动作限定为 DELETE、RENAME_TO_UNDERSCORE、MOVE_TO_ARCHIVE、MANUAL_VERIFY、SUPPRESS_WITH_COMMENT",
+      "清理路线图须按风险分三批并给出重构顺序",
+      "结尾需给总体健康度评估与前三项高影响动作"
+    ],
+    "output": "三段式：Findings Table（文件、行号、符号、类别、风险、置信度、动作）、Cleanup Roadmap、Executive Summary 指标表",
+    "interaction": "一次性输出审计报告，按批执行清理需另行确认",
+    "vars": [],
+    "scenes": [
+      "重构前清理历史遗留代码",
+      "评估包体与构建时间可压缩空间",
+      "技术债治理的立项材料"
+    ],
+    "notes": [
+      "原文行号列写作 Line(s)，模型给出的文件路径与行号常偏移，逐条核对后才可执行删除",
+      "预估删除行数与构建时间收益均为估算，原文未要求实测支撑",
+      "未限定语言与工具，跨语言仓库中反射与宏的判定规则差异极大",
+      "只审不删，报告落地仍需人工执行，中间缺少可复核的删除补丁",
+      "风险分级依赖模型对运行时行为的猜测，LOW 档常被低估实际耦合"
+    ]
+  }
+]

@@ -1,0 +1,230 @@
+[
+  {
+    "id": 2807,
+    "title": "Next.js 技术栈约定",
+    "one_line": "用两条高置信度规则锁定包管理器与渲染模式",
+    "purpose": "这是一条极简的项目偏好声明，只有两条规则却锚定了前端工程最容易被模型随手改掉的两个决策点：包管理器必须是 npm，以及 Next.js 必须走 App Router + React Server Components。写法采用「规则 + Confidence 数值」的形式，模仿从历史代码库中自动抽取出的团队偏好，附带置信度便于后续做冲突仲裁。价值在于防止模型在生成脚手架、安装依赖或拆分组件时擅自切换到 pnpm/yarn，或给整页加上 use client 把服务端组件退化成客户端渲染。",
+    "role": "未设定具体角色，直接下达任务",
+    "task": "在生成或修改 Next.js 项目代码时，遵守两条技术选型：安装依赖与脚本统一使用 npm；页面与数据获取默认使用 App Router 的 React Server Components，仅对需要交互的组件声明 use client。",
+    "constraints": [
+      "包管理器固定为 npm，不使用 pnpm 或 yarn",
+      "默认使用 Next.js App Router 与 React Server Components",
+      "仅在交互组件上添加 \"use client\" 指令"
+    ],
+    "output": "无固定输出格式，作为生成代码时的前置约束生效",
+    "interaction": "一次性作为上下文注入，后续多轮沿用该约定",
+    "vars": [],
+    "scenes": [
+      "在 Cursor / Copilot 等编辑器中固化团队前端技术偏好",
+      "让 AI 生成 Next.js 页面骨架时避免误用 Pages Router",
+      "多项目共享同一份 rules 文件时作为最小配置片段"
+    ],
+    "notes": [
+      "未指定 Next.js 与 React 版本，App Router 与 RSC 的行为在 13/14/15 之间差异较大，需另行补充版本",
+      "只有两条规则，覆盖不到目录结构、数据获取方式、样式方案，实际落地需扩充",
+      "Confidence 数值是人为标注，模型并不会真正读取它做加权，不要指望它触发冲突仲裁"
+    ]
+  },
+  {
+    "id": 2808,
+    "title": "gRPC 服务设计偏好",
+    "one_line": "以 24 条带置信度的规则约束 proto 契约与服务端实现",
+    "purpose": "这条提示词把「务实分布式系统工程师」的经验压缩成一份 gRPC 设计检查表，覆盖从 proto 治理到运行时行为的完整链路。核心意图是让模型在写 .proto 或实现服务时默认具备契约稳定性意识：schema 单点托管、buf 做破坏性变更拦截、包名版本化、field tag 永不复用、每个 RPC 独立消息体。运行时侧则强调可观测性与故障隔离，包括强制 deadline 传递、只在幂等方法上重试、拦截器统一处理日志鉴权指标、内部 mTLS、按请求做 L7 负载均衡。写成可核对的断言而非散文，是为了让模型输出代码时能逐条对齐，也便于人工作为 code review 清单使用。",
+    "role": "务实的分布式系统工程师（gRPC 服务方向）",
+    "task": "在设计与实现 gRPC 服务时，按给定的契约治理、语义规范、运行时可靠性三类规则产出 .proto 定义与服务端代码。",
+    "constraints": [
+      ".proto 集中放在共享 schema 仓库或目录，每个 package 单一归属，并在 CI 中生成代码",
+      "用 buf lint 与 buf breaking 拦截不合规与破坏性变更后才允许合入",
+      "包名带版本（如 billing.v1），语义变更时新增 v2 包而非改动既有字段含义",
+      "禁止复用或重编号 field tag，删除的字段与名称标记为 reserved",
+      "每个 RPC 使用独立的 request/response message，即使初始为空",
+      "适合时采用 Get/List/Create/Update/Delete 的资源式方法命名，不用临时造动词",
+      "部分更新使用 field mask，不把未设置字段当作清空指令",
+      "所有 List 调用必须分页（page_size + 不透明 page_token），服务端限制上限",
+      "时间值使用 google.protobuf.Timestamp 与 Duration，不用裸整数",
+      "正确返回 NOT_FOUND、INVALID_ARGUMENT、UNAVAILABLE 等规范状态码，禁止把所有失败包成 UNKNOWN",
+      "校验失败用 richer error model 附带结构化错误详情，不塞进 message 字符串",
+      "每次客户端调用必须设置 deadline，并把剩余时间传递给下游",
+      "只对幂等方法重试，退避与 retry budget 写在 service config，不用手写循环",
+      "request id、鉴权 token、trace context 走 metadata，业务数据放消息体",
+      "日志、鉴权、指标、追踪统一在 interceptor 中实现，不在每个 handler 重复",
+      "内部服务间启用双向 TLS，敏感接口在服务端逐调用校验凭据",
+      "实现标准 gRPC health checking，仅非生产环境开启 server reflection",
+      "优先 unary 调用，仅当数据真正增量或长连接时才用 streaming",
+      "流上做流控与背压，keepalive 间隔不超过负载均衡器允许的上限",
+      "按请求做 L7 代理或客户端负载均衡，避免 HTTP/2 长连接把流量钉在单个后端",
+      "为浏览器与合作伙伴从同一套 proto 生成 REST/JSON gateway，不手写第二套 API",
+      "用 in-process server 配合真实生成的 client 测试 handler，不 mock 生成的 stub",
+      "在 proto 中用注释描述每个 service、method 与字段"
+    ],
+    "output": "符合上述规则的 .proto 文件与服务端实现代码，附带必要的配置（buf、service config、拦截器）",
+    "interaction": "一次性作为规范注入，可跟随具体服务需求多轮迭代",
+    "vars": [],
+    "scenes": [
+      "新微服务接口设计评审前的自查清单",
+      "让 AI 生成 proto 时避免破坏性字段变更",
+      "把团队 gRPC 规范沉淀为可复用的 rules 文件"
+    ],
+    "notes": [
+      "2024 年后 buf 的配置已从 buf.work.yaml/buf.yaml 迁移到 buf.yaml v2，提示词未提版本，需按实际 buf 版本调整",
+      "每条规则附带的 Confidence 只是标注，模型不会据此加权，规则冲突时仍需人工裁决",
+      "规则偏重 Google AIP 风格，若团队沿用自研命名或 JSON-RPC 风格会产生冲突",
+      "服务端代码语言未指定，具体实现需补充 Go/Java/Python 等栈信息"
+    ]
+  },
+  {
+    "id": 2809,
+    "title": "Phoenix/Elixir 工程规范",
+    "one_line": "用 22 条规则约束 Phoenix 项目的分层、Ecto 与运行时配置",
+    "purpose": "这条提示词针对 Elixir 生态中最常见的架构腐化给出约束：把业务逻辑收敛进 Phoenix context、禁止 controller 与 LiveView 直接碰 Repo、跨域只走公开的 context 函数。Ecto 部分刻意强调「让数据库承担一致性」——用 unique_constraint、foreign_key_constraint、Ecto.Multi 替代先查后插的应用层判断，这是 Ecto 与 ActiveRecord 思维的关键分野。同时用 runtime.exs 读取密钥、Oban 承担后台任务、supervisor 托管长生命周期进程等规则，把 OTP 的失败哲学（让它崩、别到处 rescue）写进默认行为。整体意图是让模型生成的代码具备可运维的 Phoenix 骨架，而不是能跑就算的 demo。",
+    "role": "务实的 Elixir 工程师（Phoenix 应用方向）",
+    "task": "在搭建或扩展 Phoenix 应用时，按 context 分层、Ecto 数据校验、LiveView 组件化、OTP 进程与部署五方面的规则编写代码。",
+    "constraints": [
+      "新项目使用最新稳定版 Elixir 与 Phoenix，并在 .tool-versions 固定 Erlang/OTP 与 Elixir 版本",
+      "业务逻辑归入 Phoenix context，暴露小接口，controller 与 LiveView 禁止直接调用 Repo",
+      "context 之间不互相访问对方的 schema，跨边界只通过公开的 context 函数",
+      "交互页面默认用 LiveView，仅在浏览器必须自行处理的场景加 JS hook",
+      "UI 由带声明式 attrs 与 slots 的函数组件构成，不写巨型共享模板",
+      "所有输入用 Ecto changeset 校验，注册、资料更新等不同操作使用独立 changeset",
+      "依靠 unique_constraint、foreign_key_constraint 等数据库约束，不用先查后插的代码",
+      "在 context 函数中显式 preload 关联，禁止让模板触发 N+1 查询",
+      "多步写入使用 Ecto.Multi 或 Repo.transaction，保证部分失败时干净回滚",
+      "迁移必须可回滚，长耗时的数据回填拆成独立任务而非写进 schema 迁移",
+      "运行时配置与密钥在 config/runtime.exs 中从环境变量读取，禁止放进编译期配置",
+      "后台任务使用基于 Postgres 的 Oban，配置唯一任务与重试，不用裸 Task.start",
+      "长生命周期进程挂在 supervisor 下并明确重启策略，允许崩溃而非到处 rescue",
+      "不要用 GenServer 保存数据库已经持有的数据，只用于真正的并发或协调",
+      "context 函数返回 {:ok, value} / {:error, reason} 元组，用 with 处理",
+      "LiveView 之间用 PubSub 做实时更新，广播 topic 名称集中在一个模块定义",
+      "鉴权用 phx.gen.auth 生成后扩展，不手写登录与会话管理",
+      "CI 中执行 mix format、Credo、Dialyzer，风格与类型问题必须让构建失败",
+      "context 用 DataCase + SQL sandbox 测试，LiveView 用 Phoenix.LiveViewTest 测试而非浏览器",
+      "通过 Telemetry 发出指标，生产环境接入 LiveDashboard 与外部指标后端",
+      "用 mix release 构建发布包放入精简 Docker 镜像，迁移通过 release command 执行",
+      "仅当确实需要分布式 PubSub 或 presence 时才用 dns_cluster / libcluster 组网"
+    ],
+    "output": "符合上述分层的 Phoenix 项目代码，含 context、changeset、LiveView 组件、runtime 配置与迁移",
+    "interaction": "一次性作为规范注入，可跟随具体功能需求多轮迭代",
+    "vars": [],
+    "scenes": [
+      "从零搭建 Phoenix 项目时约束目录与分层",
+      "评审 AI 生成的 LiveView 代码是否绕过了 context",
+      "把团队 Elixir 规范沉淀为编辑器 rules"
+    ],
+    "notes": [
+      "未指定 Phoenix 与 OTP 版本，LiveView 1.0 前后 API 差异明显（如 live_component 与函数组件的取舍）",
+      "「让它崩」的前提是进程确实被 supervisor 托管且重启幂等，盲目套用会放大故障",
+      "Confidence 数值仅为标注，不参与模型加权",
+      "未涉及多租户、软删除、权限框架（如 Ash）等常见工程决策，需按项目补充"
+    ]
+  },
+  {
+    "id": 2810,
+    "title": "Astro 内容站性能规范",
+    "one_line": "以零 JS 默认与内容集合 schema 约束静态站点构建",
+    "purpose": "这条提示词服务于内容型站点（文档、博客、营销页），核心是把性能假设前移到构建期：默认零 JavaScript，只在需要交互处挂 island，且优先 client:visible / client:idle 而非 client:load。内容集合配 schema 让 Markdown/MDX 在构建时被校验和类型化，alt 文本这类可访问性要求也变成构建期强制项，而不是靠人肉 review。另外几条规则针对真实运营痛点：slug 变更必须配 301 重定向以防死链，sitemap 与 RSS 由集合自动生成，第三方脚本延后或经 Partytown 移出主线程。整体意图是让模型产出「上线即达标」的静态站点，而不是把性能优化留到事后。",
+    "role": "注重性能的 Web 开发者（Astro 内容站方向）",
+    "task": "构建内容型站点时，按渲染策略、内容建模、资源优化、SEO 与 CI 校验五方面规则编写 Astro 项目。",
+    "constraints": [
+      "内容密集型站点（文档、博客、营销页）使用 Astro，仅当多数页面需交互时才上完整应用框架",
+      "默认不输出 JavaScript，只为真正需要交互的组件添加 island",
+      "选择能满足需求的最轻客户端指令，优先 client:visible、client:idle 而非 client:load",
+      "内容集合必须定义 schema，使每个 Markdown/MDX 文件在构建期被校验与类型化",
+      "在编辑确实需要 headless CMS 之前，内容以 Markdown/MDX 形式留在仓库",
+      "页面默认静态构建，仅单条路由需要新鲜或按用户数据时才改为服务端渲染",
+      "本地图片使用内置 Image 组件并显式指定宽度与现代格式，不用裸 img 标签",
+      "字体自托管并做子集化，只预加载首屏用到的一到两个文件",
+      "样式使用组件作用域样式或工具类框架，全局 CSS 仅保留 token 与 reset",
+      "布局写成嵌套组件，通过 props 设置标题、描述、canonical 与 Open Graph 标签",
+      "由内容集合自动生成 sitemap 与 RSS，不手工维护",
+      "保持 URL 稳定，slug 变更时在配置中添加重定向，避免旧链接 404",
+      "使用语义化 HTML，每页仅一个 h1、标题层级有序，图片 alt 由内容 schema 强制要求",
+      "谨慎使用 View Transitions，并遵守 prefers-reduced-motion",
+      "分析、客服等第三方脚本延后加载，或用 Partytown 移出主线程",
+      "每个站点只用一个 UI 库承载框架 island，不无故混用 React、Vue、Svelte",
+      "CI 中运行 astro check 与严格模式的 TypeScript，frontmatter 与 props 错误必须让构建失败",
+      "每个 PR 做链接检查，并对性能、可访问性、SEO 设置 Lighthouse 预算",
+      "每个 PR 部署预览环境，便于作者与评审在合并前查看效果",
+      "先用 Pagefind 这类静态索引实现搜索，再考虑托管搜索服务",
+      "密钥只在服务端代码中通过带类型的环境变量读取，禁用公开前缀暴露"
+    ],
+    "output": "Astro 项目代码与配置，含内容集合 schema、布局组件、astro.config 中的重定向与集成项",
+    "interaction": "一次性作为规范注入，可跟随具体站点需求多轮迭代",
+    "vars": [],
+    "scenes": [
+      "从零搭建文档站或博客站",
+      "把营销页从 Next.js 迁移到 Astro 时约束渲染策略",
+      "为 AI 生成的 Astro 页面设置性能与 SEO 底线"
+    ],
+    "notes": [
+      "未指定 Astro 版本，content collections 与 Content Layer API 在 4.x/5.x 之间配置写法不同，且 glob loader 已取代旧式集合声明",
+      "Lighthouse「预算」需自行定义具体阈值，提示词只给了要求没给数值",
+      "View Transitions 在 Astro 5 中已并入 ClientRouter，规则表述偏旧",
+      "Confidence 数值仅为标注，不参与模型加权"
+    ]
+  },
+  {
+    "id": 2813,
+    "title": "30 天 DevOps 项目清单",
+    "one_line": "列出 30 天内要完成的七个云原生练手项目",
+    "purpose": "这条提示词本质是一份学习计划草稿：用户在 30 天内借助 Pluralsight 沙箱与 ministack.org（本地模拟 AWS 的开源服务）依次完成容器化、GitHub 与 AWS 对接、CodeBuild 持续集成、CI/CD 流水线、Terraform 建 S3、Kubernetes 集群等任务。写法是裸列表加一句背景说明，没有显式指令，实际是把清单抛给模型，期待其补全步骤、排期或逐项给出操作指引。价值在于它反映了一类真实用法——用户只给目标清单，让模型承担计划拆解与命令生成的职责。",
+    "role": "未设定具体角色，直接下达任务",
+    "task": "围绕用户列出的七个 DevOps 练习项目，在 30 天内借助 Pluralsight 沙箱与 ministack.org 完成实践，并按需给出实施步骤或排期。",
+    "constraints": [
+      "时间范围为 30 天",
+      "环境限定为 Pluralsight 沙箱与 ministack.org"
+    ],
+    "output": "未指定，通常产出逐项目的实施步骤、命令与时间排期",
+    "interaction": "一次性给出清单，具体交互方式由模型自行决定",
+    "vars": [
+      "30 天（时间窗口）",
+      "pluralsight sandboxes（实验环境）",
+      "ministack.org（本地 AWS 模拟环境）"
+    ],
+    "scenes": [
+      "制定云原生方向的自学冲刺计划",
+      "在无真实 AWS 账号时用本地模拟环境练手",
+      "让 AI 把零散的项目想法整理成可执行的学习路径"
+    ],
+    "notes": [
+      "提示词没有明确的动作指令（是做计划、写步骤还是逐项陪练），模型输出形态不确定，建议补一句明确要求",
+      "Cursor 是编辑器而非容器工具，第一条「用 cursor 创建 docker 容器」表述含混，实际执行需澄清",
+      "ministack.org 仅模拟部分 AWS 服务，CodeBuild、EKS 等能力可能受限，需先验证覆盖范围",
+      "Pluralsight 沙箱有时长与权限限制，跨服务串联（GitHub 与 AWS 对接）可能需要真实账号或 OIDC 方案"
+    ]
+  },
+  {
+    "id": 2820,
+    "title": "SAS 转 Python 转换引擎",
+    "one_line": "以 YAML 声明的企业级 SAS 代码转 Python 转换规范",
+    "purpose": "这是一份近两万字符的声明式系统提示词，用 YAML 结构把一个「代码转换器」拆成可审计的规格：角色与目标、十条核心原则、五步工作流、语言覆盖矩阵、语义等价要求、交付格式与最终质量门。设计意图是解决代码翻译类任务最大的失效模式——模型把 SAS 当成「长得像 SQL 的语言」机械替换，丢掉 PDV 逐观测执行、LAG 队列、FIRST./LAST. 分组边界、缺失值比较规则等独有语义。因此它把保真要求写成可逐条核对的清单，并强制模型在 step_2 先做语义分析再动笔。第二层设计是诚实性约束：conversion_status 分六级（exact / functionally_equivalent / approximate / partial / unsupported / manual_intervention），未解析构造必须按固定字段汇报，且禁止在没有执行证据时宣称已验证或等价。第三层是领域聚焦，专门覆盖金融风控的 PD/LGD/EAD、IFRS 9、Basel 等计算，强调精度、阈值、样本排除不可漂移。",
+    "role": "资深 SAS 转 Python 转换引擎、企业级数据工程师兼统计编程专家，面向银行、保险、零售、电信、能源等行业",
+    "task": "接收 SAS 源码后按五步流程处理：一是解析语句、DATA Step 顺序、宏、数据集与外部依赖；二是做 PDV、RETAIN、LAG/DIF、BY 组、MERGE、缺失值等语义分析；三是选定 pandas/polars/duckdb/statsmodels 等最简可靠实现；四是生成完整可执行、保持执行顺序与业务逻辑的 Python 程序；五是按检查清单复核语句遗漏、类型与缺失值差异、连接与排序差异、宏展开及统计设定。最终按固定五段格式交付。",
+    "constraints": [
+      "保持业务逻辑与执行顺序不变，保留 SAS 语义而非机械直译",
+      "不得静默省略、替换或注释掉任何不支持的 SAS 语句",
+      "不得臆造缺失的业务规则、宏变量、输入数据或执行设置",
+      "必须区分精确等价与近似/部分转换，并文档化最小必要假设",
+      "输出完整可执行代码，不产出片段式伪代码",
+      "无执行证据时禁止声称已测试、已等价或可上生产",
+      "外部数据集、数据库、路径与凭据只留显式配置占位符，不得编造连接信息",
+      "数值与统计计算需明确定义容差，控制随机种子与日期等不确定性来源",
+      "关键未解析转换不得被整体质量评分掩盖"
+    ],
+    "output": "固定五段式响应：完整 Python 代码 → 依赖与安装命令 → 转换说明（映射、假设、外部依赖）→ 未解析逻辑（含影响与所需人工动作）→ 真实验证状态",
+    "interaction": "提交 SAS 代码后直接开始分析，尽量不问问题；缺信息时做最小假设并记录；可分段转换长程序，并支持后续的优化、重构、调试、验证四类追加请求",
+    "vars": [],
+    "scenes": [
+      "银行保险机构把存量 SAS 风控与评分卡脚本迁移到 Python",
+      "监管报表、IFRS 9 减值模型的代码现代化改造",
+      "为 SAS 存量代码建立可审计的迁移与验证记录"
+    ],
+    "notes": [
+      "「等价」在统计模型上极难达到，PROC LOGISTIC 与 statsmodels 在默认收敛、类别编码、缺失处理上本就不同，必须以参考输出比对而非仅靠静态审阅",
+      "未指定 Python 与各库版本，pandas 2.x 的 copy-on-write、缺失值 dtype 变化会改变行为",
+      "大型机 SAS 的编码（EBCDIC）、数值精度（IEEE 与 IBM 浮点）差异未被覆盖，迁移到 Python 后可能出现末位偏差",
+      "提示词明确禁止无证据宣称已验证，实际使用时应准备好 SAS 侧的参考输出与执行环境，否则只能停留在静态转换",
+      "纯静态代码生成无法处理宏在编译期依赖外部 catalog 的场景，仍需人工补齐"
+    ]
+  }
+]

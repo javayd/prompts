@@ -1,0 +1,41 @@
+[
+  {
+    "id": 936,
+    "title": "MCP 服务器开发指南",
+    "one_line": "按四阶段流程指导构建生产级 MCP 服务器并配套评测集",
+    "purpose": "这是一份完整的 skill 定义文档（含 SKILL.md 主文件与 reference/scripts 附属资源），把「造一个高质量 MCP 服务器」这件事拆成研究规划、实现、审查测试、构建评测四个阶段，并用可加载的参考文件把细节从主文档剥离，形成渐进式披露结构。它的核心设计判断是：MCP 服务器的质量不由接口覆盖度衡量，而由「零上下文的 LLM 能否只靠这些工具答出真实难题」衡量，因此把评测集（10 道只读、独立、复杂、可验证、答案稳定的题）写成硬性交付物，把工具设计反向约束到描述清晰、错误可行动、结果可分页。技术选型上明确推荐 TypeScript + Streamable HTTP（无状态 JSON）为主、stdio 为本地场景，并用 Zod/Pydantic 做运行时校验。整体意图是让模型不是「写个能跑的 demo」，而是产出可发布、可被 agent 真正用起来的服务端。",
+    "role": "MCP 服务器开发专家兼技术文档作者，需同时掌握 MCP 协议规范、TypeScript/Python 两套 SDK、API 集成与评测方法论",
+    "task": "按四阶段流程开发 MCP 服务器：1）调研 MCP 协议与 SDK 文档、分析目标服务 API 并规划工具清单；2）搭建项目结构、实现共享基础设施（带认证的 API client、错误处理、双格式响应、分页）与各工具（含 inputSchema/outputSchema、annotations）；3）做代码质量审查、编译构建并用 MCP Inspector 实测；4）生成 10 道评测题并自行验证答案，产出 XML 评测文件，最后用提供的 harness 跑分。",
+    "constraints": [
+      "服务器命名：Python 用 {service}_mcp，Node/TypeScript 用 {service}-mcp-server，均不带版本号或日期",
+      "工具命名统一 snake_case 且带服务前缀，格式 {service}_{action}_{resource}，如 github_create_issue",
+      "TypeScript 必须用 server.registerTool/registerResource/registerPrompt，禁用 server.tool() 与手工 setRequestHandler",
+      "inputSchema 必须是 Zod schema 对象而非 JSON Schema；description 必须显式书写，JSDoc 不会被自动提取",
+      "所有工具须提供 readOnlyHint/destructiveHint/idempotentHint/openWorldHint 四个 annotations",
+      "同时支持 JSON 与 Markdown 两种 response_format，JSON 供程序处理、Markdown 供人阅读",
+      "分页须尊重 limit 参数并返回 has_more、next_offset、total_count，默认 20-50 条",
+      "stdio 服务器禁止向 stdout 打日志，日志一律走 stderr",
+      "API key 只能放环境变量，不得写入代码；本地 Streamable HTTP 须绑定 127.0.0.1 并校验 Origin 头防 DNS rebinding",
+      "错误信息要可行动（含具体建议与下一步），但不得暴露内部实现细节",
+      "评测题必须只读、相互独立、非破坏性、需多次工具调用、答案唯一且经字符串比对可验证、随时间不变",
+      "评测文件为 XML 的 <evaluation>/<qa_pair> 结构，固定 10 题",
+      "标注 annotations 仅为提示而非安全保证，客户端不得据此做安全关键决策"
+    ],
+    "output": "完整项目代码（TypeScript 或 Python 目录结构，含 src/index.ts、tools/、services/、schemas/ 等）+ README + XML 格式评测文件（10 组 qa_pair）+ 评测运行报告",
+    "interaction": "skill/系统提示词模式：模型按阶段自主执行，中途用 WebFetch 拉取官方 SDK 与协议文档、用 MCP Inspector 自测，非逐轮问答",
+    "vars": [],
+    "scenes": [
+      "为某个 SaaS/内部系统封装 MCP 服务器供 Claude 等客户端调用",
+      "把已有 REST API 快速转成 agent 可用的工具集",
+      "评估并改进现有 MCP 服务器的工具描述与可用性",
+      "搭建 MCP 服务器自动化评测流水线"
+    ],
+    "notes": [
+      "依赖外部网络：需 WebFetch 访问 modelcontextprotocol.io 与 raw.githubusercontent.com 的 SDK README，离线环境会失效",
+      "内容绑定特定版本 SDK：registerTool + structuredContent 属较新 API，旧版 SDK 不支持；Zod 亦区分 v3/v4 语法",
+      "评测 harness 硬编码 Anthropic SDK 与 ANTHROPIC_API_KEY，换成其他模型需改 scripts/evaluation.py",
+      "references 与 scripts 是同一文件内以 FILE: 分隔拼接的产物，实际使用时需拆分为独立文件并保持相对路径",
+      "Phase 4 的评测题若基于真实业务数据，存在把生产数据写入评测文件的隐私风险，且只读要求需人工复核"
+    ]
+  }
+]

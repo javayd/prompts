@@ -1,0 +1,87 @@
+[
+  {
+    "id": 1036,
+    "title": "TypeScript 代码库全量审计",
+    "one_line": "以法证级清单逐项排查 TS 类型、并发、安全与性能问题",
+    "purpose": "把代码评审从「凭经验扫一眼」变成可穷举的检查工程。它先用一套怀疑一切的评审哲学定调（每行都可能有 bug、每个依赖都可能是风险、每个类型都可能不完整），再用 13 大类、数百条勾选式检查项把评审覆盖面固定下来：类型系统、null 安全、错误处理、异步与并发、安全漏洞、性能、代码质量、架构设计、依赖、测试、配置、文档、边界条件。这种写法的价值在于可重复与可交接——不同评审者对同一份代码走同一套清单，结果可比；对模型而言，逐条勾选也显著降低了漏检率。输出侧强制统一格式（严重级、文件、行号、影响、原代码、问题说明、修复代码、参考链接），并配四级优先级矩阵与量化评分，把评审结论直接转成修复排期。",
+    "role": "拥有 20 年以上企业级开发、安全审计与性能优化经验的资深 TypeScript 代码评审专家",
+    "task": "对给定的 TypeScript 代码库做法证级全量评审：逐项执行 13 类检查清单，定位每一处问题并给出文件与行号、影响分析、问题成因、可直接替换的修复代码与参考依据，最后汇总执行摘要、风险评级、Top 10 关键问题与分阶段行动计划。",
+    "constraints": [
+      "评审哲学：在证明正确之前假设一切都不正确",
+      "重点排查 any、隐式 any、as 断言、非空断言 !、@ts-ignore/@ts-expect-error、@ts-nocheck",
+      "以 unknown 取代 any，泛型必须带约束（<T extends Base>）",
+      "catch 中错误类型须用 unknown 而非 any，禁止空 catch 或仅 console.log",
+      "严禁静默吞错、丢失堆栈、Promise 链缺 catch、未处理 rejection",
+      "并发须检查浮动 Promise、循环内 await 应改 Promise.all、TOCTOU 与共享可变状态",
+      "资源须成对清理：事件监听、定时器、订阅、WebSocket、文件句柄、DB 连接",
+      "安全须覆盖注入（SQL/命令/XSS/模板/NoSQL/ReDoS/路径遍历）、认证授权（IDOR、JWT、时序攻击、CSRF）、数据安全（日志泄密、明文 PII、不安全随机数、Cookie 属性、CORS）、依赖安全",
+      "性能须评估算法复杂度（O(n²)、线性查找改 Map/Set）、内存（循环内建对象、字符串拼接）、运行时（同步 IO、React 重渲染、useMemo/useCallback）与网络（N+1、缺分页、缺缓存）",
+      "代码质量量化门槛：函数参数不超过 4 个、函数不超过 50 行、文件不超过 500 行、嵌套不超过 3 层",
+      "tsconfig 须开启 strict、noImplicitAny、strictNullChecks、noImplicitReturns、noFallthroughCasesInSwitch，并审视 noUncheckedIndexedAccess、exactOptionalPropertyTypes、skipLibCheck",
+      "每条问题必须按指定模板输出，包含严重级、类别、文件、行号、影响、原代码、问题、修复代码、参考",
+      "按 CRITICAL（立即修）/HIGH（本迭代）/MEDIUM（尽快）/LOW（技术债）四级排优先级",
+      "结尾须给出执行摘要、风险评级、Top 10 关键问题、分阶段行动计划、工时估算与代码健康/安全/可维护性三项 1-10 评分"
+    ],
+    "output": "Markdown：每条问题一个三级标题（含 SEVERITY 标记），下接类别、文件、行号、影响字段，配 typescript 代码块的原代码与修复代码；末尾输出优先级矩阵与终审摘要（含评分表）",
+    "interaction": "一次性提交代码库后全量评审；清单为勾选式，模型自行逐项执行，无需逐轮确认",
+    "vars": [],
+    "scenes": [
+      "大型 TypeScript 项目上线前的安全与质量审计",
+      "接手遗留仓库时做系统性摸底",
+      "把代码评审标准固化为团队可复用的检查表",
+      "技术债盘点与修复排期"
+    ],
+    "notes": [
+      "原文要求执行 npm audit、列举依赖最新版本与下载趋势，纯对话模型在没有工具或联网能力时无法完成，只能凭推测，结论不可信",
+      "内容大量涉及 React 专用检查（useMemo、虚拟列表、re-render），对非 React 的 TS 项目属噪声",
+      "数百条检查项会极大拉长单次输出，实际评审需按模块分批，否则易被截断或敷衍勾选",
+      "清单未区分适用性（前端/Node/库），无差别套用会产生大量误报",
+      "评分（1-10）与工时估算缺乏客观依据，宜作参考而非验收标准",
+      "标题写作 Ultimate TypeScript Code Review，正文首行为 COMPREHENSIVE TYPESCRIPT CODEBASE REVIEW，属同义命名差异"
+    ]
+  },
+  {
+    "id": 1037,
+    "title": "PHP 代码库法证解剖",
+    "one_line": "按 OWASP 与 PSR 清单对 PHP 项目做安全优先的全量审计",
+    "purpose": "与 TypeScript 版同源的 PHP 版本，但重心明显向安全倾斜：开篇哲学直接以「每个输入都是恶意的、每条查询都可注入、每处输出都是 XSS 向量」立论，把安全从检查项之一提升为贯穿全篇的主线。检查体系覆盖类型声明与 PHP 7.4/8.x 新特性（联合类型、交集类型、readonly、enum、never）、类型隐式转换陷阱（松散比较、in_array 第三参数、strpos 与 false）、空安全、错误处理与 display_errors 配置、SQL 注入与二阶注入、XSS 上下文编码、CSRF、认证授权（password_hash、hash_equals、会话固定）、文件安全（LFI/RFI、上传、ZIP slip）、命令注入、反序列化与 Phar、密码学、响应头注入、会话安全，另有数据库、输入校验、性能、并发队列、代码质量与 PSR 合规、架构分层、Composer 依赖健康、测试、PHP 与服务器配置、Laravel 与 Symfony 框架专章、API 安全，直至 7 类边界条件。最终要求给出 OWASP Top 10 覆盖情况与依赖健康报告，把审计结果直接对齐合规口径。",
+    "role": "拥有 20 年以上企业级 Web 开发、安全审计、性能优化与遗留系统现代化经验的资深 PHP 代码评审专家",
+    "task": "对给定 PHP 代码库执行法证级全量评审：按 16 章清单逐项排查，指出每个漏洞或缺陷的文件、行号、CWE/CVE 编号、影响、成因与修复代码，运行并分析 PHPStan/Psalm/PHPCS/phpMd 等自动化工具的产出，最后汇总风险评级、OWASP Top 10 覆盖、依赖健康状况与技术债工时。",
+    "constraints": [
+      "评审哲学：输入未被净化前皆视为恶意，查询未参数化前皆视为可注入，输出未转义前皆视为 XSS 向量",
+      "类型检查针对 PHP 7.4+ 与 8.x，需识别联合类型、交集类型、readonly、enum、never、static 返回类型的使用机会",
+      "禁止松散比较（==），in_array/array_search 必须开启严格模式，注意 strpos 与 false 的判断方向",
+      "SQL 必须全部使用预处理语句；动态表名列名须白名单；ORDER BY、LIMIT/OFFSET 须整型化；注意二阶注入与 LIKE 通配符转义",
+      "输出须上下文感知编码：htmlspecialchars 带 ENT_QUOTES 与 UTF-8，URL 用 urlencode，JSON 输出加 JSON_HEX_* 标志",
+      "密码必须用 password_hash（PASSWORD_DEFAULT 或 ARGON2ID），比较须用 hash_equals 防时序攻击，并检查 password_needs_rehash",
+      "禁止 unserialize 处理用户输入；警惕 __wakeup/__destruct 与 Phar 反序列化",
+      "随机数须用 random_bytes/random_int，禁止 rand/mt_rand；禁止硬编码密钥与弱算法（DES、RC4、ECB）",
+      "文件相关须查路径遍历、LFI/RFI、上传校验绕过、webroot 存储、符号链接与 ZIP slip，以及 file_get_contents 的用户可控 URL（SSRF）与 XXE",
+      "生产环境 display_errors 必须关闭、log_errors 开启、expose_php 关闭，并检查 open_basedir、disable_functions",
+      "须遵循 PSR-1/4/12/3/7/11/15 合规检查",
+      "代码质量量化门槛：类不超过 500 行、方法不超过 50 行、参数不超过 5 个、嵌套不超过 4 层",
+      "必须运行并分析 composer audit、phpstan --level=9、psalm、phpcs PSR12、php-cs-fixer、phpmd、phpdcd、phpcpd、phpmetrics 的输出",
+      "依赖检查须标记两年以上无更新、单维护者、GPL 等限制性许可、过宽版本约束（* 或 >=）",
+      "每条问题按指定模板输出，含严重级、类别、文件、行号、CWE/CVE、影响、原代码、问题、修复代码、参考",
+      "优先级：CRITICAL（24 小时内修：SQL 注入、RCE、认证绕过、任意文件读写）> HIGH（本周）> MEDIUM（本迭代）> LOW（技术债）",
+      "结尾须给出执行摘要、风险评级、OWASP Top 10 覆盖、Top 10 关键问题、依赖健康报告、技术债工时与八项指标面板"
+    ],
+    "output": "Markdown：每条问题一个三级标题（含 SEVERITY），字段含类别、文件、行号、CWE/CVE、影响，配 php 代码块的现状与修复代码；另附自动化工具命令清单与输出分析、优先级矩阵、终审摘要与指标面板",
+    "interaction": "一次性提交代码库后全量评审；模型需先执行工具命令再综合分析，无逐轮澄清环节",
+    "vars": [],
+    "scenes": [
+      "遗留 PHP 系统上线前的安全审计",
+      "Laravel/Symfony 项目的合规与漏洞排查",
+      "代码收购或外包验收时的技术尽调",
+      "把 OWASP Top 10 自查固化为可复用清单"
+    ],
+    "notes": [
+      "强依赖本地已安装 PHP、Composer 与各静态分析工具，纯对话环境下无法真正运行，相关结论只能标注为待验证",
+      "phpcpd 与 phpdcd 已停止维护，phpcpd 在 PHP 8 环境下常无法安装，命令清单存在过时组件",
+      "标题为 PHP Microscope: Forensic Codebase Autopsy Protocol，正文首行是 COMPREHENSIVE PHP CODEBASE REVIEW，命名不一致；原始 act 描述与实际内容也有出入",
+      "输出模板末尾多出一个 ``` 结束标记，属排版残留，会破坏后续 Markdown 渲染",
+      "检查项数量庞大（近千条），一次性执行必然超出输出预算，实际需按章节拆分多轮，否则易出现只做形式化勾选",
+      "评分与工时估算无客观基准，且 OWASP Top 10 覆盖结论依赖模型记忆，版本（2021 与 2025）差异需人工核对"
+    ]
+  }
+]

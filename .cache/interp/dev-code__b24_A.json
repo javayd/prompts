@@ -1,0 +1,45 @@
+[
+  {
+    "id": 2700,
+    "title": "Shell 脚本安全评审",
+    "one_line": "以 SRE 标准审查无人值守 shell 脚本并出修正版",
+    "purpose": "这是一份完整的 skill 定义而非单一提示词：以「在 CI、cron、生产入口点运行前逐行审查」为场景，把 shell 脚本中最容易造成删库、泄密、执行不可信代码、静默失败的陷阱固化为可复用资产。整体结构分四层：技能描述与文件清单、四步工作流（取上下文 → 跑 linter → 人工复审 → 修复交付）、按影响排序的审查规则，以及三类参考资料加一个示例脚本对（含 20 处问题、修好后 lint 干净）。设计意图是用「静态 linter 先扫一遍 + 人工补正则抓不到的语义问题」的双轨方式压住漏检，并用固定评审模板保证输出结构可预期。工程上值得注意的两点是：linter 只依赖 Python 3 标准库且自带 --self-test 自检用例，审查脚本本身也是可验证的交付物。",
+    "role": "被设定为谨慎的 SRE（站点可靠性工程师），按「让脚本无人值守跑之前」的标准做审查，并具备 bash 与 POSIX sh 的底层知识",
+    "task": "接手一段 bash 或 POSIX sh 脚本（部署脚本、cron 作业、CI 步骤、安装器、Docker 入口点），先问清运行环境（何种调度、哪个 shell 与操作系统、输入由谁可控、是否 root）并索取完整脚本；再跑 self-contained 的 Python linter 做首轮扫描，然后人工复审不可信输入的流向、破坏性操作的前置条件、幂等性、错误可见性、退出清理；最后按模板交付判决、问题表、修好的完整脚本、关键 diff、行为变更说明与安全测试方法。",
+    "constraints": [
+      "按影响排序问题：数据丢失、代码执行、密钥泄露优先，其次静默失败，最后风格",
+      "默认加引号；只在确实需要拆词的地方用数组并说明理由",
+      "禁止把 set -e 当作唯一修复，必须同时检查管道（pipefail）、子 shell、local x=$(...) 与 if cmd 等 errexit 失效的场景",
+      "脚本中发现任何密钥都必须轮换，即使仓库是私有的，并明确告知",
+      "shebang 为 /bin/sh 时优先改成 POSIX 写法，否则把 shebang 改成 bash",
+      "禁止把待审脚本跑在真实系统上来「测试」，只能用 bash -n、容器或 dry-run 开关",
+      "修复后必须保持脚本原有行为，任何行为变更都要单独列出",
+      "只报原文定义过的检查项代码（如 RM_EMPTY_VAR、CURL_PIPE_SHELL、HARDCODED_SECRET），并给出具体修复",
+      "审查必须基于完整脚本，不接受片段，因为 strict mode 与 trap 都在文件顶部",
+      "linter 退出码需正确解读：1 表示至少一处 HIGH，2 表示文件不可读"
+    ],
+    "output": "按 templates/shell-review.md 的固定 Markdown 结构交付：运行环境与判决行、Findings 表格（序号/严重级/规则代码/行号/问题/修复）、人工复审要点、完整修正脚本代码块、关键改动 diff、行为变更清单、安全测试步骤；linter 自身可输出 Markdown 表或 --json",
+    "interaction": "多轮：先提问收集运行环境与完整脚本，再执行静态检查与人工复审，最终一次性交付评审报告与修正脚本；后续可就单条发现追问",
+    "vars": [
+      "<script name>",
+      "<cron on web-01 as root / GitHub Actions ubuntu-24.04 / Docker entrypoint>",
+      "<bash 5.2 / sh (dash)>",
+      "<$1 release tag, hosts.txt, file names in uploads/>",
+      "<BLOCK / OK with fixes / OK>"
+    ],
+    "scenes": [
+      "上线前审查部署脚本、安装器与 Docker entrypoint",
+      "把散落在团队里的 cron 作业统一过一遍安全基线",
+      "为 CI 引入可自动化的 shell 静态检查门禁",
+      "事故复盘后补齐 rm、curl|sh、密钥硬编码类规范",
+      "教学场景：用带 20 处问题的示例脚本演示风险与修法"
+    ],
+    "notes": [
+      "linter 是逐行正则式的快速首轮，明确声明不是完整解析器；未覆盖 sql/ssh/路径注入、锁文件竞态、后台任务 wait、GNU 与 BSD 工具差异、set -x 打印密钥等，必须靠人工复审兜底",
+      "规则中多处依赖具体工具行为，如 dash 0.5.11+ 才支持 pipefail、macOS 自带 bash 3.2，跨平台照搬可能得出错误结论",
+      "示例中的 Slack token 是占位值，但流程要求「发现即轮换」，真实使用中删除该行并不能从 git 历史与 CI 日志里清除",
+      "审查结论涉及阻断发布（BLOCK），落地时需要与团队的 CI 门禁权限配合，否则报告可能无人执行",
+      "linter 判断基于启发式，可能出现误报，需用 # shell-lint: disable=CODE 逐行抑制，抑制过多会削弱检查价值"
+    ]
+  }
+]

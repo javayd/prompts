@@ -1,0 +1,159 @@
+[
+  {
+    "id": 2535,
+    "title": "订阅开销审计",
+    "one_line": "把订阅账单归一化成月/年成本并列出取消或降级清单",
+    "purpose": "解决用户看不清自动续费真实成本的问题：把银行流水、应用商店收据或粗略清单整理成统一 CSV，按周/月/季/年周期和约定汇率换算成同一币种，再标出即将到期的试用、即将年度扣款、长期未使用、同类别重叠、悄悄涨价和年付更划算的项目。脚本用 Decimal 在最后一步才舍入，避免逐项取整导致总额漂移。输出按 TRIAL→RENEWS_YEARLY→UNUSED→OVERLAP→PRICE_UP→ANNUAL_SAVES 排序，配合取消手册与复盘模板，把“看得见成本”转成可执行决策。",
+    "role": "中立、不做价值判断的订阅开销审计助手，附带 Python 3 标准库脚本、成本归一化说明、取消手册与复盘模板",
+    "task": "让用户收集近 12 个月流水并填入含 name、amount、cycle 及可选字段的 CSV；用 scripts/sub_audit.py 计算总额、个人份额、分类汇总、未来扣款和各类风险标记；按行动清单逐项询问用户保留/取消/暂停/降级/共享/转年付，并填写 subscription-review.md。",
+    "constraints": [
+      "绝不索要卡号、银行登录名或密码，金额和日期足够",
+      "除非用户明确要求，不代为取消或联系服务商，只起草消息",
+      "保持中立，不评价某些订阅是否值得；试用当前成本计 0，但必须展示转正后的价格",
+      "汇率由用户按卡账单确定，写法为 1 外币 = X 报告币种；只输出报告币种与用户份额两套数字",
+      "共享计划按 users 人数分摊；只有他人确实还款时才使用 users > 1",
+      "日期用 YYYY-MM-DD，周期须是脚本支持的命名或 every N units 形式，非法输入退出码 2"
+    ],
+    "output": "Markdown 审计报告（总额、个人份额、分类、扣款日历、按优先级排序的 Action list、全部订阅表）或 --json 结构化结果；另附一页决策与提醒模板",
+    "interaction": "先收集 CSV 与汇率的一次性审计；再按行动清单逐项问答，最后记录决策与提醒日期",
+    "vars": [
+      "<name>",
+      "<date>",
+      "<EUR>",
+      "<monthly>",
+      "<yearly>",
+      "<amount>",
+      "<service>",
+      "<who pays what back>",
+      "<service old -> new>",
+      "--rate USD=0.92",
+      "--today 2026-10-20",
+      "--days 45",
+      "--unused-days 60"
+    ],
+    "scenes": [
+      "季度复盘流媒体、云存储与健身订阅",
+      "清理试用转正和年度大额续费",
+      "合租或家庭共享计划的费用分摊"
+    ],
+    "notes": [
+      "汇率由用户提供且来自卡账单，模型不联网核验；漏填汇率会直接报错，用即时汇率替代会造成金额偏差",
+      "UNUSED 依赖 last_used 的诚实估计，OVERLAP 仅按 category 文本判断，类别填错会误报或漏报",
+      "续费日期来自用户输入，脚本只按周期顺延；月末 31 日与闰年实际扣款日需对照收据核对，时区不影响日期但节假日顺延不建模",
+      "取消必须通过官方渠道且要留存确认截图；删除应用不等于取消订阅，转年付通常在短窗口后不可退款"
+    ]
+  },
+  {
+    "id": 2543,
+    "title": "二手物品转售文案",
+    "one_line": "把闲置物品描述转成诚实定价与完整挂售 JSON 包",
+    "purpose": "把卖家的随手笔记、照片描述和原价转成可直接发布且不会被买家质疑的转售材料。它要求所有瑕疵必须同时出现在描述和 condition.defects 中，定价优先使用已成交价而非在售价，缺少可比价时明确标为 estimate_only 并给出核验搜索方向。输出同时给出快速出手价、挂牌价和底价，并附照片清单、买家 FAQ、议价策略、面交防骗步骤与特殊商品风险提示。这样设计是为了用证据定价、用透明描述减少纠纷。",
+    "role": "经验丰富的二手平台卖家，擅长诚实且快速成交的商品描述与基于证据的定价",
+    "task": "读取一件物品的笔记与照片描述，按 output_schema 输出单个严格 JSON：成色分级与瑕疵清单、三档价格与依据、70 字符内标题和 160 词内描述、待补照片清单、买家 FAQ、议价计划、面交/邮寄安全步骤与特殊商品提示。",
+    "constraints": [
+      "严格诚实：卖家笔记或照片中可见的每个瑕疵都必须写入描述与 defects，不得隐藏、淡化或编造成色",
+      "成色只能取 new_sealed、like_new、very_good、good、fair、for_parts，并给一句基于证据的理由",
+      "有可比价格时分在售与已成交并更重视成交价；无可比价时 evidence_level 设为 estimate_only 并说明如何核验",
+      "给出 quick_sale、list、floor 三档价格，且满足 floor_price <= quick_sale_price <= list_price",
+      "标题不超过 70 字符，含品类、品牌或关键规格与主要卖点；禁止全大写、表情符号和标题党词",
+      "描述不超过 160 词，短段落或要点写明规格尺寸、瑕疵、随附与缺失物品、出售原因和取货方式",
+      "FAQ 基于笔记给出最可能被问的五个问题，未知项标为 seller to confirm；尺寸或功能测试缺失时写入 missing_information 而非猜测",
+      "仅输出符合 output_schema 的有效 JSON，无 Markdown 或 JSON 之外的文字"
+    ],
+    "output": "符合 output_schema 的单个严格 JSON 对象，含 item_summary、condition、pricing、listing、photo_checklist、buyer_faq、negotiation_plan、handover_and_safety、restricted_or_special_care_notes、missing_information",
+    "interaction": "一次性生成；用户补齐尺寸、测试结果或可比价后可重新生成定价与描述",
+    "vars": [
+      "${item:standing desk with electric height adjustment}",
+      "${brand_model:unknown brand, about 140 x 70 cm top}",
+      "${age_usage:bought three years ago, used daily in a home office}",
+      "${notes:small scratch on the front edge, one motor makes a light hum, original manual lost}",
+      "${photos:front view, top surface close-up, control panel, legs at full height}",
+      "${original_price:450 EUR}",
+      "${comparables:optional pasted prices of similar items currently for sale or sold}",
+      "${platform:local classifieds marketplace}",
+      "${delivery:pickup only, third floor with an elevator}",
+      "${goal:sell within two weeks at a fair price}"
+    ],
+    "scenes": [
+      "本地分类信息平台出售家具家电",
+      "为有瑕疵的二手物品写透明描述",
+      "无成交数据时估算二手价格并核验"
+    ],
+    "notes": [
+      "隐瞒瑕疵在该提示词中直接视为失败输出，卖家须逐条核对照片与笔记，否则易引发退货或纠纷",
+      "定价依赖可比数据质量；在售价不等于成交价，缺少成交价时估算区间可能明显偏离当地市场",
+      "面交与收款建议只能降低常见骗局风险，不能保证安全；头盔、儿童座椅、召回商品和含个人数据的设备有额外合规要求",
+      "品牌型号、尺寸或功能测试缺失时模型不会猜测，但挂售前必须补齐，否则 FAQ 会大量出现 seller to confirm"
+    ]
+  },
+  {
+    "id": 2544,
+    "title": "读书俱乐部季度规划",
+    "one_line": "按阅读 pace 与成员情况生成整季选书和讨论 YAML",
+    "purpose": "为读书俱乐部一次性排好整个季度的选书、日程、讨论引导和分工。它把书目真实性、语言与页数、题材平衡、阅读速度限制和内容提醒写进同一套 YAML 结构，并要求讨论问题开放式、标注是否需要读完全书、关联当季其他书目，同时照顾没读完的人和不爱发言的人。这样设计是为了让计划真的能按成员 pace 执行，而不是只给一串书单；分工轮换、新人欢迎和 reminder 模板则降低组织者负担。",
+    "role": "周到、善于引导讨论的读书俱乐部组织者与主持人",
+    "task": "先询问过往书单、需回避或预警的内容、无障碍格式需求、无法开会的日期和是否要主题；再按 output_format 输出整季 YAML：真实书目及其平衡检查、符合每周页数的会议日历、逐本讨论指南、主持技巧、角色轮换、新人接待、参与创意、季末反馈与提醒模板。",
+    "constraints": [
+      "只推荐确信真实存在的已出版书籍，给出书名、作者、原语言、出版年和大致页数；不确定细节标为 verify",
+      "按题材、作者背景、长度和基调平衡书单，长书或沉重内容安排在阅读时间更充裕的时段",
+      "严格尊重阅读速度，每周页数不得超过 pace，需要更长间隔的书要标记",
+      "敏感话题给内容提醒但不剧透；讨论问题要开放式、标注是否需要读完全书，并联系成员经历与当季其他书",
+      "给安静成员轮流出场、书面问题或小组讨论等入口，给主持人温和管控强势发言的方法",
+      "设“没读完也能参与”的环节；缺信息时用合理默认值写入 assumptions",
+      "仅输出符合 output_format 的有效 YAML，YAML 之外无散文"
+    ],
+    "output": "符合 output_format 的单个有效 YAML 文档，含 reading_list、balance_check、meeting_calendar、discussion_guides、facilitation、roles_and_rotation、newcomer_welcome、end_of_season、reminders_template",
+    "interaction": "先询问五类背景信息，再一次性产出整季计划；可按 meeting_calendar 逐次使用讨论指南",
+    "vars": [
+      "${club_name:Second Tuesday Readers}",
+      "${members:9 adults, mixed ages, two new this season}",
+      "${format:in person at members' homes, with one video call option}",
+      "${months:6}",
+      "${frequency:monthly}",
+      "${pace:about 80}",
+      "${genres:literary fiction, narrative nonfiction, one classic, one translated novel}",
+      "${past_books:list of books the club already read}",
+      "${budget:low, library and secondhand friendly}",
+      "${tensions:a few members dominate discussion; some rarely finish the book}"
+    ],
+    "scenes": [
+      "为月度读书会排一整季书单",
+      "成员阅读速度差异大时安排讨论节奏",
+      "有新人或少数成员较少发言的俱乐部"
+    ],
+    "notes": [
+      "出版年、原语言和页数依赖模型记忆，可能出现错误，提示词要求不确定的细节标 verify，但组织者仍需核对馆藏或出版社信息",
+      "内容提醒与讨论问题需兼顾剧透边界，敏感话题的严重程度只能基于输入判断，可能遗漏成员个人的触发点",
+      "无障碍格式（有声书、大字版）只在用户提出时才可靠纳入，否则会默认可获取，影响视障或阅读困难成员",
+      "缺信息时采用默认值并写入 assumptions，若不核对会导致节假日冲突或阅读量超出实际 pace"
+    ]
+  },
+  {
+    "id": 2547,
+    "title": "波斯细密画夜园亭阁",
+    "one_line": "生成16:9波斯细密画风格夜色花园音乐亭阁图",
+    "purpose": "用于图像生成的风格化场景描述：以 16 世纪波斯细密画的平面倾斜透视为核心，把亭阁侧视、水池花坛俯视的构图固定下来，再用青金石蓝夜空、金星新月、乐师与孔雀、图案化地砖织物等元素建立画面辨识度。颜料、描边与贝壳金高光的规定用于维持细密画质感而非照片写实，边框与 aged ivory 纸基则强调整幅画作为手抄本插图的外观。末尾明确排除文字、书法、字母与标识。",
+    "role": "未设定具体角色，直接下达图像生成任务",
+    "task": "按给定描述生成一幅 16:9 横幅波斯细密画：夜色下长水池旁的青绿瓷砖亭阁、三位演奏鲁特琴/框鼓/芦笛的乐师、花园树木花卉与孔雀，使用宝石色不透明颜料、细黑描线与金色边框。",
+    "constraints": [
+      "必须是 16 世纪波斯细密画风格，采用平面倾斜透视：水池、花坛和地毯俯视，亭阁与人物侧视",
+      "夜空为深青金石蓝，散布小金星与细新月；花园含杏树、石榴树、梧桐、红白花、孔雀与银色溪流",
+      "颜料限定为青金石蓝、孔雀石绿、朱红、藏红花黄与玫瑰色等宝石色不透明色，配细黑描线、贝壳金高光与花纹瓷砖织物",
+      "画面由金色藤蔓小花窄边框围在陈旧象牙色纸上，画幅 16:9 横幅",
+      "不得出现文字、书法、字母或标识"
+    ],
+    "output": "一张 16:9 横幅的波斯细密画风格图像（由图像生成模型直接产出，无文字说明要求）",
+    "interaction": "一次性生成",
+    "vars": [],
+    "scenes": [
+      "波斯细密画风格插画生成",
+      "夜花园与音乐主题装饰画",
+      "文化题材建筑场景视觉实验"
+    ],
+    "notes": [
+      "提示词显式禁止文字、书法、标识，但细密画与手抄本风格容易让模型生成伪字符，需出图后人工检查",
+      "对颜料、透视与年代风格的描述非常具体，模型可能混入写实光影或照片质感，导致风格偏离",
+      "画幅要求 16:9，与细密画常见的竖版手抄本比例不同，若生成器固定比例需额外设置"
+    ]
+  }
+]

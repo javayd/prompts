@@ -1,0 +1,128 @@
+{
+  "total": 2956,
+  "interp_coverage": 1.0,
+  "generated_at": "2026-12-10 22:03",
+  "categories": [
+    {
+      "key": "image-visual",
+      "cn": "图像与视觉创作",
+      "count": 801
+    },
+    {
+      "key": "dev-code",
+      "cn": "编程开发与代码",
+      "count": 669
+    },
+    {
+      "key": "productivity",
+      "cn": "效率工具与生活",
+      "count": 229
+    },
+    {
+      "key": "lang-edu",
+      "cn": "语言学习与教育",
+      "count": 193
+    },
+    {
+      "key": "writing",
+      "cn": "写作与内容创作",
+      "count": 123
+    },
+    {
+      "key": "biz-marketing",
+      "cn": "商业与市场营销",
+      "count": 184
+    },
+    {
+      "key": "roleplay",
+      "cn": "角色扮演与娱乐",
+      "count": 49
+    },
+    {
+      "key": "ai-prompt",
+      "cn": "AI 与提示词工程",
+      "count": 192
+    },
+    {
+      "key": "video-audio",
+      "cn": "视频与音频制作",
+      "count": 162
+    },
+    {
+      "key": "society",
+      "cn": "社会文化与公共事务",
+      "count": 31
+    },
+    {
+      "key": "data",
+      "cn": "数据分析与科研",
+      "count": 68
+    },
+    {
+      "key": "career-hr",
+      "cn": "职业发展与人力资源",
+      "count": 73
+    },
+    {
+      "key": "health",
+      "cn": "健康医疗与身心",
+      "count": 43
+    },
+    {
+      "key": "finance",
+      "cn": "金融投资与财务",
+      "count": 64
+    },
+    {
+      "key": "security",
+      "cn": "网络安全与风控",
+      "count": 48
+    },
+    {
+      "key": "legal",
+      "cn": "法律合规与审计",
+      "count": 19
+    },
+    {
+      "key": "misc",
+      "cn": "其他与未分类",
+      "count": 8
+    }
+  ],
+  "types": {
+    "TEXT": 2557,
+    "STRUCTURED": 378,
+    "IMAGE": 21
+  },
+  "topics": [
+    {
+      "key": "image",
+      "cn": "图片生成与编辑",
+      "count": 806
+    }
+  ],
+  "for_devs": 240,
+  "length": {
+    "min": 29,
+    "median": 1119,
+    "max": 144260,
+    "mean": 3546
+  },
+  "notes": {
+    "with_notes": 2956,
+    "total_notes": 14107
+  },
+  "flags": {
+    "fabricated": 189,
+    "contradiction": 720,
+    "risk": 1037,
+    "vars": 447,
+    "language": 206,
+    "duplicate": 200,
+    "incomplete": 209
+  },
+  "duplicates": {
+    "groups": 4,
+    "entries": 8
+  }
+}

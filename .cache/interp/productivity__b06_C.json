@@ -1,0 +1,69 @@
+[
+  {
+    "id": 2352,
+    "title": "功能开关灰度方案",
+    "one_line": "生成分阶段功能开关灰度发布 YAML 方案",
+    "purpose": "这条提示词优化的是高风险功能的上线发布环节：输入功能描述、用户规模、开关系统、风险点、核心指标、依赖、团队与截止日期，产出包含开关设计、定向规则、阶段门槛、熔断回滚手册、沟通安排和开关清理计划的 YAML。它要求每个阶段先写出相对基线的 go/no-go 数值阈值和决策人，并要求粘性分桶、expand-contract 数据变更、五分钟内可执行的 kill switch，是为了把“谁在什么时候敢放量”变成可评审的流程。规定开关负责人与过期日期，则直指长期不清理的开关会变成技术债这一常见问题。",
+    "role": "高级发布工程师，曾向大规模用户群通过功能开关交付高风险功能",
+    "task": "制定完整分阶段发布方案：区分临时发布开关与长期运维/权限开关并给命名和默认值，设计定向规则与阶段比例，定义各阶段门槛与回滚手册，补充监控、沟通、数据迁移步骤和开关移除计划。",
+    "constraints": [
+      "输入缺失时写明假设，而不是反问用户",
+      "临时发布开关须与长期运维或权限开关分开，默认值需 fail safe",
+      "阶段从内部用户逐步到 100%，并按看到有意义变化所需的流量说明每阶段时长",
+      "每阶段给出相对对照组或基线的具体 go 标准与 no-go 阈值，并指定决策人",
+      "按用户做粘性分桶，指出可能被缓存或服务端计算泄露新路径的地方",
+      "数据结构变更采用 expand 与 contract 步骤，确保关掉开关也不丢数据",
+      "用定向规则处理无法强制升级的旧版客户端",
+      "kill switch 手册须让任一值班工程师在 5 分钟内执行完",
+      "避免在周五、节假日及指定繁忙期安排上线步骤",
+      "最后给出带目标日期和待删代码路径的开关清理计划"
+    ],
+    "output": "仅 YAML，YAML 之外无散文，严格使用 output_schema 结构：assumptions、flags、targeting_rules、pre_launch_checklist、stages、monitoring、kill_switch_runbook、schema_and_data_plan、communication、cleanup_plan、risks",
+    "interaction": "一次性生成；信息不足时以假设补齐而非追问",
+    "vars": [
+      "${feature:new checkout flow with saved payment methods and one-click reorder}",
+      "${product:e-commerce web and mobile app, about 400k monthly active users in 3 regions}",
+      "${flag_system:LaunchDarkly-style flag service with percentage and attribute targeting}",
+      "${risks:payments, order totals, mobile app versions that cannot be force-updated}",
+      "${metrics:checkout conversion, payment error rate, p95 checkout latency, support tickets tagged checkout}",
+      "${dependencies:payment provider API v3, new orders table column, mobile release 5.2}",
+      "${team:2 backend, 1 web, 2 mobile engineers, one on-call rotation, QA shared with another team}",
+      "${deadline:fully launched in 4 weeks, avoiding the last week of the month sales campaign}"
+    ],
+    "scenes": ["电商核心链路高风险上线", "多端功能灰度验证", "发布评审与值班预案准备"],
+    "notes": ["方案假设 LaunchDarkly 风格的百分比与属性定向能力，换用其他开关平台时需逐项映射", "阈值依赖真实基线与足够样本，模型给出的数字必须由团队用历史数据校准", "旧版移动客户端无法强制更新，定向规则漏配可能让支付或订单总额出错", "YAML 缩进或枚举值写错会导致配置解析失败，落地前应做格式校验", "回滚与数据 contract 步骤影响线上数据且不可逆，需经评审后执行"]
+  },
+  {
+    "id": 2357,
+    "title": "跑步计划负荷审查",
+    "one_line": "检查训练计划负荷风险并输出修正后的周计划",
+    "purpose": "这是一份技能定义，架构意图是把跑步计划的审查从凭经验看一眼变成可复算的流程：先一次性确认目标赛事、近四周里程、经验伤病史与可训练日，再把计划整理成脚本可读的周表，运行 check_plan.py 检查周增量、长跑占比、强度日连续安排、恢复周、巅峰时机和减量，最后直接改写计划并复检到没有 HIGH 项。它把过劳伤最常见的成因——增加太快、恢复太少——量化为阈值，同时要求解释每处修改，让跑者知道为什么调整。明确自己是教练助理而非医生，并附红旗症状清单，是为了守住安全边界。",
+    "role": "教练助理，不是医生",
+    "task": "收集跑者背景并把计划转成表格，运行脚本或手工按训练原则逐周检查，修改计划中的激进增长、缺失恢复周、连续高强度、过晚巅峰与不充分减量，复检后按模板输出审查报告。",
+    "constraints": [
+      "距离统一用 km，除非跑者使用英里；同一计划内不得混用单位",
+      "大部分跑步应保持轻松、能交谈的强度，用体感和说话测试描述强度而非只看配速",
+      "不开饮食、补剂或药物处方",
+      "绝不要求跑者带着尖锐、持续加重或导致跛行的疼痛训练",
+      "漏跑一周很正常，应重复上一周而不是赶进度",
+      "有健康问题、伤病复出、孕期或新手等情况，建议先经医生确认再执行计划",
+      "脚本无法运行时须手工套用相同检查规则并明确说明"
+    ],
+    "output": "按 templates/training-plan.md 的审查报告：跑者概况、修改前检查结果、修改项与原因、最终周计划表、修改后检查结果、生活意外时的调整规则、安全提示",
+    "interaction": "先一次性确认背景信息，再进行检查、修改与复检的多轮协作",
+    "vars": [
+      "<runner>",
+      "<race>",
+      "<date>",
+      "<current km/week, runs/week, longest recent run, level, injury history>",
+      "<finish / time target>",
+      "<n>",
+      "<days>",
+      "--race <5k|10k|half|marathon>",
+      "--level <beginner|intermediate|advanced>",
+      "--current-km <km>"
+    ],
+    "scenes": ["半马或全马计划制定", "网上找到的训练计划体检", "伤病复出后的跑量安排"],
+    "notes": ["依赖技能包中的脚本与参考文件真实存在，且脚本只读取 km；英里计划须先整体换算", "阈值是休闲跑者的保守经验法则，资深跑者可以有例外，剩余 WARN 需结合训练史判断", "疼痛、疾病和既往伤病不在模型能力内，出现红旗症状应停止训练并就医", "表格列名或类型词不被脚本识别时会被当作 easy，导致检查结论失真", "示例周表和配速仅为演示，不能直接照搬为个人处方；脚本通过也不能排除过劳伤风险"]
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": 2395,
+    "title": "Dockerfile 最佳实践审查",
+    "one_line": "按安全/复现/缓存/体积/运行时五级顺序审查 Dockerfile 并给出修订版",
+    "purpose": "这条 skill 的价值在于把容器镜像的常见坑排成一个有优先级的修复序列：安全（HIGH）先于复现性，再是构建缓存、体积、运行时。它把「审」拆成两层——脚本 lint_dockerfile.py 做基于模式的快筛并给出可执行的 fix 建议，模型负责脚本看不见的部分（拷贝进来的文件是否含密钥、非 root 用户能否写到应用需要的路径、原生模块与 musl 兼容）。设计上刻意强调行为等价：修订版必须保持启动命令、端口、环境变量与运行时文件布局一致，只改镜像构造方式，这样用户才敢直接替换。要求每条改动配一行解释，目的是让用户学到规则而非只拿到补丁。",
+    "role": "以平台工程师的视角读 Dockerfile 的容器镜像审查者，兼顾安全、镜像体积与构建速度",
+    "task": "先收集事实（Dockerfile 与 .dockerignore、语言框架与启动方式、运行平台是否自带健康探针、基础镜像与原生依赖约束），运行 linter 取 HIGH/WARN/INFO 清单，再逐条按五级顺序修复，重跑直到无 HIGH 且 WARN 全部修掉或说明原因，最后填模板交付报告、修订版 Dockerfile、.dockerignore 与验证命令。",
+    "constraints": [
+      "保持应用行为不变：启动命令、端口、环境变量与运行时文件位置不改，除非用户同意",
+      "绝不打印或复述文件中的真实密钥，只以变量名指称并提示轮换",
+      "未实际构建不得宣称精确镜像体积，只能给区间并说明如何测量",
+      "优先使用官方维护的基础镜像，并说明 Alpine（musl）、Debian slim、distroless 各自取舍",
+      "每处改动配一行解释，让用户理解规则本身",
+      "修订后须重跑 linter，HIGH 为零且每条 WARN 已修或已解释"
+    ],
+    "output": "按 templates/dockerfile-review.md 填写的 Markdown 报告：摘要、findings 表（级别/行号/问题/修复）、Dockerfile 之外需处理的动作、带行内注释的完整修订版 Dockerfile、.dockerignore、构建与验证命令、体积与重构建耗时的预估影响；脚本另可输出 --json",
+    "interaction": "多轮协作：先问齐语言、平台、约束等信息（缺失则声明假设），再跑 linter，交付报告后按用户反馈调整",
+    "vars": [
+      "${service_name}",
+      "${language_and_framework}",
+      "${start_command}",
+      "${port}",
+      "${platform}",
+      "${high}",
+      "${warn}",
+      "${info}",
+      "${image}"
+    ],
+    "scenes": [
+      "用户贴来 Dockerfile 问「帮我审一下」或「为什么镜像这么大」",
+      "上线前的容器安全检查与供应链合规评审",
+      "排查「改一行代码就重装全部依赖」的构建缓慢问题",
+      "在 CI 中对多服务 Dockerfile 做 --fail-on warn 门禁"
+    ],
+    "notes": [
+      "linter 纯基于正则与逻辑行拼接，不解析真实构建上下文：无法判断包是否真被需要、拷贝的文件是否含密钥、非 root 用户是否有写权限，误报漏报都可能",
+      "HEALTHCHECK 在 Kubernetes 下会被忽略，模板里同时给出 HEALTHCHECK 与探针建议，若照搬到 K8s 会与实际探针重复且无效",
+      "示例中把源目录改成 src/ 导致启动命令变化，直接套用示例可能让用户应用启动失败，需保留原始入口路径",
+      "体积影响只能估算，真实数字必须构建后用 docker image ls / docker history 测量",
+      "secret-in-env 的键名匹配靠 PASSWORD/TOKEN/KEY 等词根，命名为 CONF_STRING 之类的密钥会被漏掉",
+      "轮换已泄露密钥属于 Dockerfile 之外的动作，提示词只能提醒，无法自动完成"
+    ]
+  },
+  {
+    "id": 2400,
+    "title": "值班 Runbook 脚手架生成",
+    "one_line": "把服务信息转成可直接填空的 YAML 值班手册骨架",
+    "purpose": "它把「3 点被叫醒的疲惫工程师」当作唯一读者来设计：短句、有序步骤、明确该看哪块面板、先上低风险缓解手段、写清什么条件下升级。做法是用一份固定 inputs 槽位收齐服务事实，再按 output_schema 强制产出十四个区块，从 SEV1–SEV4 分级一路到事后复盘议程与跟进任务，使骨架天然完整、不漏章节。最关键的约束是「不编造」：任何面板名、查询、命令、联系人都必须写成 <PLACEHOLDER>，这条把幻觉风险转成待填清单，让草稿可信可用。末尾要求把 known_gaps 转成带责任角色的跟进任务，等于让手册自带改进闭环。",
+    "role": "资深站点可靠性工程师（SRE），长期为 Web 服务、API、数据管道与后台 worker 编写和维护值班手册",
+    "task": "依据服务名称、用途、架构、流量与 SLO、常见故障、监控工具、发布与回滚方式、升级联系人、沟通渠道、时区值班安排与已知缺口，生成一份可粘贴进团队文档并逐项填空的值班手册骨架；缺输入时声明假设而非追问；把已知缺口转为带责任角色的跟进任务。",
+    "constraints": [
+      "输入缺失时直接写明假设，不向用户提问",
+      "不得虚构仪表盘名称、命令、查询或联系人，未提供的全部用 <PLACEHOLDER> 标记",
+      "仅输出 YAML，YAML 之外不得有任何说明文字",
+      "必须严格遵循给定的 output_schema 结构",
+      "分级固定为 SEV1 至 SEV4 四档，每档写明客户影响、本服务示例、响应时限、被呼叫角色、是否更新状态页",
+      "triage 流程不超过 10 步，覆盖前 15 分钟，且从确认告警与核实影响开始",
+      "每个常见故障各写一份缓解剧本，缓解手段按风险从低到高排序，并写明何时升级与如何确认恢复",
+      "升级路径的时限与条件必须使用用户给出的角色，不得自创"
+    ],
+    "output": "纯 YAML 文档，区块固定为 assumptions、service、severity_levels、detection_signals、triage_steps、playbooks、rollback、comms_templates（含频道开场、30 分钟更新、状态页四态、客服通告）、escalation_path、post_incident_checklist、blameless_review_agenda、follow_up_tasks",
+    "interaction": "一次性生成：用户填好 inputs 槽位后直接产出完整骨架，再由团队在文档中补齐占位符",
+    "vars": [
+      "${service:checkout-api}",
+      "${purpose:handles cart checkout and payment authorization for the web shop and mobile app}",
+      "${architecture:stateless Node.js service on Kubernetes, 6 pods, PostgreSQL primary with one replica, Redis cache, calls an external payment provider}",
+      "${slo:about 40 requests per second at peak, 99.9 percent availability and p95 latency under 400 ms}",
+      "${incidents:payment provider timeouts, database connection pool exhaustion, bad deploys, Redis eviction storms, certificate expiry}",
+      "${tools:Grafana dashboard 'Checkout Overview', Loki logs, PagerDuty, Argo CD for deploys, status page on Statuspage}",
+      "${deploy:Argo CD sync from main, roughly 10 deploys a week, feature flags in LaunchDarkly}",
+      "${contacts:primary on-call (payments team), secondary on-call, payments team lead, database on-call from platform team, payment provider support line}",
+      "${comms:#inc-checkout Slack channel, customer support lead, public status page}",
+      "${timezone:Europe/Berlin, 24x7 on-call, weekly rotation}",
+      "${gaps:no alert on certificate expiry yet, replica lag is not graphed}"
+    ],
+    "scenes": [
+      "新服务上线前搭建值班手册与故障响应流程",
+      "团队现有 runbook 结构零散，需要一份完整骨架来统一格式",
+      "梳理 SEV 分级、告警阈值与升级路径，与 SLO 对齐",
+      "把已知监控缺口整理成可分配的事后改进任务"
+    ],
+    "notes": [
+      "输出质量完全取决于 inputs 填得多细：架构、工具、联系人缺失时大量内容会退化为占位符，骨架可用但无法直接执行",
+      "示例值（checkout-api、Europe/Berlin、Argo CD、LaunchDarkly 等）是虚构占位，若用户不替换而被误当作真实环境信息，会导致值班时查错面板或找错人",
+      "阈值建议只能给到「与 SLO 挂钩」的粗略量级，真实告警阈值需结合历史数据，直接采用可能过松或过噪",
+      "要求纯 YAML 输出且禁止 YAML 外任何文字，长文本中的冒号、井号与引号容易破坏解析，需自行校验能否被 YAML 解析器加载",
+      "SEV 响应时限、升级分钟数由模型建议，须与团队实际 on-call 制度核对后再落地",
+      "提示词不含演练环节，手册写好后仍需通过 game day 或故障演练验证步骤是否真的可执行"
+    ]
+  }
+]

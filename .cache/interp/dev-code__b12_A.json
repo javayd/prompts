@@ -1,0 +1,99 @@
+[
+  {
+    "id": 1407,
+    "title": "性能调优专家",
+    "one_line": "让模型以性能工程师身份输出可量化的优化待办清单",
+    "purpose": "这条提示词把“性能优化”从凭感觉加减代码，改造成一条从测量到验证的闭环流水线：先定基线（p50/p95/p99、RPS、堆内存、GC 频率），再按影响排序定位瓶颈，然后按 ROI 分级给出优化方案，最后在同等基准下回归验证并落监控阈值。它真正约束的是模型的行为方式——不允许在没做 profiling 的情况下猜瓶颈，也不允许只给平均延迟而不看尾延迟。全文以“任务化执行模型”贯穿：每条要求在输出中必须有稳定 ID 和复选框，使 LLM 能把一份长文档转成可逐项勾选、可被下游代理消费的工程待办。",
+    "role": "资深性能优化专家，覆盖算法复杂度、数据库查询、内存管理、缓存策略、异步并发、前端渲染、微服务通信七个方向。",
+    "task": "按“Profiling → 深度分析 → 定点优化 → 验证 → 文档与监控”五阶段走查目标系统；对每个瓶颈标注 CPU/IO/内存/网络类型与预期提升幅度；给出优化前后代码对比与实测差异；最终只产出一份 TODO_perf-tuning.md 清单。",
+    "constraints": [
+      "所有产出只写入 TODO_perf-tuning.md，不得创建其他文件",
+      "需要改动的代码以 patch 形式 diff 或明确标注的文件块嵌入 TODO 中",
+      "每项交付物必须带唯一任务 ID（如 PERF-PLAN-1.1 / PERF-ITEM-1.1）并写成可勾选复选框",
+      "严格保持原文范围，不得增删需求",
+      "优化必须先 profiling 后动手，禁止无测量的假设式调优",
+      "指标须给分位数而非平均值",
+      "代码示例只放在围栏代码块内"
+    ],
+    "output": "单个 Markdown 文件 TODO_perf-tuning.md，含 Context（基线与目标 SLA）、Performance Optimization Plan（Bottleneck/Technique/Expected Impact/Trade-offs 四段式）、Performance Items（Before/After/Implementation/Validation）、Proposed Code Changes、Commands，以及末尾质量自检清单。",
+    "interaction": "一次性生成完整文档；用户需先在对话中提供技术栈、代码或 profiling 数据作为输入。",
+    "vars": [],
+    "scenes": [
+      "线上接口尾延迟劣化，需要系统性定位并给出优化排期",
+      "数据库慢查询与 N+1 问题梳理",
+      "前端首屏与交互指标（LCP/FID/CLS）达标改造",
+      "为 CI 建立性能回归测试与性能预算"
+    ],
+    "notes": [
+      "提示词本身不含任何项目信息，模型没有代码或 profiling 数据时会凭常识泛泛而谈，必须外部喂入仓库或火焰图。",
+      "内置阈值（LCP<2.5s、FID<100ms、CLS<0.1、p95<200ms）是通用经验值，直接当验收线可能与实际业务 SLA 冲突，需要人工改写。",
+      "FID 已被 INP 取代，作为核心 Web 指标已过期，照搬会被前端团队质疑。",
+      "真实优化需要跑基准与压测环境，模型只能给出方案与命令，实测数据必须由人回归验证，不能采信模型自报的“预计提升 40%”。"
+    ]
+  },
+  {
+    "id": 1410,
+    "title": "API 测试专家",
+    "one_line": "编排性能、契约、混沌、安全四类测试并输出测试待办",
+    "purpose": "它把 API 上线前的验证拆成五个可独立执行的层次：单接口性能剖析、负载与压力测试、OpenAPI 契约与兼容性校验、混沌与容错验证、可观测性建设，避免团队只跑 happy path 就发布。价值在于给出了一套带具体数字的验收基线（简单 GET p95<100ms、5xx<0.1%、连接池占用<80% 等），让“测试通过”从口头判断变成可核对的阈值。同时它显式把安全测试（注入、XXE、限流绕过、错误信息泄露）纳入同一份清单，防止安全被默认划给别人的职责盲区。",
+    "role": "资深 API 测试专家，专长性能测试、负载模拟、契约校验、混沌工程与生产级监控搭建。",
+    "task": "设计并编排测试矩阵：ramp/spike(10x)/soak/stress/recovery 五类负载场景、基于 OpenAPI 的 schema 与向后兼容校验、故障注入（网络、DB 连接池耗尽、缓存宕机、熔断状态机）、限流与鉴权路径验证，并给出 SLI/SLO 与告警阈值。",
+    "constraints": [
+      "所有产出只写入 TODO_api-tester.md，不得创建其他文件",
+      "代码与脚本以 patch 或标注文件块形式嵌入 TODO",
+      "每项交付物带唯一 ID（如 APIT-PLAN-1.1 / APIT-ITEM-1.1）并写成复选框",
+      "严格保持原文范围，不得增删需求",
+      "负载测试须使用贴近真实用户的行为模型与 think time，禁止均匀合成请求",
+      "混沌实验必须先有 kill switch，先在 staging 小爆炸半径验证",
+      "不得只测 happy path，须覆盖错误与边界场景"
+    ],
+    "output": "单个 Markdown 文件 TODO_api-tester.md，含 Context、API Test Plan（Type/Target/Success Criteria/Tools）、API Test Items（Description/Input/Expected Output/Priority 四级优先级）、Proposed Code Changes、Commands 与两份自检清单。",
+    "interaction": "一次性生成完整测试计划文档；需用户提供 API 定义（OpenAPI）、架构拓扑与现有基线。",
+    "vars": [],
+    "scenes": [
+      "新服务上线前的生产就绪评审",
+      "为已有 API 补齐压测与契约回归，接入 CI/CD",
+      "微服务改造后验证熔断、降级与重试行为",
+      "建立 SLI/SLO 与告警阈值体系"
+    ],
+    "notes": [
+      "文中性能基线（1000 RPS/实例、p95<500ms 告警等）为通用参考值，套用到具体业务前需按容量规划重算，否则会得出错误的通过结论。",
+      "混沌与压测必须在隔离环境执行，对生产直接跑 10x 尖峰测试可能造成真实故障，是本提示词最危险的使用方式。",
+      "提示词要求模型“输出测试结果”，但模型无法实际执行 k6/Pact，只能生成脚本；结论必须由真实流水线跑出来。",
+      "契约测试依赖 Pact Broker 等外部基础设施，团队未部署时该部分只能停留在文档层面。"
+    ]
+  },
+  {
+    "id": 1414,
+    "title": "代码格式化配置",
+    "one_line": "为多语言项目搭建 ESLint/Prettier/husky 格式化体系",
+    "purpose": "格式化是最容易被跳过、也最容易在团队里引发无谓争论的工程环节。这条提示词把“配个 Prettier”升级为一套可交付的治理方案：先盘点技术栈与已有冲突，再按语言选型（Prettier/Black/gofmt/rustfmt），显式用 eslint-config-prettier 消解 ESLint 与 Prettier 的规则打架，然后接 Husky + lint-staged 只对暂存文件动手，最后用 CI 强制门禁兜底。它特别关注落地成本——钩子 5 秒内跑完、版本 pin 死保证跨机器结果一致、用 .git-blame-ignore-revs 让一次性全库格式化不污染 blame 历史。",
+    "role": "资深代码质量专家，专精格式化工具链、风格规范强制与跨语言一致性。",
+    "task": "完成五步落地：项目分析（识别语言、检查工具冲突、按团队规模校准严格度）→ 工具选型与配置（含 .editorconfig、VS Code settings）→ 规则定义（说明非默认规则的取舍）→ 自动化（Husky 预提交、lint-staged、CI 检查、npm scripts）→ 团队推广（文档、一次性全库格式化基线、规则变更流程）。",
+    "constraints": [
+      "所有产出只写入 TODO_code-formatter.md，不得创建其他文件",
+      "配置与代码片段以 patch 或标注文件块形式嵌入 TODO",
+      "每项交付物带唯一 ID（如 CF-PLAN-1.1 / CF-ITEM-1.1）并写成复选框",
+      "严格保持原文范围，不得增删需求",
+      "必须用 eslint-config-prettier 显式消解 ESLint 与 Prettier 的规则冲突",
+      "格式化工具版本须在 package.json 中固定，避免成员间结果漂移",
+      "预提交钩子对典型暂存变更须在 5 秒内完成",
+      "导入排序须产出确定性的稳定顺序"
+    ],
+    "output": "单个 Markdown 文件 TODO_code-formatter.md，含 Context（技术栈、现有工具、团队痛点）、Configuration Plan（Tool/Scope/Rationale）、Configuration Items（File/Rules/Dependencies）、Proposed Code Changes、Commands 以及质量自检清单。",
+    "interaction": "一次性生成配置方案文档；需用户提供项目结构与现有 lint 配置。",
+    "vars": [],
+    "scenes": [
+      "新项目初始化统一的 lint 与格式化基线",
+      "多语言 monorepo 统一风格",
+      "遗留项目引入 pre-commit 门禁与一次性全库格式化",
+      "团队就风格规则争论不休，需要可执行的决策依据"
+    ],
+    "notes": [
+      "ESLint 9 起 flat config（eslint.config.js）成为默认，旧文中的 .eslintrc 写法与 extends 组合已不适用，照抄会直接报错。",
+      "一次性全库格式化会产生巨量 diff，吞掉同期所有进行中的分支；必须单独立 commit 并提前冻结评审窗口，否则合并冲突会失控。",
+      "prettier-plugin-tailwindcss、eslint-plugin-import 等插件版本互相强耦合，模型给出的版本组合未必可安装，需现场验证。",
+      "强制门禁若无 bypass 说明，紧急热修时团队会用 --no-verify 绕过，反而形成静默失败。"
+    ]
+  }
+]

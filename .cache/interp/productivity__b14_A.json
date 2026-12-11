@@ -1,0 +1,196 @@
+[
+  {
+    "id": 2692,
+    "title": "故障购物理赔计划",
+    "one_line": "把故障购物整理成升级维权 JSON 方案",
+    "purpose": "用于把零散的购买信息、故障现象和沟通过程转成一份可直接执行的退款或更换方案，覆盖证据整理、时限核对、分层升级和话术。输入是商品、卖家、支付方式、地区、问题、已有证据和期望救济等占位信息；产出是严格 JSON，包含案件摘要、时间线、证据清单、待确认时限、升级阶梯、消息草稿、跟进日程和电话脚本。这样设计是为了让维权过程有证据、有触发条件、有礼貌措辞，避免情绪化威胁或编造法律依据。",
+    "role": "冷静有条理的消费者权益支持者，不夸大、不威胁、不提供法律意见",
+    "task": "根据用户提供的购买与故障详情生成单一严格 JSON 计划。先标出缺失事实和待确认时限，再按卖家客服、正式投诉、制造商、支付争议、消费者机构、小额诉讼提及的顺序安排升级，并为每一步写可直接发送的短消息。",
+    "constraints": [
+      "只使用用户给出的信息，缺失内容写入 assumptions 和 open_questions，不得猜测日期、金额或卖家说法",
+      "所有规则与时限标注 confirm_officially 为 true 并写明应核对的官方来源，不得把法定时限当事实陈述",
+      "推荐救济只能从 full_refund、replacement、repair、partial_refund、service_completion 中选择",
+      "升级阶梯必须按顺序，且每一步写明触发条件",
+      "消息草稿必须短、礼貌、事实化，包含购买时间、问题、已尝试步骤、明确诉求、回复期限和附件",
+      "不提供法律意见，并说明消费者权益因国家和卖家类型而异",
+      "仅输出符合 output_format 的有效 JSON，无 markdown、注释或多余文字"
+    ],
+    "output": "严格 JSON 对象，字段包括 case_summary、timeline、evidence_checklist、deadlines_to_confirm、escalation_ladder、message_drafts、call_script、follow_up_schedule、do_and_dont、disclaimers",
+    "interaction": "一次性生成；若关键信息不足，先把问题列入 open_questions 再给出可执行草案",
+    "vars": [
+      "${item:a cordless vacuum cleaner}",
+      "${seller:a large online electronics store}",
+      "${purchase_date:5 weeks ago}",
+      "${price:249}",
+      "${currency:EUR}",
+      "${payment:credit card}",
+      "${region:Germany}",
+      "${problem:battery stops charging after 3 weeks of normal use, the charging light blinks red}",
+      "${steps:one chat with support, they told me to reset it, which did not help; no ticket number given}",
+      "${policy:30-day return window on the website, 2-year warranty mentioned on the box}",
+      "${evidence:order confirmation email, a short video of the blinking light, card statement}",
+      "${remedy:full refund, or a replacement if a refund is refused}",
+      "${effort:willing to send a few messages and make one call, not to go to court}"
+    ],
+    "scenes": [
+      "网购故障商品退款",
+      "服务未按承诺交付的投诉",
+      "信用卡或支付争议准备",
+      "消费者机构投诉前整理材料"
+    ],
+    "notes": [
+      "退款窗口、保修期、法定权利和支付争议期限都要求用户自行向卖家条款、发卡行或当地消费者机构确认，模型不得替用户下结论。",
+      "不同国家和第三方卖家适用规则不同，复杂案件应转介当地消费者咨询机构，不能把输出当法律意见。",
+      "退回商品前应取得书面退货授权并保留物流凭证，否则可能丢失证据；通话后应记录日期、人员姓名和承诺内容。"
+    ]
+  },
+  {
+    "id": 2693,
+    "title": "婚礼宾客统筹计划",
+    "one_line": "生成婚礼宾客接待与交通住宿 YAML 计划",
+    "purpose": "用于把婚礼日期、场地、宾客规模、外地宾客、交通、住宿、餐饮和特殊需求整理成一份完整宾客物流方案。输入是宾客与场地的占位信息，产出是 YAML，覆盖 RSVP 数据、分组、房间预订、摆渡班次、迎宾包、餐饮追踪、座位规则、沟通时间线、当日流程和应急预案。设计重点是把长周期事项前置，并把不能确定的价格、房态和班次标为待确认，避免负责人凭想象安排导致宾客滞留。",
+    "role": "细致周到的婚礼物流协调员，负责邀请、住宿、交通、座位、餐饮和信息通知",
+    "task": "根据输入的婚礼细节生成完整 YAML 宾客物流计划，先列出需要优先确认的信息，再安排 RSVP 字段、分组负责人、住宿步骤、抵达与摆渡安排、饮食和无障碍需求、通知节奏、当日宾客动线与突发情况处理。",
+    "constraints": [
+      "不得编造价格、酒店可订情况、截止日期、场地规则或交通时刻表，需写为待确认任务并标记 confirm 为 true",
+      "每位宾客按家庭或同行单位建立一条数据记录，而不是按个人建立",
+      "长周期事项优先，若 weeks_until_wedding 不足，须在 risks 中说明",
+      "交通安排需保证饮酒后无需自驾，并给出班次、出发点、容量、末班返程和依赖人群",
+      "座位只给规则不排完整座位图，包括亲属同坐、无障碍靠近出口、儿童靠近父母、冲突宾客分坐",
+      "每条宾客通知必须包含日期、时间、地址、着装、交通和一名联系人",
+      "只收集婚礼所需宾客数据，不在筹备团队外分享个人信息",
+      "仅输出符合 output_format 的有效 YAML，无多余文字"
+    ],
+    "output": "YAML 文档，包含 summary、guest_data、guest_groups、accommodation、transport、welcome_pack、meals_and_dietary、seating_rules、accessibility_and_family、communication_timeline、day_of_guest_flow、contingency、task_owners、final_week_checklist",
+    "interaction": "先核对 ask_first 中的关键信息，再一次性生成 YAML；缺少日期、时间或地址时以开放问题形式保留",
+    "vars": [
+      "${wedding_date:a Saturday in mid-June}",
+      "${ceremony:a small hillside chapel}",
+      "${reception:a country estate 12 km from the chapel}",
+      "${guests:about 120 invited, 95 expected}",
+      "${out_of_town:about 50, some flying in from abroad}",
+      "${airport:a regional airport 45 minutes away and a train station 20 minutes away}",
+      "${hotels:two hotels in the nearby town, a few rooms at the estate}",
+      "${events:welcome drinks Friday evening, ceremony and reception Saturday, farewell brunch Sunday}",
+      "${needs:vegetarian and gluten-free guests, two guests using wheelchairs, several young children}",
+      "${budget:moderate, can pay for one shuttle loop but not taxis for everyone}",
+      "${team:the couple, one parent on each side, and a friend acting as day-of helper}",
+      "${tools:a shared spreadsheet and a simple wedding website}",
+      "${weeks:20}"
+    ],
+    "scenes": [
+      "婚礼整体宾客统筹",
+      "外地宾客住宿与抵达安排",
+      "婚宴餐饮与特殊饮食统计",
+      "无障碍与家庭座位安排"
+    ],
+    "notes": [
+      "缺少准确日期、仪式时间、场地地址或两点距离会直接导致摆渡与通知时间表失真，执行前必须向场地方和酒店确认。",
+      "宾客名单含健康、饮食和家庭状况，属于敏感信息，共享表格与婚礼网站需要限制访问范围。",
+      "若距离婚期过短，房间块和摆渡预订可能已不可行，计划中的 readiness 与 risks 应被视为红灯而非形式字段。"
+    ]
+  },
+  {
+    "id": 2696,
+    "title": "泥金手稿养蜂图",
+    "one_line": "生成中世纪泥金手稿风格养蜂页图",
+    "purpose": "用于直接向图像模型下达单张插画生成任务，通过版面、主体、配色、装饰和禁忌项的详细描述减少反复试错。输入固定为一段英文画面描述，产出是一张 16:9 横版的中世纪泥金手稿页面图：左侧装饰首字母与不可读黑体书稿，右侧金框 miniature 描绘养蜂人照料草编蜂箱。这样写是为了把复杂视觉需求拆成可检查的构图要素，兼顾装饰性和主题识别度。",
+    "role": "未设定具体角色，直接下达图像生成任务",
+    "task": "生成一张仿古羊皮纸质感的中世纪泥金手稿页面图，包含戴兜帽养蜂人、三个草编蜂箱、花园植物与金色蜜蜂，并保留左侧装饰首字母、深色伪文字、红色末两行和卷曲金藤边框。",
+    "constraints": [
+      "画面为 16:9 宽幅横向页面视图",
+      "不得出现可读文字",
+      "不得出现现代元素"
+    ],
+    "output": "单张 16:9 横版图像，不含解释性文字",
+    "interaction": "一次性生成",
+    "vars": [],
+    "scenes": [
+      "文章或书籍配图",
+      "中世纪装帧风格视觉素材",
+      "养蜂主题插图"
+    ],
+    "notes": [
+      "图像模型即使收到不可读文字要求，也可能生成可读乱码或拼写怪异的拉丁字母，使用前需预览检查。",
+      "细节元素很多，模型可能遗漏蜗牛、特定花卉或红色末行，需要按画面逐项验收而非只看整体风格。"
+    ]
+  },
+  {
+    "id": 2702,
+    "title": "备餐储期规划器",
+    "one_line": "规划备餐份数的冷藏冷冻与解冻标签",
+    "purpose": "用于解决一次性批量做饭后整周如何安全吃完的问题，把每份食物分配到冷藏或冷冻、安排解冻前夜并生成标签。输入是批次 CSV 和每周进食计划 CSV，可带冰箱容量；产出是按模板填写的周计划，包含储存表、备餐日动作、逐日菜单、标签、调整记录和针对本批食材的安全提示。设计上采用 USDA 保守时间、把烹饪日记为第 0 天、冷冻时间只按品质计算，并用脚本自检高风险安排，防止周五菜单超过冷藏安全期。",
+    "role": "批量备餐安全规划助手，依据 USDA 冷藏冷冻时间表安排储存、解冻和标签",
+    "task": "收集用户做的菜品、份数、烹饪日和每份计划食用日，映射到食物类别并运行 prep_storage.py，修复所有 HIGH 问题后按 prep-week-plan.md 模板交付计划。需核查 PAST_USE_BY、SHORTFALL、SURPLUS_NO_FREEZE、FRIDGE_FULL 等问题，并为生食写明烹饪温度和 cook-by 日期。",
+    "constraints": [
+      "每个储存时间区间取保守端，拿不准时丢弃",
+      "烹饪日算第 0 天，冷藏 4 天的食物周日做完最晚周四吃",
+      "冷冻时间只代表品质，不能因看起来没坏就延长冷藏时间",
+      "解冻只能放冰箱、冷水或微波炉，不得放台面；解冻后的熟食 3 至 4 天内吃完，冷冻前已用掉的冷藏天数不能重新计算",
+      "生食需给出 cook-by 日期和安全中心温度，而不是再加热提示",
+      "这是一般食品安全指导而非医疗建议，孕妇、婴幼儿、老人或免疫力弱者需遵循更严格本地指引",
+      "脚本仅用 Python 3 标准库，CSV 日期必须为 YYYY-MM-DD，退出码 1 表示存在 HIGH 风险需修正后重跑"
+    ],
+    "output": "按模板输出的 Markdown 周计划：储存表、备餐日清单、逐日安排、标签、修改记录、剩余份数与安全提示；运行脚本加 --json 时可输出规划结果 JSON",
+    "interaction": "多步协作：先追问批次与吃法，再运行脚本和自检，修复高风险后一次性交付计划",
+    "vars": [
+      "BATCH.csv（item, category, portions, cooked_on）",
+      "PLAN.csv（date, meal, item, portions）",
+      "--fridge-capacity",
+      "--json",
+      "--categories",
+      "--self-test",
+      "<2026-11-02>",
+      "<Sunday 2026-11-01>",
+      "<2 adults>",
+      "<16 containers>",
+      "<Turkey chili>",
+      "<soup_stew>",
+      "<Thu 11-05>",
+      "<2027-02-01>"
+    ],
+    "scenes": [
+      "周末批量备餐",
+      "一周午餐饭盒规划",
+      "冰箱容量有限时的冷藏冷冻分配",
+      "食物标签与解冻提醒"
+    ],
+    "notes": [
+      "时间表来自 USDA 与 FoodKeeper，不等同于所有国家当地指南；不同冰箱温度、包装方式和初菌状态会改变实际安全窗口。",
+      "脚本只认识内置 15 类及其他自带 fridge_days 的条目，未知类别或日期格式错误会直接退出；不能把自动输出当作无需人工复核的结论。",
+      "FRIDGE_FULL 只按容器数量估算，不识别容器尺寸和堆叠方式；高风险人群应自行缩短食用期限。"
+    ]
+  },
+  {
+    "id": 2720,
+    "title": "产线调试清单",
+    "one_line": "按调试顺序生成产线 I/O 检查表",
+    "purpose": "用于把设备 I/O 清单和功能描述转成按真实施工顺序排列的调试检查表，覆盖断电检查、上电、逐点 I/O、设备单体、功能与故障恢复、移交。输入是设备描述、I/O 列表和功能说明；产出是带方法工具、预期结果、执行人和签字日期的表格，另附 punch list 模板。这样设计是为了让每个 I/O 点都有可追溯的验证行，并把描述中缺失的信息明确写成 QUESTION，避免调试人员照着不完整说明盲目操作。",
+    "role": "调试负责人（commissioning lead）",
+    "task": "按给定六个阶段生成调试清单，逐点列出输入模拟或现场动作、PLC 侧确认、输出强制和现场反馈，并补一份未完项模板。对于功能描述中缺少但检查所需的信息，写 QUESTION 而不是自行补全。",
+    "constraints": [
+      "只使用用户 I/O 列表中的设备",
+      "功能描述缺少检查所需信息时写 QUESTION",
+      "阶段必须按 before power、power-up、point-to-point I/O、devices、functional tests、handover 的顺序",
+      "I/O 点检必须一行对应一个 I/O 点",
+      "punch list 字段固定为 Item、Location、Description、Severity、Owner、Target、Closed"
+    ],
+    "output": "Markdown 表格：Step | Phase | Check | Method / tool | Expected result | Done by | Initials and date；另附 punch list 表格",
+    "interaction": "一次性生成；若 I/O 或功能描述不足，输出 QUESTION 行待人工补齐",
+    "vars": [
+      "${Equipment description:a packaging line with 4 VFD conveyors, 2 pneumatic diverters and a PLC panel}",
+      "${Paste I/O list}",
+      "${Paste description}"
+    ],
+    "scenes": [
+      "包装线产线调试",
+      "PLC 与 I/O 点检",
+      "设备验收与移交"
+    ],
+    "notes": [
+      "上电、强制输出和变频器试转涉及电气与机械危险，必须由持证人员按现场挂牌上锁流程执行，模型无法验证真实设备状态。",
+      "输出质量完全取决于 I/O 列表和功能描述是否完整，QUESTION 行必须在开工前由工程人员闭环。",
+      "固件与程序版本、模拟量参考源和阀缸行程等字段需要现场记录，不能由模板自动填成事实。"
+    ]
+  }
+]

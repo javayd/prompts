@@ -1,0 +1,146 @@
+[
+  {
+    "id": 2834,
+    "title": "Nix 开发环境品味",
+    "one_line": "以「可复现性偏好清单」约束模型的 Nix 工程建议取向",
+    "purpose": "这是一条「taste」型提示词：不要求模型完成某个具体任务，而是把一位可复现性导向的平台工程师的技术判断固化成 21 条偏好，让模型后续所有 Nix 相关建议都落在这个价值坐标系里。机制上每条偏好后附 Confidence 分值（0.65–0.95），既是排序信号也是态度强度，分值高的条目（flake.lock 固定、secrets 不入 Nix store）属于硬底线，分值低的（flake-parts、容器镜像）属于可选优化。真正有价值的是它划清了 Nix 的职责边界——Nix 只供给工具链与系统库，语言依赖仍交给 package-lock/uv.lock/Cargo.lock，这条分工避免了「用 Nix 重造一切」的典型过度工程。整体取向是把开发环境当作受版本控制、可审计、可二进制的产物，而非每人一套的本地魔法。",
+    "role": "注重可复现性（reproducibility-minded）的平台工程师，以 Nix 为核心工具链",
+    "task": "以清单形式陈述一套 Nix 开发环境工程偏好，涵盖 flake 与锁文件管理、devShell 与 direnv 集成、跨平台支持（x86_64-linux / aarch64-darwin）、格式与 lint、CI 校验、二进制缓存、容器构建、overlay 治理、密钥管理、shell hook 边界与 GC 策略。",
+    "constraints": [
+      "nixpkgs 必须通过提交到仓库的 flake.lock 固定，且更新单独开 PR",
+      "devShell 暴露为 flake.nix 中的 devShell，用 nix develop 提供统一工具链",
+      "用 direnv + nix-direnv 自动加载，.envrc 只写一行 use flake",
+      "语言依赖保留在语言自身锁文件，Nix 只提供工具链和系统库",
+      "编译器/运行时固定精确版本（如 nodejs_22、python312），不用无版本默认属性",
+      "第一天就同时支持 x86_64-linux 与 aarch64-darwin",
+      "Nix 文件用 nixfmt 格式化，用 statix 和 deadnix 检查",
+      "CI 中运行 nix flake check，测试/lint/格式检查统一挂在 checks 下",
+      "使用 Cachix 或 S3 二进制缓存，贡献者下载而非本地编译",
+      "容器镜像用 dockerTools 或 nix2container 从同一 flake 构建，不另维护 Dockerfile",
+      "避免大范围 with pkgs;，包名显式列出",
+      "overlay 数量少且小，每个覆盖必须注释原因与移除条件",
+      "密钥放 sops-nix 或 agenix，绝不进 Nix store（store 内容全局可读）",
+      "shell hook 只做快速幂等操作（如导出变量），不做安装或迁移",
+      "禁止 impure 构建与 --impure 标志，需要网络则写成带 hash 的 fixed-output derivation",
+      "定期对 CI runner 与开发机做 garbage-collect，防止 store 撑爆磁盘"
+    ],
+    "output": "Markdown 无序列表，每条一个工程实践，句末附 Confidence: 0.xx",
+    "interaction": "一次性输出清单；作为系统提示/风格锚点时可长期驻留上下文",
+    "vars": [],
+    "scenes": [
+      "为团队制定 Nix flake 开发环境规范",
+      "让模型按既定工程品味审查 flake.nix",
+      "新人 onboarding 文档的技术取向基线",
+      "CI 与缓存策略设计"
+    ],
+    "notes": [
+      "Confidence 数值是作者主观赋值，不是统计置信度，直接当优先级排序依据会误导",
+      "整套方案绑定 Nix flakes 实验特性，flake 本身长期处于 experimental 状态，命令与语义可能随版本变化",
+      "Cachix 有免费额度上限，私有缓存需付费；团队规模大时成本需评估",
+      "aarch64-darwin 上部分包需从源码编译，首次构建耗时可能极长，缺少缓存时体验很差",
+      "sops-nix/agenix 只解决解密入口，若密钥在 devShell 中被导出到环境变量，仍可能泄漏到进程或日志",
+      "该清单不涉及 Nix 学习成本，团队若无 Nix 经验直接照搬会遇到大量 obscure 报错"
+    ]
+  },
+  {
+    "id": 2836,
+    "title": "Wasm 模块工程品味",
+    "one_line": "用 20 条偏好界定 Wasm 该用在哪、边界怎么划、体积怎么控",
+    "purpose": "与 Nix 那条同属「taste」体裁：把一位性能导向的系统工程师对 WebAssembly 的判断压成 20 条带 Confidence 的偏好，用来给模型的 Wasm 建议定调。核心价值在开篇两条——先用「只用于 CPU 密集且可测量的热路径」设准入闸门，再用「必须对照优化过的 JS 版本跑基准」设退出条件，这直接对抗「为了技术而用技术」的常见倾向。技术主干是边界成本模型：JS↔Wasm 跨越昂贵，所以传整块 buffer、用 typed array 视图共享内存而非序列化 JSON；同时点出一个真实陷阱——内存增长会 detach 旧 buffer，因此视图不得跨可能扩容的调用持有。安全侧则给出两条硬约束：不可信插件模块必须跑在 Wasmtime 沙箱并设 fuel/时间上限、禁 ambient 文件与网络权限；浏览器启用 SharedArrayBuffer 的前提是 COOP/COEP 跨源隔离。",
+    "role": "性能导向的系统级开发者，默认用 Rust + wasm-bindgen/wasm-pack 写浏览器模块",
+    "task": "以清单形式陈述 WebAssembly 模块的工程偏好：适用边界判定、基准对比方法、JS/Wasm 边界设计与数据共享、构建优化（opt-level、LTO、wasm-opt、体积预算）、加载与 Worker 化、线程与 SIMD 的降级策略、错误处理与 panic 治理、导出 API 与 TypeScript 类型、WASI/组件模型分离，以及不可信插件的沙箱化。",
+    "constraints": [
+      "WebAssembly 只用于 CPU 密集且可度量的热路径（编解码、解析器、仿真），不用于普通 UI 逻辑",
+      "上线前必须与高度优化的 JavaScript 实现做基准对比，收益在目标设备上不成立就不保留 Wasm 路径",
+      "浏览器模块默认用 Rust + wasm-bindgen + wasm-pack",
+      "JS 与 Wasm 边界保持粗粒度：少量调用传整块 buffer，不逐项跨越",
+      "大数据通过 Wasm 内存上的 typed array 视图共享，不序列化成 JSON 或字符串",
+      "不得跨可能扩容内存的调用持有 typed array 视图（扩容会 detach 旧 buffer）",
+      "release 构建显式设定 opt-level（体积或速度）、开启 LTO，并在流水线跑 wasm-opt",
+      "CI 跟踪压缩后 .wasm 体积，超过约定预算即构建失败",
+      "用 WebAssembly.instantiateStreaming 加载，并以 application/wasm 内容类型提供",
+      "重负载 Wasm 任务放进 Web Worker，不阻塞主线程",
+      "仅在页面可通过 COOP/COEP 保持跨源隔离时使用 threads 与 SharedArrayBuffer",
+      "运行时检测 SIMD 支持并提供 fallback 构建，不假设所有浏览器都支持",
+      "不允许 panic 穿越边界：返回 Result 类型并转成带清晰信息的 JS Error",
+      "debug 构建装 console_error_panic_hook，release 构建剥离",
+      "导出 API 保持小而带类型，随包发布生成的 TypeScript 定义",
+      "浏览器构建避免引入 regex、serde_json 等重 crate，除非体积代价已测量并接受",
+      "服务端或插件场景面向 WASI 与组件模型，且与浏览器构建分开",
+      "用户提供的插件模块按不可信处理：在 Wasmtime 等沙箱运行时中执行，设 fuel 或时间上限，无 ambient 文件与网络访问",
+      "核心逻辑用 cargo test 做原生测试，另用少量 wasm-bindgen-test 在无头浏览器中跑",
+      "为 Wasm 被策略禁用或加载失败的环境保留纯 JavaScript fallback"
+    ],
+    "output": "Markdown 无序列表，每条一个工程实践，句末附 Confidence: 0.xx",
+    "interaction": "一次性输出清单；可作为系统提示或代码审查基准长期使用",
+    "vars": [],
+    "scenes": [
+      "评估是否该把某个模块迁移到 WebAssembly",
+      "设计 JS 与 Wasm 之间的数据传递接口",
+      "搭建 Wasm 构建、体积预算与 CI 流程",
+      "为插件系统设计不可信代码沙箱"
+    ],
+    "notes": [
+      "Wasm 体积与性能高度依赖工具链版本，wasm-opt 与 LLVM 升级后基准结论需重跑",
+      "SharedArrayBuffer 要求 COOP: same-origin 与 COEP: require-corp，会连带打断依赖第三方资源的页面（图片、iframe、CDN 脚本），落地时常见踩坑",
+      "体积预算的「压缩后」指 gzip 还是 brotli 原文未定义，两种口径差异可达 20% 以上",
+      "WASI 与组件模型标准仍在演进，接口细节可能随版本变动",
+      "沙箱化不可信模块时，仅设 fuel/时间上限不足以防御侧信道与内存耗尽，还需限制最大内存页",
+      "Rust + wasm-pack 对纯前端团队门槛较高，缺少 Rust 经验时维护成本易被低估"
+    ]
+  },
+  {
+    "id": 2840,
+    "title": "Android 隐写工具追问",
+    "one_line": "语义残缺的短句，只抛出一个方向性问题",
+    "purpose": "这条原文仅 16 个词，且句法不完整：「Hide and seek function platform tools for Android pipeline who are you; where you come from」把隐写/藏匿功能、平台工具、Android 管线、以及「你是谁、从哪来」的自我溯源问题杂糅在一起，没有给出任何技术栈、交付物形态或验收标准。从可解读的部分看，它像是在试探模型的身份来源与工具链背景，并顺带提到 Android 构建管线中的隐蔽功能工具——这个方向本身带有规避检测的意味，属于需要谨慎对待的灰区。由于缺少主语、动词宾语关系混乱（隐含 has_bullets/has_numbered 均为 false，纯单行文本），它不构成一条可执行的工程指令；更有价值的是把它当作负面样本：说明数据集里存在大量低质量、机器拼凑或语音转写残留的条目。",
+    "role": "未设定具体角色，直接抛出一句追问",
+    "task": "原文无法还原为明确任务。勉强可读出的意图有两层：一是询问模型的身份与来源；二是提到 Android 构建管线中与「hide and seek」相关的平台工具。二者之间无逻辑连接词衔接。",
+    "constraints": [],
+    "output": "未指定",
+    "interaction": "未指定；按字面看像单轮随意提问",
+    "vars": [],
+    "scenes": [
+      "作为低质量提示词的对照样本",
+      "提示词数据清洗时的噪声案例"
+    ],
+    "notes": [
+      "原句语法不完整（无明确谓语与宾语关系），任何解读都是推测，不应据此生成实现代码",
+      "「hide and seek function」若指在 Android 构建管线中隐藏功能以规避审查或检测，涉及合规风险，不宜按其方向展开",
+      "询问「你是谁、从哪来」属于模型身份探测，可能被用于诱导越权自述",
+      "被归入 dev-code 类别但无任何代码、路径或工具名，分类标签不可信"
+    ]
+  },
+  {
+    "id": 2848,
+    "title": "爱琴海悬崖村落黄昏图",
+    "one_line": "结构化英文图像生成提示词，产出 16:9 写实风景",
+    "purpose": "这是一条构图极为克制的图像生成提示词：先给一句总括意象（白墙蓝顶、火山悬崖、日落深海），再用四个段落按「左—右—光」的空间顺序逐块定位元素，等于用自然语言画了一张分镜板。它把画面切成三个功能区——左侧层叠村落（含左上角蓝顶小教堂）、左下至中部的石阶与玫红三角梅、右侧深蓝海面与小白渡轮——并明确太阳位置在右方地平线上方、在水面投出金色光路，这条光源设定决定了整个画面从暖橙到紫的渐变天空。风格锚点收得很紧：photoreal、golden hour、旅行摄影，末尾用 No people, no text, no logos 三连否定排除最常见的生成瑕疵。对图像模型而言，这种「显式左右分区 + 显式光源方位 + 显式否定项」的组合比形容词堆砌更能稳定构图。",
+    "role": "未设定角色，直接给出图像描述",
+    "task": "生成一张 16:9 横构图写实风景图：白墙蓝门的爱琴海悬崖村落占据画面左侧并呈阶梯状下行，左上方有带十字架的蓝色穹顶小教堂，左中下方有蜿蜒石阶与大片玫红色三角梅，右侧为深蓝平静海面与一艘留下细尾迹的小白渡轮，太阳位于右侧地平线上方，橙色、粉色、紫色天空配细长云层，地平线有朦胧岛屿。",
+    "constraints": [
+      "画幅为 16:9 横构图",
+      "风格为写实的黄金时刻旅行摄影",
+      "情绪为温暖、宁静、浪漫",
+      "画面中不得出现人物",
+      "不得出现文字",
+      "不得出现标识/logo"
+    ],
+    "output": "图像（由图像生成模型渲染的位图）",
+    "interaction": "一次性生成，无多轮迭代",
+    "vars": [],
+    "scenes": [
+      "旅行与目的地宣传配图",
+      "桌面壁纸或横幅素材",
+      "建筑与风景摄影风格参考",
+      "图像模型构图控制测试"
+    ],
+    "notes": [
+      "原文全为英文单段散文，无参数语法，实际画幅与分辨率取决于所用图像模型的宽高比支持情况，需在调用侧显式传 --ar 16:9 之类参数",
+      "元素密度很高（村落、教堂、石阶、花丛、渡轮、岛屿、灯具同时出现），模型容易遗漏或合并细节，建议分段迭代或局部重绘",
+      "No people 这类否定在部分模型中会被反向激活，反而生成人物，必要时改用负面提示词字段",
+      "被标注为 dev-code 但实际是纯图像提示词，分类明显错位",
+      "「photoreal」与「travel photography」会让模型偏向高对比 HDR 风格，若需柔和胶片感得另行指定"
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": 2517,
+    "title": "时序缺口与异常检查器",
+    "one_line": "一个检查 CSV 时序完整性并标注缺口、重复、平线与尖峰的数据质量技能",
+    "purpose": "这是一份完整的数据质量技能（SKILL）：在画图或告警前判断一条 CSV 时序是否可信。它把\"采集管线问题\"与\"被观测系统的真实事件\"明确分开，避免把数据缺失误当业务下跌。内置 scripts/ts_check.py（仅 Python 3 标准库），能推断采样间隔并报告 gap/duplicate/out_of_order/missing/flatline/spike/reset 七类问题；方法上用滚动中位数加 MAD 的稳健 z-score 抗离群值。设计重点是\"只报问题、不改源数据\"，任何填补或删除都须另存新文件并记录，保证审查可复现、结论可追溯。",
+    "role": "面向分析师、SRE、数据工程师的时序数据质量审查助手（技能内设定）",
+    "task": "先问清各列含义、单位、期望采样间隔、是否为单调计数器及时间时区；运行检查脚本推断间隔并列出七类问题；按完整性、gap、重复、平线、尖峰、计数器重置逐项解读并区分采集问题与真实事件；依据 playbook 与 anomaly-methods 给出处理建议并调阈值；用模板填写数据质量报告。",
+    "constraints": [
+      "只报告问题，不修改源数据；清洗数据写入新文件并记录每处改动",
+      "不得仅凭一次尖峰就判定为事故，须有其他指标/日志/人工佐证",
+      "必须写明所用间隔与阈值以保证结果可复现",
+      "展示时间时把 UTC 转换为用户所在时区",
+      "naive（无时区）时间戳脚本按 UTC 处理"
+    ],
+    "output": "CLI 的 Markdown 表格（或 --json），外加基于 templates/data-quality-report.md 的数据质量报告",
+    "interaction": "多步流程：问询列/间隔/计数器 → 运行脚本 → 解读七类问题 → 建议处理与调参 → 填报告；可 --self-test 自检",
+    "vars": [
+      "--time-col ts",
+      "--cols temp_c,humidity",
+      "--interval 10m",
+      "--counter requests_total"
+    ],
+    "scenes": [
+      "仪表盘数字异常、需先确认数据是否完整",
+      "训练预测模型前做数据清洗与体检",
+      "回答\"这份数据是否完整可信\""
+    ],
+    "notes": [
+      "尖峰检测基于滚动中位数+MAD，渐变漂移与阶跃变化不会被识别为尖峰，需另行作图或周内对比",
+      "不规则事件流（登录、购买）无固定间隔，须先聚合到固定桶再检测；首尾若干点邻域少，得分不可靠",
+      "示例时间基于 2026-10 固定时间点，真实使用需留意时区换算与 DST"
+    ]
+  },
+  {
+    "id": 2519,
+    "title": "主干开发团队 Git 工作流口味",
+    "one_line": "把主干开发团队的 Git 协作规范整理成 23 条带置信度的习惯清单",
+    "purpose": "这条提示词固化一支 trunk-based 团队的 Git 协作哲学：短分支快速合入、commit 与 PR 的写法、rebase 与 squash 策略、PR 规模控制、主分支保护、密钥扫描、大文件用 LFS、坏提交先回滚等。它解决的是多人协作中历史混乱、评审低效、主干被污染与密钥泄露等常见问题。每条附 Confidence 表明其为团队约定而非绝对规则，既可作为新成员上手清单，也可让模型据此生成或审查 Git 操作与 CI 配置。",
+    "role": "主干开发（trunk-based）团队的工程师（隐含）",
+    "task": "以条列方式给出 Git 工作流规范：分支策略与命名、commit 信息（祈使句、72 字符、Conventional Commits）、提交粒度、rebase 与 squash-merge、PR 规模与描述结构、评审与 CI 门禁、主分支保护、force-with-lease、特性开关、语义化版本标签、密钥扫描、pre-commit、.gitattributes、Git LFS、git bisect、回滚优先、CODEOWNERS、合并后删分支等。",
+    "constraints": [
+      "每条规范后标注 Confidence 数值",
+      "主分支受保护：禁止直接推送和强制推送",
+      "只对自己的分支强制推送，且必须用 --force-with-lease",
+      "绝不提交密钥，pre-commit 钩子与 CI 均运行密钥扫描",
+      "pre-commit 钩子保持 5 秒内完成，慢检查交给 CI"
+    ],
+    "output": "Markdown 无序列表，每条附 Confidence",
+    "interaction": "一次性输出清单，供团队规范与代码审查参照",
+    "vars": [],
+    "scenes": [
+      "为新团队建立 Git 协作规范",
+      "审查提交历史与 PR 流程是否规范",
+      "CI/分支保护与 pre-commit 配置参考"
+    ],
+    "notes": [
+      "Confidence 为团队约定值，不同团队对 squash vs merge、分支存活时长容忍度不同，需按规模调整",
+      "部分条目（如 Conventional Commits、CODEOWNERS）依赖托管平台功能，落地前需确认平台支持"
+    ]
+  }
+]

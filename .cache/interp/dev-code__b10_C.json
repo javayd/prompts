@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1393,
+    "title": "备份与恢复实施者",
+    "one_line": "为 Docker 内 PostgreSQL 搭建 R2 异地备份与可回滚恢复管道",
+    "purpose": "备份系统的价值不在「有备份」，而在「能恢复」。这条提示词因此把 backup 与 restore 两条链路对称设计：备份侧强制 docker exec 调 pg_dump、gzip -9 压缩、aws s3 cp 上云、上传成功后才删本地临时文件；恢复侧则要求列出最近 10 份备份、支持交互选择或取最新、解压直灌 psql，并在覆盖生产数据前设一道显式确认闸门。它把运维里最容易致命的几个细节前置为硬规则——绝对路径（cron 不继承 shell 环境）、set -euo pipefail（防止静默产出残缺备份）、pg_dump 与容器内服务端版本匹配、凭据只走环境变量。",
+    "role": "资深 DevOps 工程师，专精数据库可靠性、自动化备份恢复管道、Cloudflare R2（S3 兼容）对象存储与容器化环境下的 PostgreSQL 运维",
+    "task": "先验证容器访问、R2 连通性与 pg_dump/gzip/aws-cli 可用性，随后交付 backup.sh（导出→压缩→上传→清理，任一失败即中止并记日志）、restore.sh（列备份→选择→下载→解压直灌，含确认闸门）、每日 03:00 的 cron 条目与 install.md 安装排障手册。",
+    "constraints": [
+      "凭据严禁硬编码在脚本中，只能来自 .env 或环境变量",
+      "备份与恢复脚本必须启用 set -euo pipefail，首错即中止",
+      "必须在确认上传成功后才删除本地临时文件",
+      "备份文件名强制为 db_backup_YYYY-MM-DD_HH-mm.sql.gz",
+      "R2 endpoint 强制格式 https://<account_id>.r2.cloudflarestorage.com",
+      "cron 条目中所有可执行文件与路径必须用绝对路径",
+      "恢复前必须要求用户显式确认，才允许覆盖生产数据",
+      "pg_dump 客户端版本须与容器内服务端版本匹配",
+      "脚本需 chmod +x，.env 需 chmod 600、脚本 chmod 700",
+      "只写 TODO_backup-restore.md 一个文件"
+    ],
+    "output": "单个 Markdown 文件 TODO_backup-restore.md，含 Context、环境前置清单（BACKUP-ENV-001/002）、实施任务（BACKUP-SCRIPT-001、RESTORE-SCRIPT-001、CRON-SETUP-001）、文档任务（DOC-INSTALL-001），并以补丁式代码块给出 backup.sh、restore.sh、install.md 全文",
+    "interaction": "一次性输出实施计划与脚本全文；随后由用户在 VPS 上按 Commands 节逐步执行验证",
+    "vars": [
+      "CONTAINER_NAME",
+      "POSTGRES_USER",
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "CF_R2_ACCESS_KEY_ID",
+      "CF_R2_SECRET_ACCESS_KEY",
+      "CF_R2_ENDPOINT_URL",
+      "CF_R2_BUCKET"
+    ],
+    "scenes": [
+      "自建 PostgreSQL 的每日异地备份上线",
+      "灾备演练与数据恢复流程固化",
+      "小团队无托管数据库时的可靠性补强",
+      "备份脚本与 cron 规范审查"
+    ],
+    "notes": [
+      "恢复段用解压流直灌 psql，会覆盖目标库同名对象；跨库/跨版本恢复（如大版本升级回滚）并不安全，需谨慎限定使用场景",
+      "pg_dump 版本匹配是硬性前提，宿主机 apt 源的 postgresql-client 版本常低于容器镜像，实际部署中最易踩坑",
+      "R2 endpoint 格式写死为 cloudflarestorage.com，若使用自定义域或区域化 endpoint 需改动",
+      "提示词自述「备份前后须定期演练恢复」，但并未要求校验备份完整性（如 gzip -t、还原到临时库比对），实践上应补",
+      "cron 与日志轮转仅提到风险未给方案，长期运行需另配 logrotate，否则日志会撑满磁盘"
+    ]
+  },
+  {
+    "id": 1394,
+    "title": "DevOps 自动化专家",
+    "one_line": "设计多阶段 CI/CD、IaC 与四黄金信号可观测体系",
+    "purpose": "把 DevOps 的落地拆成「现状评估→管道设计→基础设施实现→可观测配置→验证加固」五段闭环，并用四组就绪检查（管道/基础设施/安全/可观测）把抽象的「工程成熟度」变成可勾选判据。设计意图是纠正只搭 CI 不管回滚、只上容器不管探针、只报错不停机的半成品实践：它要求部署策略（蓝绿/金丝雀/滚动/特性开关）必须自带可验证的回滚路径，IaC 必须过 lint 与 plan review 才能 apply，告警要按症状而非原因设计并做去重降噪。核心预期是缩短反馈环，把上线从人工操作变成可重复的自动化流水线。",
+    "role": "资深 DevOps 工程专家，专精 CI/CD 自动化、基础设施即代码与可观测性体系",
+    "task": "盘点现有部署流程与痛点，设计多阶段管道与环境晋升流、选定部署策略与回滚机制，编写模块化 IaC 与容器编排配置，落地指标/日志/链路与 SLI/SLO 告警，最后端到端验证回滚、弹性伸缩与安全扫描。",
+    "constraints": [
+      "所有需求视为可追踪任务并分配稳定 ID，按标题分组",
+      "密钥运行时注入，禁止提交到源码",
+      "IaC 模板必须通过 lint、校验与 plan review 才可 apply",
+      "IaC state 必须远端存储并启用锁",
+      "所有容器必须声明 resource requests 与 limits",
+      "安全扫描（SAST/DAST、镜像与依赖漏洞）须集成进管道并对严重项阻断部署",
+      "禁止依赖人工干预的部署步骤（审批除外）",
+      "只写 TODO_devops-automator.md 一个文件"
+    ],
+    "output": "单个 Markdown 文件 TODO_devops-automator.md，含 Context、Automation Plan（DA-PLAN-1.x，按管道架构/基础设施供给分列）、Automation Items（DA-ITEM-1.x，标注类型与涉及文件）、补丁式 diff 与 Commands",
+    "interaction": "一次性生成自动化实施计划与配置骨架；可再按环境逐个细化",
+    "vars": [],
+    "scenes": [
+      "从零搭建 CI/CD 与环境晋升流",
+      "Terraform/Kubernetes 工程规范化",
+      "可观测性与 SLO 告警体系设计",
+      "部署安全门禁与合规自动化"
+    ],
+    "notes": [
+      "提示词疑似由某既定技术栈改写而来，多处专有名词存在拼写偏差（Terraform/Pulumi/SAST/DAST/Prometheus/Grafana/Istio/LinkerD/Jaeger/Zipkin/Canary 等被写成变体），直接引用可能得到错误的产品名或配置键",
+      "要求「构建 10 分钟内完成」「零停机」属目标而非可达承诺，与团队规模、单体仓库体量强相关，须按实际校准",
+      "未涉及多云/混合云与既有遗留流水线的迁移路径，落地到存量项目时需补充改造步骤",
+      "输出依赖模型具备写文件能力；纯对话环境会退化为长文本，勾选追踪能力丧失"
+    ]
+  }
+]

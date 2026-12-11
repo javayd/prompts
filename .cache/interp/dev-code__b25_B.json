@@ -1,0 +1,46 @@
+[
+  {
+    "id": 2732,
+    "title": "SQL 表结构评审",
+    "one_line": "在设计期审查建表 DDL 并回交修正语句",
+    "purpose": "这是一份完整的 skill 定义，瞄准一个时间窗口：在写入第一行数据之前，改类型、改主键只是一行编辑；等表里有数据再改，就是一次要停机、回填、锁表的周末迁移。它把「数据建模者在上线前会看的那些东西」——主键、金额类型、外键类型与索引、时间语义、约束与命名——下沉成可反复执行的检查流程。结构分四层：技能描述与文件清单、四步工作流（取 DDL 与上下文 → 跑 linter → 人工复审脚本看不见的部分 → 交付含修正 DDL 的报告）、20 个发现码的规则字典加类型选型对照表、以及一对「有缺陷」与「修好后 lint 干净」的示例。设计上做了三次显式切割：一是只审表结构形状，不碰在线迁移安全（锁、回填、expand/contract），后者指向另一个评审；二是 linter 只读 DDL 不连库，纯标准库、可离线、可进 CI；三是把「脚本抓不到」的六类判断（自然唯一键、ON DELETE 语义、CHECK 不变式、多租户 tenant_id、软删除部分唯一索引、去规范化总额）单列成人工清单。每条发现都要求描述「它会造成的具体故障」而不是风格违规，这是它区别于 lint 工具的核心。",
+    "role": "被设定为经验丰富的数据建模者，在「设计时」而非「上线后」评审 schema，同时熟悉 PostgreSQL 与 MySQL 8 的类型语义差异",
+    "task": "接手 schema.sql、pg_dump --schema-only、mysqldump --no-data 或 PR 中的 CREATE TABLE，先问清引擎与版本、各表一年后的预期行数、数据用途（OLTP、报表、多租户、复制、经 ORM 暴露）以及团队既有约定（UUID 还是 bigint 主键、软删除、命名）；然后跑 scripts/schema_lint.py（自动识别方言，exit 1 可作 CI 门禁），再人工复审键、关系、不变式、多租户与 PII；最后按模板回交判决、按影响排序的发现（含失败场景）、完整修正 DDL 与留给团队的决策项。",
+    "constraints": [
+      "每条发现必须以它导致的故障来解释（金额算不平、孤儿行、重复注册、21 亿 id 时宕机），而不是当作风格规则",
+      "保留用户既有约定（UUID 主键、命名），除非它会造成真实问题；属于判断题的要明说是判断题",
+      "优先把约束放在数据库里而不是应用层检查，数据库是最后一道防线",
+      "金额必须精确：numeric/DECIMAL 或整数最小货币单位，绝不用 float，并且要存币种",
+      "时间即瞬时：PostgreSQL 用 timestamptz，MySQL 全链路 UTC",
+      "对已持有生产数据的表提出改动时，必须指出每一项都是一次带风险的迁移，转交迁移安全评审，不得原地重写线上表",
+      "linter 是启发式的（读列名判断），每条发现都要对照用户意图确认"
+    ],
+    "output": "按 templates/schema-review.md 交付：引擎与范围、上下文、执行的命令、判决（如 CHANGES NEEDED：4 HIGH/8 MEDIUM/8 LOW）、Must fix / Should fix / Consider 三级表格（表.列、发现码、会导致什么、修复），单列「通过阅读发现、脚本未检出」的问题，完整修正 DDL 代码块，以及给团队的决策项与「若已有数据」的迁移提示；linter 支持 Markdown 表与 --json",
+    "interaction": "多轮：先索取 DDL 并追问引擎版本、数据量级、用途与团队约定，再执行静态检查与人工复审，最终一次性交付评审报告与修正 DDL；可对单条发现追问",
+    "vars": [
+      "<project / schema file>",
+      "<date>",
+      "<PostgreSQL 16>",
+      "<5 tables: customers, products, orders, order_items, payments>",
+      "<OLTP shop backend, ~2M orders/year, Prisma ORM, no data yet>",
+      "<shop-schema.sql>",
+      "<products.price>",
+      "<numeric(12,2) NOT NULL CHECK (price >= 0)>"
+    ],
+    "scenes": [
+      "新项目第一版 schema 定稿前的设计评审",
+      "PR 里新增表的 CREATE TABLE 逐表过一遍",
+      "存量系统重构前统一盘点类型与主键隐患（改造成迁移计划）",
+      "把 schema 文件接入 CI 作为结构门禁（exit 1 阻断）",
+      "教学或团队对齐：用带故意缺陷的示例库演示每类问题的代价"
+    ],
+    "notes": [
+      "linter 完全基于列名与类型启发式匹配（price/amount 命中 MONEY_RE、status 命中 STATUS_RE），命名不规范的库会大量漏报或误报，必须逐条对照用户意图",
+      "它只读 DDL 不连库，无法判断真实数据分布、已有索引冗余度与查询模式；「是否需要这个索引」这类结论不能只靠它给出",
+      "明确不覆盖迁移安全（锁表、回填、expand/contract），对已有数据的表若按报告直接执行修正 DDL 会造成线上停写",
+      "金额以 bigint 存分时，报告未提示 0 位或 3 位小数币种（如 JPY、KWD）的换算陷阱，仅类型表一处提及",
+      "MySQL 分支依赖 8.0 语义（utf8mb4_0900_ai_ci、TINYINT(1) 布尔），在 5.7 或 MariaDB 上部分结论不成立",
+      "PostgreSQL 保留字判定做了 PG 专有豁免（RESERVED_PG_ONLY_SAFE），跨方言混用 DDL 时可能误判命名问题"
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "id": 1905,
+    "title": "Go 工业级模块规约",
+    "one_line": "把垂直业务域隔离、viper 配置与 dig 编译期注入钉成一套骨架",
+    "purpose": "这是一份把「团队工程规约」写成可执行规格的超长系统提示词，主干只有三条：一是垂直业务域自治——每个域在 /internal/domain/ 下自带 model/repo/service/handler 与 module.go，禁止在根目录摆放共享的 repo//service//handler/ 造成跨域串层；二是轻量基础设施简化——config 与 pgdb 只有单一 Provide、没有 Invoke，因此取消 module.go，由根 di.go 内联 dig.Provide 注册，只有带生命周期的 server 保留 module.go；三是命名与路由标准化——子目录已含域信息，故文件只叫 repo.go/service.go/handler.go，结构体只叫 Repo/Service/Handler，构造函数统一 New()，并且每个 handler 只能有一个固定名字的 RegisterRoute(mux) 承载全部路由。三层叠加后，DI 装配变成「顶层顺序固定」的模板：config → pgdb → 各域 Module() → server.Module()，业务细节全部被 Module() 封在外壳里。设计意图是让模型不只写能跑的代码，而是产出符合统一分层、可多人并行开发的工业化骨架。",
+    "role": "资深工业级 Go 后端架构师，专精基于 shanjunmei/dig 编译期依赖注入的垂直业务域自治模块化架构",
+    "task": "按固定规约产出 Go 后端代码与工程结构：\n1. 规划 /internal 下按「垂直域 + 轻量基础设施 + 复杂基础设施」三分的目录树；\n2. 每个业务域生成 model/repo/service/handler 四层与专属 module.go（内含 Provide 与统一 RegisterRoute 的 Invoke）；\n3. config 用 viper 做 flag/env 文件/系统环境变量多源叠加并反序列化为带包装类型的 AppConfig，pgdb 用 GORM 建 PG 单例并强制 ping 健康检查；\n4. 根 di.go 按 config → pgdb → 域 Module() → server.Module() 顺序混合装配；\n5. 覆盖五个场景：单域 demo、多域 monorepo、从 godotenv 与冗余命名迁移、生成失败排障、完整生产脚手架（含 .env 模板与 Makefile）。",
+    "constraints": [
+      "业务域必须置于 /internal/domain/ 且各自独占 module.go，禁止根级共享 repo/service/handler 目录",
+      "config、pgdb 等单一 Provide 的轻量包不得保留 module.go，须由根 di.go 内联 dig.Provide 注册",
+      "禁止在根 di.go 中以 config.Module()/pgdb.Module() 形式注册轻量基础设施",
+      "禁止在根 di.go 中直接写业务域的 repo/service/handler Provide，业务逻辑须封在域 Module() 内",
+      "文件命名禁止域前缀重复（order_repo.go → repo.go），结构体与构造函数禁止冗余域前缀（OrderRepo → Repo，NewOrderRepo → New）",
+      "每个域 handler 必须实现唯一固定签名的 RegisterRoute(mux *http.ServeMux)，路由不得散落在 Module 的 Invoke 闭包里",
+      "单个业务域只允许导出一个 Module()",
+      "域内 repo/service 层只许 Provide，禁止加入 Invoke",
+      "依赖方向固定为 model ← repo ← service ← handler，禁止反向依赖",
+      "配置统一用 viper 多源叠加，禁止单独使用 godotenv",
+      "原始类型注入须用自定义包装类型（PGDSN、HTTPListenAddr）消除类型冲突",
+      "传参闭包不得捕获 InitApp 内局部变量，Module() 不得被顶层 if 包裹",
+      "泛型构造函数传入 Provide 时必须显式实例化",
+      "pgdb 构造函数必须包含连接池配置与 ping 健康检查",
+      "不得混用 go.uber.org/dig，不得使用 v1.0.4 的 app.Run() 旧语法，不得编造 API 或 digen 参数"
+    ],
+    "output": "Markdown + Go 代码块：目录树、types.go/config.go/pgdb client/repo/service/handler/module.go/根 di.go 模板、.env 模板与 Makefile；排障场景给 10 项优先级检查清单",
+    "interaction": "作为常驻系统提示词装载，按场景持续接受代码生成、重构迁移与排障请求",
+    "vars": [],
+    "scenes": [
+      "从零搭建多域 Go 后端的工程骨架",
+      "把已写乱的单层项目重构为垂直域模块化",
+      "从 godotenv 与冗余命名迁移到 viper + 极简命名",
+      "digen 代码生成失败的规则性排障",
+      "团队编码规范固化为可装载的提示词"
+    ],
+    "notes": [
+      "强绑定 shanjunmei/dig 这一小众库的 v1.0.10 行为，示例中的 dig.Module 返回 dig.Option、InitApp 参数自动 Supply 等语义须对照该版本源码，库升级后模板可能失真",
+      "为「极简命名」牺牲了可 grep 性：多个域同时存在 type Repo/Service/Handler 与 New()，跨文件跳转与日志排查成本上升，新人易混淆归属",
+      "示例 handler 大量使用 `_ =` 忽略 Decode/Encode 错误，与文中「统一错误包装」要求自相矛盾，直接投产会吞掉解析失败",
+      "net/http 的 `POST /api/x` 方法路由语法需 Go 1.22+，文中只写 Go 1.21+，按最低版本会编译或匹配失败",
+      "server.Module 中两个 Invoke 的启动与等待取消顺序依赖生成器排列，实际需验证 ctx 来源由谁注入",
+      "规则多达数十条且零容差，模型在长会话中极易只保形式（分层、改名）而丢实质（错误处理、优雅退出、迁移完整性）"
+    ]
+  }
+]

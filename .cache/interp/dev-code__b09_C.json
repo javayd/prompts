@@ -1,0 +1,75 @@
+[
+  {
+    "id": 1373,
+    "title": "Xcode MCP 使用规范",
+    "one_line": "规定何时用 mcporter 调 Xcode MCP、何时退回标准工具以省 token",
+    "purpose": "这是一份面向 Agent 的工具使用策略 skill，解决的核心问题不是「能不能调」，而是「该不该调」：Xcode MCP 的构建与预览能力不可替代，但把文件读写、grep、ls 这类操作也走 MCP 会消耗大量 token 并让上下文迅速膨胀。因此它先给出 mcporter 的配置片段（xcrun mcpbridge 作为 MCP server）与连通性校验命令，再用三张表划定边界——可用工具按窗口/构建/测试/预览/诊断/文档分组并标出各自 token 开销等级；文件操作类工具单独列为「高 token，永不使用」，逐条给出应替换成的标准工具（Read/Write/Edit/rg/find/ls/rm/mv/mkdir）；随后用五个典型工作流把「先 rg 搜索、再 Read/Edit、最后 getDiagnostics 与 BuildProject」的顺序固化，让构建环路始终落在真实编译结果上而不是模型推测。最后一节是完整的 xcodebuild 兜底命令，覆盖 MCP 断连时的构建、按类/按方法运行测试、覆盖率与模拟器枚举，保证技能在失去 MCP 后仍可用。",
+    "role": "Xcode MCP 使用指南（技能文档），不设人格化角色，为 Agent 规定工具选择策略",
+    "task": "指导 Agent 在 Apple 平台开发中正确使用 Xcode MCP：先通过 mcporter 配置并校验连接，再按工具参考表只在构建、测试、模拟器、SwiftUI 预览与 SourceKit 诊断场景调用 MCP，文件读写与搜索一律改用标准工具，并在 MCP 不可用时切换到 xcodebuild 命令。",
+    "constraints": [
+      "Xcode MCP 仅用于构建、测试、模拟器、预览与 SourceKit 诊断",
+      "绝不用 MCP 做文件读取、写入、grep、glob、ls、rm、mv、mkdir",
+      "运行特定测试优先用 RunSomeTests 而非 RunAllTests",
+      "文件读写搜索改用 Read/Write/Edit 工具或 rg/grep/find/ls 命令",
+      "使用前需在 ~/.mcporter/mcporter.json 配置 xcode server 并用 mcporter list xcode 验证",
+      "MCP 不可用时必须回退到 xcodebuild 命令"
+    ],
+    "output": "结构化 Markdown 指南：配置 JSON 片段、工具参考表（含 token 开销等级）、禁用工具替换表、五个编号工作流、xcodebuild 兜底命令块、Quick Reference 与 token 效率汇总表",
+    "interaction": "作为技能常驻上下文，按需查阅；不产生对话式交互",
+    "vars": [
+      "<SchemeName>",
+      "<ProjectName>.xcworkspace",
+      "<ProjectName>.xcodeproj",
+      "<TestTarget>/<TestClassName>",
+      "<TestTarget>/<TestClassName>/<testMethodName>",
+      "iPhone 16"
+    ],
+    "scenes": [
+      "iOS/macOS 项目的 Agent 构建与测试环路",
+      "SwiftUI 预览迭代",
+      "MCP 上下文预算紧张时的工具取舍",
+      "MCP 断连后的 xcodebuild 兜底"
+    ],
+    "notes": [
+      "仅适用于 Apple 平台与已配置 mcporter 的环境，Windows/Linux 或无 Xcode 的机器整份技能失效",
+      "依赖 Xcode 版本提供 xcrun mcpbridge 子命令，旧版 Xcode 可能没有该入口，需先确认版本",
+      "工具名大小写混用（XcodeListWindows 为 PascalCase、getDiagnostics 为 camelCase），写错即调用失败",
+      "token 消耗等级为经验估计，实际开销随构建日志长度波动，长日志可能远超「Medium」",
+      "兜底命令中的模拟器名 iPhone 16、scheme 占位符需按项目实际情况替换，跨团队直接复制会报错"
+    ]
+  },
+  {
+    "id": 1376,
+    "title": "面试练习应用实战题",
+    "one_line": "用 Streamlit 或 Next.js 做单页面面试练习应用，调用 OpenAI 并自写系统提示词",
+    "purpose": "1159 字符的开放式作业说明而非严格指令：先讲动机（人人经历过面试，AI 可以代劳准备），再给技术边界——必须做单页面网站，用 VS Code 或 Cursor，前端框架在 Streamlit 与 Next.js 中二选一，后端必须调 OpenAI，并要求同时写 system prompt（设定面试官角色与规则）与自定义 prompt（面试准备的具体指令）。最有价值的部分是它刻意不限定练习内容，把选题权交给使用者：面试问答、特定编程语言题、反问面试官、解析 JD 生成准备策略都可以，还明确提示「不要塞进盒子里」。最后一句鼓励借助 ChatGPT、StackOverflow 或朋友解困，把自主探索作为训练目标的一部分。它考核的是从选题、提示词设计到前后端联调的一条完整链路，而不是某个语法点。",
+    "role": "未设定具体角色，以作业题目形式下达开放任务",
+    "task": "从零实现一个单页面面试准备网站：自行选择 Streamlit 或 Next.js，编写调用 OpenAI 的后端逻辑，同时设计 system prompt（定义 LLM 的面试官角色与行为规则）和自定义 prompt（面试练习的具体流程与内容），并自选练习方向（问答、语言专项、反问环节、JD 分析等）。",
+    "constraints": [
+      "必须做成单页面网站",
+      "使用 VS Code 或 Cursor 编辑器完成",
+      "技术栈在 Python 的 Streamlit 与 JavaScript 的 Next.js 中二选一",
+      "必须调用 OpenAI 接口",
+      "必须自行撰写 system prompt 作为 LLM 指令",
+      "必须自行撰写面试准备的 prompt",
+      "不限定练习内容，鼓励自由实验"
+    ],
+    "output": "可运行的单页面 Web 应用（含前端界面、OpenAI 调用逻辑、system prompt 与自定义 prompt），无固定格式要求",
+    "interaction": "开放式项目式完成，过程可多轮与模型协作调试",
+    "vars": [],
+    "scenes": [
+      "AI 应用开发入门实战",
+      "提示词工程课程作业",
+      "面试准备工具自建",
+      "Streamlit 与 Next.js 的选型练习"
+    ],
+    "notes": [
+      "调用 OpenAI 需要 API Key 与计费额度，评分或演示环境若无额度则整条链路不可用，需说明替代方案（本地模型或其他兼容接口）",
+      "未涉及密钥管理，初学者极易把 API Key 写进前端代码或提交到仓库，必须强调用环境变量且只放在服务端",
+      "要求同时写 system prompt 与 user prompt 但未给评价标准，产出质量差异极大",
+      "单页面约束下 Next.js 需注意不要把 OpenAI 调用放进客户端组件，否则密钥泄露",
+      "未指定模型版本、温度与流式输出，交互体验与成本完全取决于实现选择",
+      "作为教学作业缺少验收清单与测试要求，无法客观判定完成度"
+    ]
+  }
+]

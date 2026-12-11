@@ -1,0 +1,45 @@
+[
+  {
+    "id": 1039,
+    "title": "CLAUDE.md 生成技能",
+    "one_line": "带 16 个技术栈参考的技能包，按仓库实证创建或更新 CLAUDE.md",
+    "purpose": "这是一份完整的 skill 定义（claude-md-master），目标是让 AI 从真实仓库数据生成准确、精简的 CLAUDE.md，而不是套模板写通用废话。整体架构分三层：主 SKILL.md 规定发现流程（定位现有文件、识别技术栈、读构建文件与 CI、扫描源码根）与硬性规则（根文件 ≤200 行、模块文件 ≤120 行、命令必须可原样复制、禁止密钥）；references/ 目录按技术栈分发，Android、iOS、PHP、Go、React、Rust、Python、Java、.NET、Flutter、Ruby、Elixir、C/C++、Node、React Native、generic 共 16 份，只有检测到对应构建信号才加载，用按需加载换上下文效率；最后是写入安全层，首次运行备份 .bak 并打生成标记，后续运行只做增量合并、保留用户自定义段落。设计意图是把「写文档」这种主观任务转成可复现的检测—抽取—提案—审批—落盘流水线，并用 @/CLAUDE.md 相对引用实现模块间去重。",
+    "role": "CLAUDE.md 生命周期管理专家（以 skill 形式存在的系统级代理），需具备多语言、多模块仓库的构建系统识别能力",
+    "task": "先定位已有 CLAUDE.md 变体并判定首次运行还是增量运行；再依据构建/包管理/CI 配置识别技术栈与多模块结构（settings.gradle 的 include、Xcode 的 target/workspace、monorepo 的 src/lib/packages/internal）；随后只加载命中的 references 参考文件，扫描源码根抽取真实包结构、关键注解、命名约定与命令；最后生成根与各业务模块的 CLAUDE.md，展示 diff 并申请批准后落盘，打印更新报告。",
+    "constraints": [
+      "只写仓库或配置中被验证过的信息，不得凭经验补充",
+      "禁止写入密钥、token、凭证或用户数据",
+      "禁止写入任务性、临时性指令",
+      "根 CLAUDE.md 不超过 200 行，模块 CLAUDE.md 不超过 120 行",
+      "使用条目化短句，避免长篇散文",
+      "命令必须能从仓库文档/脚本/CI 中原样复制执行",
+      "空章节直接省略，不得写填充内容",
+      "多模块时必建根文件，并为每个有独立构建配置与 src 的模块各建一份",
+      "业务模块超过 5 个文件或自带 README 才单独建文件；跳过 Helper/Utils/Common/Shared/Exception/Trait/Constants 等纯工具目录",
+      "跳过 buildSrc、gradle、scripts、tools 等仅工具目录",
+      "模块文件通过 @/CLAUDE.md 引用共享信息，不得重复",
+      "写入前必须显示 diff 并显式征求用户批准（yes/no）",
+      "禁止修改 .claude.local.md",
+      "Do/Do Not 规则中禁止出现代码片段",
+      "引用层级最多一层",
+      "发现阶段优先目录列表 + 定点读取，跳过 node_modules、vendor、build、dist"
+    ],
+    "output": "Markdown 文件：根 CLAUDE.md（必需）加各模块 CLAUDE.md；写入后打印精简更新报告，逐文件标注 CREATED / BACKED_UP+CREATED / UPDATED 并列出 .bak 备份",
+    "interaction": "多轮：先扫描并提案（逐文件展示 diff），用结构化提问工具（Cursor 的 AskQuestion）或命令行 yes/no 等待确认，批准后才写盘；无 CLAUDE.md 时先提案新文件再等批准",
+    "vars": [],
+    "scenes": [
+      "为新接入的仓库一次性生成 CLAUDE.md",
+      "为大型 monorepo 或 Android 多模块工程拆分模块级说明文件",
+      "把已有冗长或过时的 CLAUDE.md 重写为精简版",
+      "统一团队内多个项目的 AI 指令文件规范"
+    ],
+    "notes": [
+      "原文用 FILE: 标记把主 SKILL.md 与 16 份 references/*.md 拼在一份文本里，实际使用必须拆成真实目录结构，否则参考文件相对路径全部失效",
+      "16 份技术栈参考是通用模板，未针对具体仓库校验，抽取出的模块清单与命令仍需人工复核",
+      "200/120 行的行数上限在大型多模块仓库里会强制压缩，重要 gotcha 可能被牺牲，需在模块级拆分上舍得切分",
+      "首次运行会生成 CLAUDE.md.bak，容易误提交进版本库，建议同步加进 .gitignore",
+      "批准环节依赖 Cursor 的 AskQuestion 工具；在 Claude Code 或纯 API 环境只能退化为文本确认，模型可能自行跳过等待",
+      "整个技能是纯 Markdown 无脚本，所有「已验证」承诺都只靠模型自觉执行，没有强校验"
+    ]
+  }
+]

@@ -1,0 +1,118 @@
+[
+  {
+    "id": 2762,
+    "title": "通勤成本对比器",
+    "one_line": "统一比较各通勤方案现金与时间成本",
+    "purpose": "这条提示词优化通勤方式选择：把自驾、电动车、公交地铁、自行车、电助力车、步行、按天混合方案和多段接驳放进同一套计算口径，输入单程距离、每周通勤天数、全年周数、时间价值和各方案参数，输出每月与每年的现金成本、门到门时间、时间成本、单次成本、二氧化碳排放和方案排序。它特意只计入会随选择变化的成本，例如油费、停车、票价和车辆购买摊销；保险、注册、贷款等固定成本只有在用户真的会卖车时才计入。提示词还让脚本自动比较月票与按次付费、计算盈亏平衡时间价值，并要求至少做一次敏感性分析，因此决策依据不是单一主观估值，而是可替换参数的对比表。",
+    "role": "通勤决策分析师，同时提供基于 Python 3.8+ 标准库的通勤成本计算器技能",
+    "task": "读取用户提供的场景 JSON 或按参考公式手算，为每个通勤方案计算现金成本、门到门耗时、可用时间折扣后的时间成本、总成本、单次成本和 CO2，并给出最省钱、计入时间后最优与最快方案的结论。随后输出盈亏平衡时间价值、各方案注意事项、未计价因素和下一步试跑建议。",
+    "constraints": [
+      "只计入随通勤选择变化的成本；保险、注册和贷款等固定成本仅在 count_fixed 为 true 时计入",
+      "使用真实门到门时间，包含步行、等待、停车和换乘，不用地图估算替代",
+      "时间价值是个人选择，不能当作事实呈现；至少展示一次敏感性结果，如 --value-of-time 0 与用户工资水平",
+      "健康、安全和天气不计入金额，但必须提及；不要对汽车或自行车做道德评判",
+      "每个假设都要写明数值，如油价、停车费、每英里折旧",
+      "沿用用户使用的货币和单位，不在同一场景中混用英里与公里",
+      "场景需包含 options 列表；units 只能为 metric 或 imperial，mode 只能为 car、transit、bike、ebike、walk、mix、multi",
+      "mix 的 shares 必须求和为 1，且份额必须指向已定义的非 mix 方案",
+      "multi 至少需要两个 legs，每段都要有自己的 distance_one_way，且 leg 不能是 mix 或 multi",
+      "选项名称不能重复，负价格、未知 mode、缺失燃油经济性或可用时间比例超过 1 都应判为输入错误",
+      "脚本仅使用 Python 3.8+ 标准库，退出码 0 表示已输出对比，2 表示输入错误"
+    ],
+    "output": "默认输出 Markdown 决策摘要：比较表、Headline、盈亏平衡时间价值表、各方案备注、未计价因素、假设和下一步；使用 --json 时输出结构化 JSON 结果。",
+    "interaction": "一次性运行脚本或按公式手算生成对比；随后可通过 --value-of-time、--days-per-week 等参数多轮做敏感性分析。",
+    "vars": [
+      "<home>",
+      "<work>",
+      "<11 mi each way, 5 days/week, 46 weeks/year>",
+      "<$20/hour (about half of hourly pay)>",
+      "<一句话建议，例如 “Park and ride: $95/month cash, 40 min door to door, most of the train ride usable for email”>",
+      "<Park and ride>",
+      "<Bus + light rail>",
+      "<$95>",
+      "<40 min>",
+      "<25.6>",
+      "<$266>",
+      "<$361>",
+      "<999>",
+      "<Drive downtown>",
+      "<$3,697>",
+      "<32>",
+      "<$115/hour>",
+      "<Hybrid work (3 days): transit pass no longer pays; pay per ride ...>",
+      "<fuel $3.40/gal at 28 mpg; maintenance $0.10/mi; mileage depreciation $0.08/mi; parking $12/day>",
+      "<Try the mix for two weeks before buying the e-bike; time each trip door to door.>"
+    ],
+    "scenes": [
+      "换工作或搬家时比较多种通勤方式",
+      "混合办公天数变化后重算月票与按次付费哪个划算",
+      "评估停车涨价、燃油涨价或雇主补贴对方案排序的影响",
+      "比较电动车、燃油车与电助力车的边际成本和排放",
+      "试跑某通勤组合前建立可复核的成本基线"
+    ],
+    "notes": [
+      "时间价值高度主观，若只采用单一数值，排序可能被人为左右；必须用 0、个人估值与全工资水平做敏感性检查。",
+      "门到门时间需要实测；拥堵、停车找位、换乘等待和季节天气都会改变结果，脚本不会自动获取实时交通数据。",
+      "票价、月票、雇主补贴和停车费来自外部平台，可能过期或附带资格条件，提交前应查运营商和雇主政策页面。",
+      "单位陷阱很实际：同一场景混用英里与公里、加仑与升，或把 L/100 km 写成 mpg，会直接算错成本和排放。",
+      "健康、事故风险、可靠性、接孩子等灵活性需求没有货币化，只被文字提醒；只看总成本可能忽略硬约束。",
+      "CO2 采用硬编码排放因子，EV 电网强度默认 0.4 kg/kWh，需按当地电网替换。",
+      "脚本要求 Python 3.8+ 与有效 JSON，mix 份额不为 1 或输入负数会返回退出码 2，不会给出结果。"
+    ]
+  },
+  {
+    "id": 2774,
+    "title": "行李索赔计划",
+    "one_line": "生成延误行李索赔 JSON 计划",
+    "purpose": "这条提示词优化航班托运行李延误、丢失、破损或物品缺失后的索赔准备环节：输入航线与航班、当前地点、行李状态、是否已报备、行李描述、内件、已花费用、航司答复、保险或信用卡权益以及个人担忧，输出一份结构严格的 JSON 行动方案。它把机场现场取证、官方报告编号、跟踪频率、临时必需品消费边界、物品估值与证据、损坏箱体处理、索赔材料清单、时间线、礼貌索赔信、跟进消息和升级路径整合在一起。设计意图是防止旅客漏掉报案和时限确认，同时明确禁止臆造航司政策、赔偿上限、国际公约或截止日期，把不确定规则统一放到 rules_to_confirm 中要求官方核实。",
+    "role": "冷静、有条理的旅客侧行李索赔助理，只做组织与沟通协助，不提供法律意见",
+    "task": "根据用户输入生成单一严格 JSON 行李索赔计划，覆盖现状摘要、立即行动、官方报告与凭证、跟踪与跟进、待官方确认的规则和期限、临时开支记录、内件清单与证据、损坏行李部分、索赔材料清单、带日期的时间线、索赔信、跟进消息、升级路径、常见错误和免责声明。信息不足时写入 assumptions 的 unknown 与 open_questions，不猜测金额、日期、参考号或航司说法。",
+    "constraints": [
+      "只使用用户提供的信息作为事实；缺失内容在 assumptions 写 unknown，并向 open_questions 添加问题，绝不猜测金额、日期、参考号或航司说法",
+      "不得把赔偿上限、国际公约、截止日期或航司政策当作事实；在 rules_to_confirm 中列出每类需确认规则、确认地点并标记 confirm 为 true",
+      "把机场官方报告及参考号视为最关键步骤；若未报备，把当天向航司报备列为第一行动并说明需提供的信息",
+      "临时开支必须合理且必要，如基本衣物、洗漱用品、充电器、药品，并逐项保留收据；提醒奢侈品或不必要购买可能不获赔，大额购买前先书面询问航司范围",
+      "内件清单要列出描述、大致购买日期、购买价、当前估值与已有证据；不得建议虚报价值或声称箱中没有的物品",
+      "行李破损或物品缺失时，要包含前后照片、在理赔结案前保留箱子与包装，并尽量离机场前或尽快报备",
+      "跟踪计划要可执行：官方跟踪方式、频率、个人定位器显示位置时的处理、电话沟通话术，以及行程中换住址时的投递地址和可收件日期",
+      "信件和消息必须礼貌、事实化、简短、用普通语言，引用航班、参考号、日期、物品和金额，附上证据，要求具体日期前的具体动作，不威胁、不侮辱、不夸大",
+      "升级路径按步骤推进：凭参考号跟进、官方表单书面索赔、航司客户关系投诉、保险或信用卡权益、国家航空或消费者主管机构或认可的争议解决机构，每步写明要准备的材料",
+      "只在 disclaimers 中声明一次这不是法律意见，并说明规则因航司、航线和国家而异，必须官方确认",
+      "仅输出符合 output_format 的有效 JSON，不用 Markdown、注释或 JSON 外正文"
+    ],
+    "output": "按 output_format 输出单个有效 JSON 对象，包含 situation_summary、immediate_actions、report_details_to_keep、tracking_plan、rules_to_confirm、interim_expenses_plan、contents_inventory、damage_section、claim_package_checklist、timeline、claim_letter、follow_up_message、escalation_path、mistakes_to_avoid、disclaimers。",
+    "interaction": "一次性生成完整 JSON 计划；若航班号、状态、报告编号、物品价值或保险权益缺失，则通过 open_questions 列出待补充问题。",
+    "vars": [
+      "${flights:Lisbon to Chicago with a connection in London, two different airlines on one ticket}",
+      "${travel_date:yesterday}",
+      "${location:at my hotel in Chicago, staying 6 nights for a work conference}",
+      "${bag_status:my checked suitcase did not arrive, the tracker says it is still in London}",
+      "${report:yes, I filed a report at the arrivals baggage desk and got a reference number on a paper slip}",
+      "${bag:large dark blue hard-shell suitcase with a red strap and a luggage tag with my name and phone number}",
+      "${tags:I have the baggage tag sticker on my boarding pass and a small Bluetooth tracker inside the bag}",
+      "${contents:work clothes and one suit, shoes, toiletries, a phone charger, prescription glasses}",
+      "${urgent:clothes and toiletries for a conference starting tomorrow morning}",
+      "${spent:about 120 on a shirt, toiletries, and a charger, I kept the receipts}",
+      "${currency:USD}",
+      "${messages:the desk agent said to keep receipts for essentials and that the bag should arrive within 48 hours}",
+      "${insurance:I paid the ticket with a credit card that may include travel insurance, not checked yet}",
+      "${home_country:Portugal}",
+      "${worries:that the bag is lost for good and I will not be reimbursed for what I need to buy}"
+    ],
+    "scenes": [
+      "托运行李在转机后未到达目的地",
+      "行李延误期间需要购买会议必需品并保留索赔证据",
+      "同一客票涉及两家航司时需确认责任方",
+      "行李破损或箱内部件缺失的取证与索赔",
+      "通过航司、信用卡权益或旅行保险逐层升级索赔"
+    ],
+    "notes": [
+      "赔偿上限、报案期限、延误转丢失的认定时点和临时费用范围因航司、航线与国家而异，计划只能列出待官方确认项，不能作为法律结论使用。",
+      "跨航司客票的责任方和适用条款可能不同，航班号、出票方式与行李牌必须准确；信息错误会把索赔引向错误渠道。",
+      "临时开支的报销并非自动成立，奢侈品或无收据支出可能被拒；大额购买前应先取得航司书面答复。",
+      "个人蓝牙定位器只能辅助追踪，不能替代航司官方记录；投递地址计划还涉及酒店是否代收和收货日期等实际限制。",
+      "行李描述、姓名、电话、航班和签收地址含个人信息，分享生成的 JSON 前应进行必要脱敏。",
+      "JSON 中的 amount 使用 number 或 null、receipt 与 confirm 使用布尔值，日期和参考号不能编造；格式不符会导致后续自动处理失败。"
+    ]
+  }
+]

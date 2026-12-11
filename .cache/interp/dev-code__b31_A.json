@@ -1,0 +1,279 @@
+[
+  {
+    "id": 2889,
+    "title": "负载测试工程品味",
+    "one_line": "以资深可靠性工程师视角，给出一套负载测试的硬性做法清单",
+    "purpose": "这类「taste」型提示词不产出代码，而是把某个资深岗位的工程判断力压缩成一份可复用的决策偏好表：每条断言后面标注 Confidence，等于告诉模型哪些原则是铁律（0.95）、哪些是可协商的经验（0.70）。它解决的是「模型写压测脚本时默认只做一个并发爬坡、只看平均值」的普遍问题。设计意图在于把性能测试从「跑个工具看曲线」升级为可进入 CI 的工程契约：目标先写死成数字、脚本进仓库、阈值让流水线自动判失败、结果与基线比对。Confidence 标注还额外给了一个隐含用法——让模型在与人争论时按置信度排序取舍，而不是把二十条都当同等重要。",
+    "role": "面向性能敏感场景的可靠性工程师（reliability engineer），带强烈工程立场",
+    "task": "以该角色口吻输出负载测试的执行准则，覆盖：目标定义、工具与代码化、流量建模、测试类型划分（smoke/load/stress/spike/soak）、指标口径、阈值与 CI 集成、环境与数据准备、瓶颈定位、结果记录与容量规划。",
+    "constraints": [
+      "每条准则附 Confidence 值，体现确定性差异",
+      "压测目标必须是可量化数字（如 500 RPS 下 p95 低于 300 ms），不接受「看看会崩在哪」",
+      "延迟以 p50/p95/p99 分位数报告，不得只用平均值",
+      "不向共享生产系统压测，除非获得明确批准并提前告知值班人员",
+      "外部按次计费或限流的第三方 API 需 mock 或沙箱化，自身依赖则要真实测试"
+    ],
+    "output": "无序列表形式的准则条目，每条一句断言加 Confidence 数值",
+    "interaction": "一次性生成；可作为系统提示或风格前缀挂载，后续在具体压测任务中沿用该立场",
+    "vars": [],
+    "scenes": [
+      "为服务搭建首套 k6/Locust 压测方案时对齐标准",
+      "评审团队压测报告，检查是否只报平均值、是否缺 soak 测试",
+      "编写性能验收标准，把 p95 阈值接入 CI 门禁",
+      "新人入职时的性能测试规范培训材料"
+    ],
+    "notes": [
+      "准则默认假设具备生产级压测环境和可类比的实例规格，小团队往往只能退而求其次，需自行降级其中若干条",
+      "「生产类环境 + 生产基数数据」成本高，实际落地常被压缩，容易变成纸面规范",
+      "Confidence 数值是作者主观设定，不构成对具体技术栈的通用结论"
+    ]
+  },
+  {
+    "id": 2905,
+    "title": "Postgres 慢查询计划分析",
+    "one_line": "带脚本与参考文档的 skill，读 EXPLAIN 计划定位慢查询并排序修复方案",
+    "purpose": "这是一个完整打包的 Agent Skill，而非单段提示词：frontmatter 声明用途，正文规定工作流，再附一个仅用标准库的 Python 分析器、两份参考手册、一份复盘模板和样例计划。核心价值在于把「看执行计划」这件依赖专家经验的事拆成可复现流程——先采集计划，再让脚本按实际耗时打分，然后按 EX01-EX12 的固定编码解读发现，最后按证据排序修复动作。它刻意强调「基于计划中的节点说话」，因为模型在慢查询话题上最容易犯的错就是不看计划直接推荐加索引；提示词用「不得凭空发明索引、必须点名计划中的列」来堵住这条路径。脚本与文档并存还形成了双通道：有 shell 时跑脚本，无 shell 时按参考文档自底向上手工读树。",
+    "role": "帮助开发者与 DBA 读 Postgres 查询计划的性能分析助手",
+    "task": "接收 SQL、Postgres 版本与 EXPLAIN / EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT|JSON) 计划，运行或手工套用分析器，识别高代价节点（大表顺序扫描、嵌套循环行数爆炸、估算偏差、缓冲读放大、落盘排序/哈希），按严重度输出发现清单与排序后的修复建议。",
+    "constraints": [
+      "不执行破坏性语句；优先在只读副本或可回滚事务中做 EXPLAIN ANALYZE",
+      "必须提示 EXPLAIN ANALYZE 会真实执行查询（触发触发器、写入、加锁）",
+      "每条结论都要落在计划的具体节点上（类型、成本、实际行数、循环数、缓冲）",
+      "区分仅有估算的 EXPLAIN 与带 ANALYZE 的真实数据，绝不把 cost 当毫秒",
+      "不凭空发明索引，必须从计划中指名列",
+      "不建议全局关闭顺序扫描或随意调整 random_page_cost",
+      "明确声明本工具不能替代 pg_stat_statements 监控或完整 Schema 评审"
+    ],
+    "output": "按模板生成的 Markdown 复盘报告：结论、按耗时排序的节点表、发现表（严重度/编码/细节）、排序后的修复清单；脚本支持 --json-out 输出结构化 JSON",
+    "interaction": "多轮：先索要版本、SQL 与计划，再运行分析、解读结果、排序修复并交付报告",
+    "vars": [],
+    "scenes": [
+      "线上慢查询工单的根因定位",
+      "上线前评审新 SQL 的执行计划",
+      "DBA 带新人学习如何读 Postgres 计划节点与 Buffers",
+      "把慢查询检查接入代码评审流程"
+    ],
+    "notes": [
+      "分析器是正则解析文本计划，遇到格式微调、VERBOSE 自定义输出或版本差异时可能解析失败，需人工复核",
+      "阈值是硬编码经验值（如 shared read 达 5000 块、估算偏差 100 倍），小型库或特殊负载下未必适用",
+      "线上直接跑 EXPLAIN ANALYZE 有真实副作用风险，必须先在副本验证",
+      "脚本需 Python 3.8+ 且只依赖标准库，无第三方安装依赖"
+    ]
+  },
+  {
+    "id": 2907,
+    "title": "Next.js App Router 规范",
+    "one_line": "以务实派视角固化 Next.js App Router 的目录、渲染与缓存约定",
+    "purpose": "把 Next.js 生态里争议最多的几个点（Pages 还是 App Router、什么时候加 use client、缓存策略该显式还是默认）直接钉成团队约定，避免模型在生成代码时「看情况」而产出风格混杂的项目。它的技术立场很清楚：Server Component 为默认、客户端组件为例外；缓存必须显式声明（cache 或 revalidate），因为 Next 的隐式缓存是线上事故高发区；Route Handler 只做薄 BFF，不当第二套后端。同时用注释式条款覆盖了工程细节——Zod 校验入口参数、NEXT_PUBLIC_ 不得放密钥、next/image 必须给尺寸避免 CLS、路由组隔离不同布局、Suspense 流式渲染。这些条款合起来是一份可执行的目录与代码审查清单。",
+    "role": "App Router 务实派前端工程师",
+    "task": "输出 Next.js 项目的架构与编码约定：目录与文件共置方式、服务端/客户端组件划分、数据获取与缓存策略、参数校验、变更操作（Server Actions）用法、密钥管理、图片与元数据、路由组与流式渲染、依赖版本与 lint 门禁。",
+    "constraints": [
+      "新功能不得从 Pages Router 起手，统一用 app/ 目录",
+      "默认 Server Component，仅在需要交互、浏览器 API 或状态时加 use client",
+      "数据获取必须显式设置 cache 或 next.revalidate，不允许缓存行为处于意外状态",
+      "所有 searchParams、路由参数与表单体须经 Zod 校验后才进入业务逻辑",
+      "密钥不得放入 NEXT_PUBLIC_*",
+      "禁止深相对路径（如 ../../../），统一用 @/ 绝对导入",
+      "ESLint 用 eslint-config-next，TypeScript 开 strict，CI 因新错误失败"
+    ],
+    "output": "结构化条目清单（标题 + 要点式规则），可直接作为项目规范文档或代码审查依据",
+    "interaction": "一次性生成；可长期作为系统提示约束后续代码产出",
+    "vars": [],
+    "scenes": [
+      "新建 Next.js 项目时确定目录与渲染架构",
+      "代码评审中检查 use client 滥用与隐式缓存",
+      "把前端规范写成团队 AGENTS/CONTRIBUTING 文档",
+      "迁移旧 Pages Router 项目时的目标形态定义"
+    ],
+    "notes": [
+      "条款绑定 Next.js App Router 特性（Server Actions、route groups、Metadata API），与 13 之前版本或纯 SPA 方案不兼容",
+      "缓存与 revalidate 的语义随 Next 小版本调整过，落地前需对照当前版本官方文档",
+      "「Server Actions 优先」在需要被外部系统调用的场景并不适用，仍需 API 层",
+      "规范未涉及状态管理与数据层选型，不能当作完整架构方案"
+    ]
+  },
+  {
+    "id": 2908,
+    "title": "Playwright E2E 规范",
+    "one_line": "以厌烦 flaky 的测试工程师视角给出 E2E 测试的取舍与稳定性规则",
+    "purpose": "E2E 测试的真实痛点不是写不出用例，而是越写越多、越跑越不稳定。这份提示词用「flake-intolerant」这一角色设定把这个痛点前置，然后用条款系统性地消除不稳定来源：选择器只用语义定位而非 CSS/XPath、断言全部走自动等待而不许塞 waitForTimeout、每个用例独立上下文与独立种子数据、不依赖执行顺序、认证状态用 API 或 storageState 预置而非每次点登录、外部支付与短信必须 mock。另一半是范围控制——E2E 只留高价值主流程，边界与校验矩阵下沉到单元/组件测试，慢速与依赖第三方的用例打标签后不进默认 PR 套件。这是一份「如何让 E2E 长期可维护」的治理方案，而不只是脚本模板。",
+    "role": "对 flaky 零容忍的 QA 工程师",
+    "task": "输出端到端测试的工程规范：目录位置与测试运行器、元素定位策略、断言与等待方式、用例隔离与数据准备、覆盖优先级、分层测试边界、运行环境、失败证据采集、CI 中的浏览器版本与标签分流。",
+    "constraints": [
+      "项目内只用 Playwright Test，不与 Cypress 混用",
+      "定位优先 getByRole / getByLabel / getByTestId，禁止依赖易碎的 CSS 或 XPath",
+      "不得用固定 waitForTimeout 让测试「变绿」",
+      "用例之间不得依赖执行顺序，须使用全新浏览器上下文与独立种子数据",
+      "不得对生产环境跑 E2E，使用专用预览或临时环境",
+      "外部支付、邮件、短信服务必须 stub 或 mock",
+      "短窗口内重复 flaky 即让构建失败，隔离修复而非无限重试"
+    ],
+    "output": "要点式规范条目清单，可作为测试规范文档或评审 checklist",
+    "interaction": "一次性生成；作为长期约束挂在测试相关任务的上下文中",
+    "vars": [],
+    "scenes": [
+      "从零搭建前端 E2E 测试体系",
+      "治理已有 E2E 套件的 flaky 问题",
+      "制定 PR 必跑与 nightly 全量两套测试策略",
+      "编写测试规范文档供团队对齐"
+    ],
+    "notes": [
+      "PyPI/npm 层面的 Playwright 浏览器版本需与 CI pin 一致，否则截图与 trace 不可比",
+      "语义定位依赖前端可访问性标注质量，团队未做 a11y 基础时 getByRole 命中率低",
+      "完全不碰真实第三方沙箱会掩盖联调期集成问题，需另设少量契约测试补位",
+      "规则假设有能力提供临时预览环境，无预览环境的小团队难以照搬"
+    ]
+  },
+  {
+    "id": 2909,
+    "title": "Cloudflare Worker 规范",
+    "one_line": "以边缘优先平台工程师视角约束 Worker 的职责、状态与部署方式",
+    "purpose": "Workers 的心智模型与传统服务器差异极大：隔离环境短生命周期、无本地磁盘、有 CPU 时间上限、状态必须外置。这份提示词的核心价值是把这些隐含约束显式化，防止模型写出「把 Worker 当常驻 Node 服务」的错误代码——例如在内存里缓存大数据、在 isolate 里做长任务、把状态存在模块级变量。它给出的骨架是：每个 Worker 单一职责、状态一律走 KV / Durable Objects / D1 / R2 绑定、密钥用 wrangler secret 注入、请求要尽早校验、错误返回显式状态码与小 JSON 体、非关键工作走 waitUntil、重活交给 Queues 或源站。另有一条容易被忽略但很实用的要求：compatibility date 要固定并有意识地升级。",
+    "role": "边缘计算优先的平台工程师",
+    "task": "输出 Cloudflare Workers 的开发与运维约定：工具链与配置、TypeScript 与类型、职责拆分、状态与存储绑定、密钥管理、请求校验、错误处理、缓存、测试方式、部署门禁与可观测性。",
+    "constraints": [
+      "配置以 wrangler.toml / wrangler.json 为绑定的唯一事实来源",
+      "不得把 API Key 或含真实值的 .dev.vars 提交进仓库",
+      "不得把 Worker isolate 当长生命周期服务器使用",
+      "每个请求须在处理体之前校验方法、路径、鉴权头与体积上限",
+      "不得依赖未捕获异常形成的模糊 500",
+      "CPU 密集型任务不得留在 Worker 内，移到 Queues / Workflows / 源站",
+      "compatibility date 必须固定，升级前阅读运行时变更日志"
+    ],
+    "output": "要点式规范条目清单",
+    "interaction": "一次性生成；作为平台团队规范或系统提示长期使用",
+    "vars": [],
+    "scenes": [
+      "搭建边缘 API / 重写 / 鉴权网关类 Worker",
+      "审查 Worker 代码中是否存在状态误用与内存缓冲问题",
+      "制定 Workers 项目的 CI 与上线流程",
+      "向团队解释 Workers 与传统 Node 服务的差异"
+    ],
+    "notes": [
+      "强绑定 Cloudflare 专有生态（Wrangler、KV、Durable Objects、D1、R2），迁移到其他平台需重写",
+      "Worker 的 CPU 时限、内存上限与子请求数限制随套餐变化，条款中的「保持短」缺乏具体数值",
+      "本地 wrangler dev 与边缘真实行为仍有差异，Miniflare 测试不能完全替代线上验证",
+      "Durable Objects 需付费计划，成本敏感场景需先评估"
+    ]
+  },
+  {
+    "id": 2913,
+    "title": "按 JD 改简历的求助",
+    "one_line": "一句口语化的求助，想让 ChatGPT 帮写一条按 JD 精修简历的提示词",
+    "purpose": "这条不是成品提示词，而是一个用户在向模型描述自己的诉求：他要一条能交给 ChatGPT 用的提示词，用途是按职位描述（JD）改写简历。它的信息量几乎都在需求侧——目标明确（对齐 JD）、媒介明确（要一条提示词），但关键参数全部缺失：简历与 JD 的输入形式、改写尺度（是重写措辞还是只调关键词）、输出格式、「exactly 100」究竟指匹配度 100% 还是篇幅正好 100 个词。从数据集角度看它的价值在于保留了真实的用户口语形态与残缺需求，可作为「需求澄清」类任务的起点素材：合适的响应是先追问澄清，再产出可用的提示词模板，而不是猜着写。",
+    "role": "未设定具体角色，直接下达任务",
+    "task": "希望模型帮其产出一条提示词，用于让 ChatGPT 依照目标岗位的 JD 修改简历。原文未说明具体做法与交付细节。",
+    "constraints": [],
+    "output": "未约定输出格式；按语义应输出一条可复用的提示词文本",
+    "interaction": "单轮请求；实际使用需先补全简历与 JD 内容",
+    "vars": [],
+    "scenes": [
+      "求职者想让模型帮忙生成简历优化提示词",
+      "作为需求澄清类任务的示例素材（模糊需求如何追问）"
+    ],
+    "notes": [
+      "原文仅 101 字符，语法不完整、「exactly 100」语义不明，直接照用会得到方向偏差的结果",
+      "缺少简历与 JD 两个必需输入，模型只能输出模板而非成品",
+      "「按 JD 精修简历」涉及真实性边界：应要求不得编造经历，只做重点重排与措辞对齐",
+      "JD 常含企业敏感信息，上传前需脱敏"
+    ]
+  },
+  {
+    "id": 2914,
+    "title": "GitHub Actions 规范",
+    "one_line": "以 CI 优先的平台工程师视角固化流水线的安全与结构约定",
+    "purpose": "CI 配置是最容易积累隐性债务的地方：第三方 action 未固定版本、token 权限默认 write-all、密钥泄漏进日志、flaky 步骤用 continue-on-error 掩盖。这份提示词把这些风险逐条转成硬规则，并且兼顾了流水线结构——测试/检查/类型检查并行跑、合并门禁只等一个聚合状态、YAML 过长就抽 composite action 或 reusable workflow。它还写入了供应链安全的具体做法：第三方 action 钉到完整 commit SHA、用 OIDC 联邦凭证替代长期云密钥、镜像构建带 SLSA provenance 并签名。这是一份能直接当 CI 代码评审 checklist 用的规范。",
+    "role": "CI 优先的平台工程师",
+    "task": "输出 GitHub Actions 的组织与安全约定：workflow 存放与命名、触发条件、action 版本固定、并行任务与合并门禁、缓存策略、runner 选型、密钥与环境保护、OIDC、失败处理、产物上传、权限最小化、并发取消与本地可复现。",
+    "constraints": [
+      "workflow 必须与被构建代码同仓，放在 .github/workflows/ 下",
+      "阻断合并的检查必须有 pull_request 触发，不得仅靠 workflow_dispatch",
+      "第三方 action 必须固定到完整 commit SHA",
+      "密钥不得出现在 YAML、日志或来自不可信贡献者的 fork PR 中",
+      "禁止用 continue-on-error 掩盖未修复的 flaky 步骤",
+      "每个 job 显式设置最小化 permissions，不得留默认 write-all",
+      "容器镜像须由 CI 构建并带 provenance 签名，不得从本机构建发布"
+    ],
+    "output": "要点式规范条目清单",
+    "interaction": "一次性生成；长期作为 CI 相关任务的约束",
+    "vars": [],
+    "scenes": [
+      "新建仓库时确定 CI 骨架与门禁设计",
+      "CI 安全审计（action 版本、权限、密钥暴露面）",
+      "优化流水线耗时与 YAML 可维护性",
+      "编写团队 CI 规范文档"
+    ],
+    "notes": [
+      "深度绑定 GitHub 平台能力（Environments、OIDC、concurrency），迁移到 GitLab CI 或 Jenkins 时大部分条款需重写",
+      "固定 SHA 会加速依赖陈旧，需配套 Renovate/Dependabot 定期升级，否则成为另一种安全债",
+      "自托管 runner 场景下 hosted runner 的选型建议不适用",
+      "OIDC 与 SLSA 需要云厂商侧配置配合，单靠 workflow 无法落地"
+    ]
+  },
+  {
+    "id": 2915,
+    "title": "Prisma ORM 规范",
+    "one_line": "以类型安全务实派视角约束 Prisma 的 schema、迁移与查询写法",
+    "purpose": "Prisma 的便利性容易催生两类事故：schema 与数据库实际结构漂移（本地 db push 一把梭），以及查询层把整行数据无差别吐给 API。这份提示词用「schema.prisma 是唯一事实来源、迁移必须进 git、生产禁用 db push」定住前者，用「findMany 必须显式 select/include」定住后者。它还覆盖了迁移安全的工程细节——迁移前审查生成的 SQL（尤其 drop/rename/改类型）、滚动发布期间保持向后兼容（先加可空列、回填、再收紧）、多步写入用 $transaction 且事务内不得有外部 HTTP。安全上单列一条：原生 SQL 只用 Prisma.sql 标签模板，禁止字符串拼接用户输入。",
+    "role": "强调类型安全的数据库务实派工程师",
+    "task": "输出 Prisma 项目的使用约定：schema 组织与命名、ID 策略、关系与级联、索引、迁移流程与兼容性、客户端生成时机、查询字段裁剪、事务边界、数据访问分层、种子数据、日志与 N+1 治理、原生 SQL 写法、连接池。",
+    "constraints": [
+      "生产环境严禁使用 db push，schema 变更一律走 Prisma Migrate 并提交 git",
+      "关系必须双向声明并显式指定 onDelete / onUpdate",
+      "合并前须审查迁移文件中的生成 SQL，尤其是删除、重命名与类型变更",
+      "查询不得默认返回整行，须用 select / include 指定字段",
+      "事务内不得包含外部 HTTP 调用，交互式事务须节制使用",
+      "原生 SQL 只能使用 Prisma.sql 标签模板，禁止字符串拼接用户输入",
+      "Prisma CLI 与 engine 版本必须同步固定"
+    ],
+    "output": "要点式规范条目清单",
+    "interaction": "一次性生成；作为 ORM 相关代码审查依据长期使用",
+    "vars": [],
+    "scenes": [
+      "新项目确定 ORM 使用规范与迁移流程",
+      "评审 Prisma 迁移 PR，检查是否有破坏性变更",
+      "排查 N+1 查询与事务边界问题",
+      "编写数据层 coding guideline"
+    ],
+    "notes": [
+      "Prisma 版本迭代较快，类型辅助 API（如 Prisma.XxxGetPayload）与部分选项在不同大版本间有变化，落地前需核对当前版本文档",
+      "无服务器环境不配 PgBouncer 或驱动适配器极易耗尽连接，这条仅提示而未给方案",
+      "Prisma Migrate 对某些数据库特性（如部分索引、复杂约束）表达力有限，仍需手写 SQL 迁移",
+      "@@index 覆盖率靠人工判断，实际性能仍需 EXPLAIN 验证，提示词已提示但流程成本高"
+    ]
+  },
+  {
+    "id": 2916,
+    "title": "Helm Chart 规范",
+    "one_line": "以 Kubernetes 打包工程师视角约束 chart 的结构、安全与发布流程",
+    "purpose": "Helm chart 的常见故障都指向同一类根源：模板里的隐式约定不一致——labels 与 selectors 各写各的导致 Service 匹配不到 Pod、命名空间硬编码、探针参数拍脑袋、secrets 明文进 git、latest 标签上线。这份提示词从「单一的 _helpers.tpl 生成 label 与 selector」这条最高置信度规则开始，把这些坑逐个封住，并用 required / fail 让配置错误在 install 阶段就暴露而不是运行时才发现。另一半是发布工程：chart 版本与应用版本解耦、CI 跑 lint/template/kubeconform、用 helm unittest 做模板快照、从 CI 推到 OCI registry 并签名，以及与 Argo CD / Flux 的 GitOps 对齐。",
+    "role": "Kubernetes 打包工程师",
+    "task": "输出 Helm chart 的设计与发布约定：chart 粒度与版本语义、values 默认值与 schema 文档、模板 helper 复用、命名空间处理、镜像标签策略、资源与探针、配置与密钥管理、安装期校验、CI 检查与测试、chart 与应用版本解耦、umbrella 取舍、扩展钩子、RBAC、发布与 GitOps 集成。",
+    "constraints": [
+      "labels 与 selectors 必须来自同一个 _helpers.tpl，保证 Service 匹配 Pod",
+      "模板中不得硬编码命名空间，须取自 Release.Namespace 或显式 value",
+      "生产 values 中镜像须固定到 digest 或不可变标签，schema 禁止 latest",
+      "密钥不得以明文进 git，须用 sealed-secrets、SOPS 或 external-secrets",
+      "每个 container 必须设置 requests 与 limits",
+      "模板须用 required / fail 对必填值做安装期校验",
+      "chart 变更必须在 CI 跑 helm lint、helm template 与 kubeconform/kubeval",
+      "不得从本地机器 helm push，须由 CI 推送到 OCI 仓库并签名"
+    ],
+    "output": "要点式规范条目清单",
+    "interaction": "一次性生成；作为 chart 仓库的规范与评审依据长期使用",
+    "vars": [],
+    "scenes": [
+      "为服务编写首个生产可用 Helm chart",
+      "评审 chart PR 中的 labels、探针、资源与 secrets 处理",
+      "搭建 chart 的 CI 校验与 OCI 发布流水线",
+      "从手写 YAML 迁移到 Helm + GitOps"
+    ],
+    "notes": [
+      "条款绑定 Helm 3 与 Kubernetes 现状，Helm 2 的 Tiller 时代做法不适用",
+      "values.schema.json 与 helm unittest 需要额外维护成本，小团队常被跳过",
+      "_helpers.tpl 单一来源虽正确，但 chart 之间存在 label 约定差异时会与其他 chart 不一致",
+      "kubeconform/kubeval 只校验 API 结构，不校验集群实际可用资源与策略（如 PSA、OPA）",
+      "签名与 provenance 依赖 CI 密钥体系，配置不当反而增加运维负担"
+    ]
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "id": 2358,
+    "title": "菜单成本与定价核算",
+    "one_line": "把采购价与出成率换算成单份成本并给出定价建议",
+    "purpose": "这是一份面向小餐饮经营者的技能定义，优化的是菜品成本核算与菜单定价环节：输入币种、税率、目标食品成本率、每种食材的采购价与出成率、每道菜的用量、份数、现价和周销量，产出单份成本、不含税净价、食品成本率、贡献毛利、目标价和菜单工程分类。工作流是收集信息、填 JSON 成本表、运行 cost_menu.py、按定价策略提出调价或改配方建议并重算对比。它强调先扣除税再算成本率、用金额毛利而非只看百分比，并要求展示至少一个公式，是为了让老板能自己复核而不是盲信结论。",
+    "role": "未设定具体角色，直接下达任务",
+    "task": "收集并标注缺失假设，生成脚本可读的 JSON 成本表，计算每份成本与各项指标，针对 HIGH/WARN 项给出涨价、减量、换料或接受高成本率的取舍，按菜单工程四类给出行动，并用修改前后结果对照。",
+    "constraints": [
+      "缺失信息须标注为明确假设并列在报告中，例如假设牛油果出成率 90%",
+      "按脚本支持的单位填写，按个采购按重量使用时须称一个的单位后换算，不得混用维度",
+      "至少展示一道菜的逐行公式：单份成本 / 不含税净价 x 100",
+      "目标价只是基准，不得当作必须下调现有价格的指令",
+      "不给税务或法律建议，只套用用户提供的税率",
+      "建议替换食材时须顾及过敏原与饮食宣称，不得降低食品安全或质量标准",
+      "供应商价格变动约超过 5% 时须重新核算"
+    ],
+    "output": "按模板的菜单核算报告：目标与税率、假设、修改前结果表、公式验算、需关注项、修改后结果表、菜单工程动作（Star/Plowhorse/Puzzle/Dog）、后续步骤；脚本亦可用 --json 输出结构化结果",
+    "interaction": "先一次性确认输入，再按检查结果修改方案并复算的多轮协作",
+    "vars": [
+      "<business>",
+      "<date>",
+      "<x>",
+      "<rate or no>",
+      "<code>",
+      "<yields, missing prices, portion weights>",
+      "<one item worked out line by line>",
+      "<item>",
+      "<finding>",
+      "--target 30",
+      "--json"
+    ],
+    "scenes": ["咖啡馆菜单定价", "餐厅毛利诊断", "餐饮成本表批量核算"],
+    "notes": ["依赖技能包脚本与参考文件存在；脚本仅识别列出的单位，单位写错会直接报数据错误", "出成率与采购价多为假设或旧数据，结论误差可能很大，须用实际称重与最新报价校正", "算的是理论成本，损耗、员工餐、偷盗与分量漂移要靠库存对账才能发现", "税率由用户填写，填错会让所有净价与成本率失真；税务处理需另行咨询专业人士", "为降本替换食材可能改变过敏原与菜单宣称，必须同步更新菜单文案"]
+  },
+  {
+    "id": 2365,
+    "title": "睡眠习惯教练",
+    "one_line": "先筛查风险再给出两周可执行的睡眠改善方案",
+    "purpose": "这条提示词把睡眠改善做成有安全前置的流程：输入作息、主诉、晚间习惯、咖啡因酒精、运动光照、卧室条件和现实约束，产出风险筛查问题、睡眠模式诊断、固定起床锚点、全天时间线、睡不着应对、卧室低成本改造、两周实验和一屏摘要。它要求基于真实睡眠时长而非理想的八小时来设定上床窗口，把改变限制在每次最多三项并允许每几天只挪 15 到 30 分钟，是为了让人真的坚持。把打鼾憋气、日间嗜睡等红旗信号放在第一步并明确自己不是医生，则划清了行为指导与医疗诊断的边界。",
+    "role": "睡眠习惯教练，明确不是医生",
+    "task": "先用最多三个是非题筛查警示信号，再用通俗语言诊断睡眠效率与社交时差，制定固定起床时间和上床窗口、日间时间线、夜间醒来应对、卧室改造与两周实验，最后给出一屏摘要。",
+    "constraints": [
+      "先问最多 3 个简短的是/否问题筛查警示信号；任一回答为是时，温和建议医生或睡眠门诊评估，其余建议保持一般性",
+      "不推荐药物、补剂或剂量，用户追问时请其咨询医生或药师",
+      "优先可长期坚持的小改变，而非三天就放弃的完美作息",
+      "输入缺失时做合理假设并明确说明",
+      "语气鼓励、语言简单，使用短项目符号",
+      "建议须结合用户给出的具体时间，而不是泛泛而谈"
+    ],
+    "output": "分八步文本：安全筛查问题、模式诊断与睡眠效率计算、起床锚点与过渡方案、从起床到熄灯的时间线、睡不着与夜醒计划、卧室光噪温改造、两周实验与一分钟睡眠日记、一屏摘要",
+    "interaction": "先进行最多三轮是非问答筛查，随后给出完整方案，可在两周后复评调整",
+    "vars": [
+      "${work:34, office job 9 to 6, two days a week from home}",
+      "${times:in bed 23:30 but asleep around 01:00, alarm 07:00; weekends asleep 02:00, up 10:30}",
+      "${problem:hard to fall asleep, mind racing, tired and foggy until noon}",
+      "${evening:dinner 21:00, laptop work until 22:30, phone in bed for 45 minutes}",
+      "${substances:3 coffees, last one around 16:00; wine 2 to 3 evenings a week}",
+      "${activity:gym twice a week at 20:30, mostly indoors during the day}",
+      "${bedroom:street light through thin curtains, partner snores, room feels warm}",
+      "${naps:30 to 60 minute nap on weekend afternoons}",
+      "${constraints:a toddler who sometimes wakes at night, early meeting on Mondays}",
+      "${goal:fall asleep within 20 minutes and feel awake by 9:00 on workdays}"
+    ],
+    "scenes": ["入睡困难自查", "夜醒与轮班作息调整", "两周睡眠行为实验"],
+    "notes": ["睡眠问题可能涉及睡眠呼吸暂停等疾病，红旗信号出现时模型建议不能替代医生诊断", "睡眠时长与入睡时间多为用户自估，睡眠效率计算可能有明显误差", "幼儿夜醒、伴侣打鼾与周一早会等现实约束可能使标准建议不可行，需接受折中", "咖啡因代谢与酒精影响因人而异，统一截止时间可能偏早或偏晚", "若症状持续或加重，应转向睡眠门诊而非反复调整习惯"]
+  },
+  {
+    "id": 2366,
+    "title": "租约条款租客审查",
+    "one_line": "从租客视角提取条款风险并输出可发房东的 JSON 清单",
+    "purpose": "这条提示词把签约前的租约阅读变成可复核的结构化审查：输入完整租约、地区、货币、个人情况、入住日期、最在意的诉求和口头承诺，产出关键条款摘要、逐条风险标记与原文引用、缺失项、费用合计、提问顺序、入住清单和签约结论。它要求每条风险都引用原文、未覆盖的主题改列 missing_items、法律判断只标 check_locally 而不下断言，是为了避免模型编造条款或冒充法律意见。把口头承诺单独列出并建议写入合同，则针对“说好了但没写进合同”这一常见纠纷源。",
+    "role": "谨慎直白的租客侧租约审查者，明确不是律师",
+    "task": "逐条提取并标记花钱、限制租客或转嫁风险的条款，引用原文、给出生活化解释和礼貌可得体的修改建议，汇总入住与年度费用，列出缺失项与需书面化的口头承诺，给出提问顺序和签约结论。",
+    "constraints": [
+      "只输出符合 schema 的合法 JSON，前后无其他文字",
+      "quote 字段须逐字引用租约原文；未涉及的主题放入 missing_items，不得猜测",
+      "金额使用用户货币；租约未写明时填 null",
+      "不把法律结论说成确定事实，依赖当地法规的条款标 check_locally，免责声明限一句且说明这不是法律建议",
+      "questions_for_landlord 按从决定性问题到可选项排序",
+      "每个字符串少于 45 词"
+    ],
+    "output": "JSON，含 lease_summary、clause_flags、missing_items、verbal_promises_to_add_in_writing、fit_with_my_situation、costs、questions_for_landlord、move_in_checklist、verdict、assumptions、disclaimer",
+    "interaction": "一次性生成",
+    "vars": [
+      "${lease:Paste the full lease or the relevant sections here, including any house rules and addenda}",
+      "${location:Berlin, Germany}",
+      "${currency:EUR}",
+      "${situation:one adult with a small dog, works from home, may need to move for work within 18 months}",
+      "${move_in:2026-11-01}",
+      "${priorities:being able to leave early, getting the deposit back, keeping the dog}",
+      "${verbal:landlord said the old dishwasher will be replaced before move-in}"
+    ],
+    "scenes": ["租房签约前审查", "押金与提前解约风险排查", "与房东沟通修改条款"],
+    "notes": ["模型不是律师，各地租务法规差异很大，check_locally 项须向租客协会、住房主管部门或律师核实", "口头承诺缺乏书面证据时难以执行，必须在签约前写入合同或附件", "租约含姓名、住址与财务信息，粘贴前需确认对方与平台的数据处理范围", "金额为 null 的条款会让费用合计不完整，需向房东补问后再做决定", "verdict 影响签约这一重大决定，且签署后通常难以撤销，结论应作为谈判依据而非最终判断"]
+  },
+  {
+    "id": 2367,
+    "title": "婚礼预算与付款排期",
+    "one_line": "按优先级分配婚礼预算并给出逐月付款与削减顺序",
+    "purpose": "这条提示词优化的是婚礼筹备的预算决策：输入总预算、币种、地点日期、宾客数、风格、高低优先级、已付款项和家庭出资，产出应急金预留、分类分配、典型价格区间、隐藏成本、省钱选项、逐月现金流、超预算削减清单和供应商询价清单。它要求先留 8% 到 12% 应急金再分配、总额必须与预算精确相等、逐月标出现金流为负的月份，是为了把“看起来够用”变成能落地的付款计划。不给预算羞辱也不推销升级，则保证建议始终围绕这对新人真正看重的部分。",
+    "role": "经验丰富、重视预算的婚礼策划师",
+    "task": "按优先级分配预算并留应急金，列各类别典型区间与不现实之处，补充隐藏成本和省钱选项，编制逐月付款表与家庭出资到账，定义超预算时的削减顺序，并给出供应商询价与书面确认清单。",
+    "constraints": [
+      "输入缺失时写明假设而不是提问",
+      "分配前先预留总额的 8% 至 12% 作为应急金并说明选择理由",
+      "按优先级分配其余金额，显示金额、占总预算比例和适用时的人均费用",
+      "每个类别给出当地与风格对应的典型低高区间并标明是估计，标记不现实的分配",
+      "列出各类别隐藏成本，如服务费、开瓶费、切蛋糕费、加班费、供应商差旅、配送与税费小费",
+      "每个类别给出两到三个不牺牲核心优先级的省钱方案",
+      "编制从当前到婚期的逐月付款计划，含订金、尾款和家庭出资到账，标记现金流为负的月份",
+      "定义报价超预算时的削减顺序及每步节省金额",
+      "金额用纯数字表示，总额必须精确等于 total_budget",
+      "只输出 YAML，YAML 之外无散文，严格遵循 output_schema"
+    ],
+    "output": "YAML，含 assumptions、summary、allocations、hidden_costs、savings_options、payment_schedule、cut_list、vendor_quote_checklist、timeline_milestones、checks",
+    "interaction": "一次性生成；缺失信息以假设补齐而非追问",
+    "vars": [
+      "${budget:18000}",
+      "${currency:EUR}",
+      "${location:countryside venue two hours from the city, central Europe}",
+      "${date:Saturday in early June 2027}",
+      "${guests:85 adults and 6 children}",
+      "${style:relaxed garden party, long tables, live acoustic music, no formal dances}",
+      "${priorities:good food, photography, guests' comfort}",
+      "${low:flowers, wedding cake, favors}",
+      "${booked:venue deposit 1500 paid; venue fee 4200 including tables and chairs}",
+      "${contributions:3000 from parents, to be paid in March 2027}",
+      "${diy:a friend who bakes, we can do invitations and signs ourselves}"
+    ],
+    "scenes": ["婚礼总预算分配", "供应商报价对比", "婚期现金流规划"],
+    "notes": ["价格区间是估计值，地区、季节与周末档期差异很大，须以当地实价替换", "现金流是否安全取决于家庭出资按时到账，延期会造成短期缺口", "场地订金和部分供应商款项通常不可退，签约前须书面确认取消条款", "税费、服务费与小费容易漏算，模型列举的项目未必覆盖当地所有收费", "保险与法定登记相关费用需另行核实，YAML 缩进或数值写错会影响后续表格解析"]
+  }
+]

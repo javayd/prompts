@@ -1,0 +1,20 @@
+{
+  "name": "prompt-atelier",
+  "version": "1.0.0",
+  "private": true,
+  "description": "系统提示词工坊：静态检索与组装工作台",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:data": "python -X utf8 tools/build_static.py",
+    "serve": "node tests/serve_static.js",
+    "test": "node --test",
+    "test:ui": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0"
+  }
+}

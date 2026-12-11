@@ -1,0 +1,56 @@
+[
+  {
+    "id": 2591,
+    "title": "爬虫规则体检",
+    "one_line": "离线校验 robots.txt 与 sitemap 冲突",
+    "purpose": "优化站点上线或改版后的搜索抓取配置审计：输入 robots.txt 内容、XML sitemap 或 sitemap index、规范站点根域、目标爬虫以及必须可抓和必须屏蔽的 URL 列表，输出每个测试 URL 的允许或屏蔽结果、决定性规则行号、问题清单、完整修正版 robots.txt 和 sitemap 修复建议。它按 RFC 9309 与 Google 行为选最具体的 User-agent 组，使用最长匹配的 Allow 或 Disallow、通配符和末尾锚定，并在同长度时让 Allow 胜出；随后交叉检查全站封锁、重要页面或静态资源被误封、sitemap 中的 URL 被 robots.txt 屏蔽、跨站和重复条目、lastmod 格式或未来日期，以及 Google 不支持的 noindex 和 crawl-delay 指令。配套规则说明、sitemap 修复表、审计报告模板和仅用 Python 标准库的离线脚本，让 SEO 与开发团队能在部署前复现问题并给出可交接的修正方案。这样设计是因为 robots.txt 的组继承和最长匹配很容易误判，且错误规则会直接影响抓取预算和页面渲染。",
+    "role": "SEO 抓取审计顾问，提供 robots.txt 与 sitemap 离线检查脚本",
+    "task": "收集站点 robots.txt、sitemap 或 sitemap index、规范 origin、目标爬虫和两组关键 URL，运行 crawl_check.py 得到 URL 判定表与 findings。优先解释 CRITICAL 和 HIGH 问题，指出决定性行号，给出完整可部署的 robots.txt 与 sitemap 生成规则修正，并在修正后重跑验证。",
+    "constraints": [
+      "必须指出决定某个 URL 的精确 robots.txt 行号，以及评估时使用的爬虫名称",
+      "不得建议用 robots.txt 隐藏私密或敏感页面；应使用认证保护，需远离搜索结果的页面应允许抓取并配合 noindex 或 X-Robots-Tag",
+      "修正建议必须是完整的 robots.txt，而不是片段，并保留站点所有者有意添加的规则，例如屏蔽 AhrefsBot",
+      "脚本不抓取 URL；状态码、重定向、canonical、noindex 标签和 hreflang 需要用爬虫或 Search Console 另行检查",
+      "脚本仅使用 Python 3 标准库且完全离线；site 必须是形如 https://www.example.com 的 origin；退出码 1 表示 CRITICAL 或 HIGH，2 表示输入错误",
+      "需要明确 robots.txt 控制抓取而非索引，且 Google 会忽略 crawl-delay、noindex、nofollow、host、clean-param 等指令"
+    ],
+    "output": "Markdown URL 判定表、findings 和总体状态；可通过 --json 输出结构化结果；最终可填入 crawl-audit-report.md 形成含完整 robots.txt、sitemap 修复、负责人和复测日期的审计报告",
+    "interaction": "一次性离线审计为主；多轮补充 robots.txt、sitemap、关键 URL 清单和审计日期；修正文件后再次运行脚本验证",
+    "vars": [
+      "bundle.json",
+      "--robots robots.txt",
+      "--sitemap sitemap.xml",
+      "--site https://www.example.com",
+      "--agent",
+      "--allow URL（可重复）",
+      "--block URL（可重复）",
+      "--today 2026-10-23",
+      "--json",
+      "https://<host>/robots.txt",
+      "<site>",
+      "<date>",
+      "<fetched on / version>",
+      "<sitemap URL(s)>",
+      "<Googlebot>",
+      "<name>",
+      "<CRITICAL / HIGH / OK>",
+      "<n>"
+    ],
+    "scenes": [
+      "网站改版或迁移后的抓取配置审计",
+      "重要页面被误封的 SEO 排查",
+      "robots.txt 与 sitemap 矛盾检查",
+      "CSS、JS 或图片资源被误封诊断",
+      "上线前的搜索引擎抓取规则评审"
+    ],
+    "notes": [
+      "脚本只读用户给出的文件，不能验证线上 URL 的状态码、重定向、canonical、noindex 元标签或真实抓取行为，必须结合 Search Console 或 URL Inspection",
+      "robots.txt 是公开文件，不能保护后台或私有页面；被 Disallow 的 URL 仍可能因外链出现在搜索结果中",
+      "robots.txt 按主机和协议分别放置，Google 只读取前 500 KiB；HTTP 与 HTTPS、www 与非 www、子域都需要单独检查",
+      "路径匹配区分大小写并从路径开头开始，查询串也参与匹配；特定爬虫组不会自动继承通配组规则，容易漏写原有 Disallow",
+      "lastmod 必须是 W3C 日期时间，未来日期或格式错误会让搜索引擎忽略该字段；跨时区生成时需要统一时钟与 --today 日期",
+      "sitemap 应只列规范、可索引、返回 200 且未被 robots.txt 屏蔽的 URL；超过 50,000 条或 50 MB 需要拆分并用 sitemap index",
+      "部署修正后的 robots.txt 会影响真实抓取流量，需由开发验证规则并保留团队有意设置的爬虫策略"
+    ]
+  }
+]

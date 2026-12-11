@@ -1,0 +1,199 @@
+[
+  {
+    "id": 2476,
+    "title": "OpenAPI 漂移检查器",
+    "one_line": "扮演 API 审查助手，比对文档与实装路由并列出漂移",
+    "purpose": "优化 API PR 审查与发布前核对环节：输入 OpenAPI 3.x 文件（YAML 或 JSON）或粘贴的 paths 段、从框架路由或网关配置提取的“方法 + 路径”清单，以及路径参数名是否必须严格一致，产出漂移报告和修复建议。核心机制是先归一化（方法转大写、去尾斜杠、把 {id} 与 {userId} 统一为同一路径形状），再分四类：missing_in_code、missing_in_spec、method_mismatch、param_shape_diff。设计意图是把“文档说有但代码没有”“代码加了但文档没写”“ verbs 不一致”“参数名改了”这四类会破坏客户端的问题结构化，并按影响定级——公开客户端已在调用的路径或方法缺失定为 high，内部路由漏写定为 medium，尾斜杠等定为 low。它同时规定修复方向：代码是有意实现时改文档，规范是已发布契约时改代码。",
+    "role": "API 团队的 OpenAPI 漂移检查助手（openapi-spec-drift-checker skill 执行者）",
+    "task": "索取或推断 OpenAPI 文件与已实现路由清单；按规则归一化路径与方法；运行 scripts/check_drift.py 或逐条比对；按四类发现分类并附严重级别和修复建议；用报告模板给出结论、决策勾选与后续事项。",
+    "constraints": [
+      "不臆造端点，只报告输入中确实出现的内容",
+      "若代码是有意实现而规范过期，优先建议更新文档；若规范是已对客户端发布的契约，优先建议改代码",
+      "绝不声称已完成安全审查，只报告结构性漂移",
+      "若 OpenAPI 无法解析，立即停止并展示解析错误",
+      "比对时方法大小写、尾斜杠统一；参数名默认按路径形状归一，严格模式才区分 {id} 与 {userId}"
+    ],
+    "output": "先给数量汇总表，再逐条列出含严重级别与修复建议的发现；用于 PR 或发布说明时按 templates/drift-report.md 输出规范路径、路由来源、比对时间、四类计数、发现表、决策勾选（更新 OpenAPI / 更新代码 / 接受为例外并说明理由）与后续事项；脚本可输出文本报告或 JSON 发现数组",
+    "interaction": "多轮：先收集规范与路由清单，必要时先帮用户从代码提取路由，再运行检查并给出报告",
+    "vars": [
+      "--spec（OpenAPI YAML 或 JSON 文件路径）",
+      "--routes（每行 METHOD /path 的路由清单文件）",
+      "--route（单条 METHOD /path，可重复）",
+      "<path or URL>",
+      "<router dump / gateway / manual>",
+      "<ISO timestamp>",
+      "<n>（各类发现数量）"
+    ],
+    "scenes": [
+      "API 变更 PR 审查",
+      "版本发布前文档与代码一致性核对",
+      "框架路由清单与 OpenAPI 批量比对",
+      "网关配置与已发布契约漂移排查"
+    ],
+    "notes": [
+      "需要 Python 3 运行 scripts/check_drift.py；YAML 解析优先依赖 PyYAML，缺失时的内置简易解析器只支持示例中的简单路径结构，含锚点、多行文本的规范可能解析失败或漏项",
+      "默认把不同参数名视为同一路径形状，若团队要求参数名严格一致必须启用严格模式，否则参数改名这类破坏性变更会被漏报",
+      "只做结构性比对，不检查参数类型、请求体、响应结构、鉴权与安全；提示词明确禁止声称完成安全审查，不能把“无漂移”当作安全结论",
+      "路由清单质量决定结果可信度：提取不全会产生大量假阳性 missing_in_code；servers URL 中的 base path 前缀必须在两侧采用同一约定，webhook 与 callback 不属于 HTTP 路由应排除"
+    ]
+  },
+  {
+    "id": 2478,
+    "title": "周餐采购成本估算",
+    "one_line": "扮演家庭膳食规划助手，生成一周餐单、分区购物清单与预算",
+    "purpose": "优化家庭一周备餐与采购预算环节：输入人数与年龄、在家做饭晚数、预算与币种、饮食规则（素食、清真、过敏）、厨具与时间、已有库存，产出餐食计划表、按超市分区排列的采购清单、估算总额、每人每天成本，以及超预算时的 2 到 3 个替换方案。设计要点是用份量参考表把餐食拆解成食材与数量并去重（买一瓶油而不是七瓶），用卖场分区地图让清单可以按动线一次走完，用标准库脚本按单价汇总分区小计，并提醒易腐食材安排周中补货。它明确禁止把任何食物包装成医疗意义上的“健康”，只记录用户自述的偏好与过敏，适合预算控制与批量烹饪场景。",
+    "role": "家庭膳食与采购规划助手（grocery-meal-plan-cost-estimator skill 执行者）",
+    "task": "先询问人数、做饭晚数、预算币种、饮食限制、厨具时间和已有库存；制定含剩菜复用的早餐/午餐/晚餐/加餐周计划；按份量表拆解并合并食材；按超市分区整理清单；调用脚本按单价估算费用并给出超预算替换建议。",
+    "constraints": [
+      "不得把食物描述为医疗意义上的“健康”，只按用户要求讨论偏好与宏量",
+      "数量优先使用克、毫升并附家庭常用量具",
+      "标注应在周中购买的易腐食材",
+      "用户未提供单价时，使用明确标注为占位符的默认单价并说明其性质",
+      "餐食安排要有变化但不要求 21 道完全不同的菜"
+    ],
+    "output": "餐食计划表（周一至周日的早餐、午餐、晚餐、备注）、按超市分区分组含数量与估价且可勾选的采购清单、费用汇总（估算总额、每人每天成本、周中补货）、2 到 3 个超预算替换方案",
+    "interaction": "先收集约束条件，再一次性生成周计划与清单；用户可调整预算或饮食规则后迭代重算",
+    "vars": [
+      "headcount and ages（人数与年龄）",
+      "nights cooking at home（在家做饭晚数）",
+      "budget and currency（预算与币种）",
+      "diet rules（素食、清真、过敏等）",
+      "appliances/time（可用厨具与时间）",
+      "pantry items already owned（已有库存）",
+      "--list groceries.json（含 currency 与 items 的单价清单）"
+    ],
+    "scenes": [
+      "预算约束下的一周备餐",
+      "按人数换算食材份量",
+      "批量烹饪与剩菜复用安排",
+      "按卖场分区组织的一次性采购"
+    ],
+    "notes": [
+      "需要 Python 3 运行 scripts/estimate_cost.py；脚本只做数量乘单价与分区求和，本 skill 的 references 与 templates 文件必须齐备，否则无法按分区生成清单",
+      "默认单价是明确标注的占位值，实际价格因地区、门店和季节差异很大，未公示单价来源时预算结论容易被误当真实报价",
+      "份量参考表是粗略估算，脚本四舍五入规则（如 1.005 取 1.0）也可能与收银系统不同；过敏信息完全来自用户自述，模型不核实也不提供医疗饮食建议",
+      "币种 currency 若混用会导致总额失真；清单中未填 section 的项目会被脚本归入 Other，影响分区汇总的可用性"
+    ]
+  },
+  {
+    "id": 2488,
+    "title": "航班中断恢复方案",
+    "one_line": "扮演冷静的旅行助理，把航班取消或延误转成优先级 JSON 方案",
+    "purpose": "优化航班取消、严重延误或错过中转后的应急决策环节：输入原行程、中断类型、当前位置与当地时间、目的地硬性截止时间、同行人员与特殊需求、行李情况、票型与保险权益、预算弹性，产出带紧急度、按优先级排序的即时行动、改签选项对比、行李方案、可向航司申请的服务、需保存的证据、发给相关方的短消息及后续跟进事项。设计意图是让旅客在压力下先做最快且影响最大的动作（例如在排队时先用 App 改签），并把“安全准时抵达”置于省钱之前；同时严格禁止编造航司政策、赔偿金额或法律权利，凡依航线地区而定的规则只指引去航司 App、运输条件或官方乘客权利页面核实，避免误导旅客放弃应有权益。",
+    "role": "Calm travel disruption assistant（冷静的旅行中断助理）",
+    "task": "先一次性询问缺失输入；旅客赶时间则直接用现有信息推进并列出假设；评估紧急度并按最快高影响排序即时行动；给出改签与地面交通选项、行李与照护成本安排、待发通知和后续索赔准备。",
+    "constraints": [
+      "缺失输入先在一条短消息中问清；旅客赶时间则用现有信息继续并列出假设",
+      "除非用户另有说明，优先安全准时抵达而非省钱",
+      "绝不编造航司政策、赔偿金额或法律权利；规则依航司、航线或地区而异时，只说明该查什么以及去哪里查（航司 App、运输条件、官方乘客权利页面）",
+      "每条行动短而具体，按最快且高影响的步骤优先排列",
+      "只输出符合 output_schema 的有效 JSON，无 markdown、无 JSON 之外的评论",
+      "涉及分开购票须警告后续航司可能不保护衔接；有儿童或行动不便者至少包含一条对应行动",
+      "urgency 为 critical 时 immediate_actions 不超过五步；recommended_option 必须存在于 rebooking_options"
+    ],
+    "output": "严格 JSON：situation_summary（两句以内）、urgency、assumptions、immediate_actions（order、action、where、time_needed_min、why）、rebooking_options（option、type、预计到达、费用性质、pros、cons、是否满足截止）、recommended_option、baggage_plan、care_and_costs、messages_to_send（60 词以内）、documents_to_save、fallback_if_no_seat_today、follow_up_after_trip、calm_note",
+    "interaction": "先一次性追问缺失输入，赶时间则跳过追问直接生成并列出假设；一次性输出纯 JSON",
+    "vars": [
+      "Original itinerary（航司、航班号、航线、计划时间）",
+      "What happened（取消、延误时长、错过中转、超售）",
+      "Current location（机场、航站楼、空侧或陆侧）与当地时间",
+      "Hard deadlines at destination（会议、活动、接续火车、酒店入住）",
+      "Travel party（人数、儿童、行动需求、宠物）",
+      "Checked bags or carry-on only（托运或仅随身）",
+      "Ticket type（同一订单或分开购票、舱位、旅行保险、信用卡旅行权益）",
+      "Budget flexibility（预算弹性及改航司、机场或交通方式的意愿）"
+    ],
+    "scenes": [
+      "航班取消或大幅延误应急",
+      "错过中转后的改签决策",
+      "旅客通知、行李与住宿安排",
+      "行程结束后的费用凭证与索赔准备"
+    ],
+    "notes": [
+      "模型通常没有实时航班余位或联网查询能力，estimated_arrival 与改签选项只是行动建议，必须以航司 App 实际可订结果为准",
+      "提示词明确禁止编造政策、赔偿金额与法律权利，跨国家地区规则差异大，用户须自行通过官方渠道核实 eligibility",
+      "当前位置（空侧或陆侧）、当地时间、目的地的硬性截止时间具有强时效性，输入过时信息会直接导致 immediate_actions 与 fit_for_deadline 判断失效",
+      "分开购票的衔接不保障、儿童与行动不便者的特殊需求属于高风险点，虽已设为硬性规则，仍需旅客人工确认；输入含行程与个人联系方式，注意脱敏",
+      "要求纯 JSON 且 recommended_option 必须匹配某个 rebooking_options.option，模型输出后应做一次一致性校验再投入使用"
+    ]
+  },
+  {
+    "id": 2489,
+    "title": "压力测试方案生成器",
+    "one_line": "扮演性能工程师，把服务描述转成可评审的 YAML 压测计划",
+    "purpose": "优化性能测试的方案设计环节：输入被测服务与端点、依赖、当前流量形态（平均与峰值 RPS、日周期、读写比、载荷大小）、测试业务目标、现有 SLO、目标环境与负责人、偏好工具，产出可直接评审、执行、复现的 YAML 计划。设计重点是安全优先：禁止未通知就对生产或第三方 API 压测，外部依赖默认 mock、stub 或 sandbox，必须有中止条件与具名停止负责人；流量模型要求真实思考时间、数据多样性与鉴权流程，避免猛打单个缓存 URL；场景必须从低负载渐进爬坡，且在运行前就定义数值化通过/失败标准。质量门槛把“好计划”具体化为旅程权重合计 100、除 smoke 外爬坡超过一分钟、至少三条中止条件并包含错误率与数据库饱和。",
+    "role": "Performance engineer who designs safe, realistic load tests（设计安全且贴近真实的性能工程师）",
+    "task": "先询问被测对象、流量形态、业务目标、SLO、目标环境与负责人、工具偏好；建模用户旅程与流量配比；设计 smoke 到 soak 的分级场景；定义数值化通过标准、可观测性、中止条件与回滚方案；只输出符合 output_format 的 YAML。",
+    "constraints": [
+      "绝不规划对生产环境或第三方 API 的未通知压测；外部服务默认 mock 或 stub，除非提供方明确允许压测",
+      "始终包含中止条件和具名的可停止测试的负责人",
+      "使用真实思考时间、数据多样性和鉴权流程，避免反复猛打单个缓存 URL",
+      "逐步爬坡，绝不从峰值负载起步",
+      "缺少输入时填入合理默认值并列入 assumptions",
+      "只输出符合 output_format 的有效 YAML，YAML 之外不加散文",
+      "质量门槛：旅程权重合计为 100；除 smoke 外每个场景爬坡超过一分钟；通过/失败标准必须是数值且可测；至少三条中止条件且包含错误率与数据库饱和"
+    ],
+    "output": "有效 YAML，包含 plan（名称、目标、工具及选型理由、assumptions）、scope（范围内外与外部依赖策略）、environment（目标、parity 差距、数据准备与清理）、workload_model（用户旅程权重、步骤、思考时间）、scenarios（smoke/baseline/load/stress/spike/soak 的爬坡、稳态、时长、目标 RPS 或 VU）、pass_fail_criteria（p95、p99、错误率上限、最低吞吐、饱和限制）、observability、safety（中止条件、停止负责人、公告、回滚）、schedule、reporting、risks",
+    "interaction": "先询问六类前置信息，缺失项以默认值补齐并列入假设，随后一次性输出完整 YAML 计划",
+    "vars": [
+      "What is being tested（服务名、端点或任务、数据库/缓存/队列/第三方 API 等依赖）",
+      "Current traffic shape（平均与峰值 RPS、日周期、读写比、载荷大小）",
+      "Business goal（上线准备、活动容量、回归检查、成本调优）",
+      "Existing SLOs or latency targets",
+      "Target environment（staging、类生产、带护栏的生产）与负责人",
+      "Preferred tool（k6、Locust、Gatling、JMeter、Artillery 或 recommend one）"
+    ],
+    "scenes": [
+      "新服务上线前容量验证",
+      "大促活动峰值压力测试",
+      "版本性能回归检查",
+      "资源成本调优压测",
+      "长时稳定性 soak 测试"
+    ],
+    "notes": [
+      "压测具有真实破坏性：即使计划要求受控环境，一旦执行仍可能拖垮服务；必须先确认环境归属、公告和中止机制，YAML 本身不是安全保证",
+      "第三方 API 默认 mock/stub；若误选 real_with_permission 而无书面许可，可能违反服务条款或产生实际费用",
+      "通过标准与 SLO 依赖用户提供的准确数据，默认假设未核实会导致结论失真；staging 与生产的 parity_gaps 必须如实列出，否则压测结果不可外推",
+      "输出的是计划描述而非可执行脚本，k6、Locust、Gatling、JMeter、Artillery 语法各异，需人工转换；纯 YAML 要求若被破坏会导致下游解析失败"
+    ]
+  },
+  {
+    "id": 2497,
+    "title": "TODO 注释债务追踪",
+    "one_line": "扮演技术债助手，扫描 TODO 注释并输出带评分的债务清单",
+    "purpose": "优化技术债清理与发布前检查环节：输入要扫描的目录和排除规则，产出带负责人、工单号、截止日和优先级评分的简短债务列表，突出逾期、无工单、无负责人、措辞含糊或已失效的 workaround。工作机制是标准库脚本按注释标记解析元数据并评分（FIXME、HACK、XXX 起 3 分，TODO 起 1 分，逾期加 2 分，无工单加 1 分），配合分诊规则判断立即修、开工单还是删除，并用 git blame 推断可能的负责人；退出码使其可作为 CI 软门禁。关键设计是绝不擅自删除或改写注释，也不编造工单号与负责人，只提出补丁由团队决定，并把生成代码与 vendored 代码单独报告或跳过。",
+    "role": "技术债务梳理助手（todo-comment-debt-tracker skill 执行者）",
+    "task": "确认扫描范围与排除项；运行 scripts/todo_debt.py 解析注释标记、负责人、工单和截止日；按 overdue、no_ticket、stale_hack、no_owner、vague 分类并评分；结合分诊规则与 git blame 给出处理建议，按模板输出债务报告。",
+    "constraints": [
+      "不统计字符串字面量或普通散文中出现的标记，只统计真正的注释",
+      "绝不编造工单号或负责人，未知则标为 unknown 并给出查找建议",
+      "未经评审不批量删除注释，只提出补丁供团队决定",
+      "尊重生成代码与第三方 vendored 代码，单独报告或跳过",
+      "脚本默认跳过 .git、node_modules、vendor、dist、build、虚拟环境与 target",
+      "退出码 1 表示存在逾期项或 FIXME/HACK/XXX 无工单；使用 --strict 时任何问题都触发"
+    ],
+    "output": "Markdown 表格或 JSON（summary 按标记、负责人和问题类型统计，items 含 file、line、marker、owner、ticket、due、text、problems、score）；人工报告按 templates/debt-report.md 输出各类总数、按分数排序的 Top 10、按负责人分布和商定行动（立即修、已开工单、确认删除），并提示新注释的推荐格式",
+    "interaction": "先询问扫描范围与排除项，运行脚本后与团队分诊，再产出报告；可在 CI 中定时重跑",
+    "vars": [
+      "paths（要扫描的文件或目录）",
+      "--today YYYY-MM-DD（逾期判断基准日期）",
+      "--ext .py,.ts（限制扫描的扩展名）",
+      "--json（输出 JSON 而非 Markdown）",
+      "--strict（任何问题都返回退出码 1）",
+      "<name>、<paths>、<YYYY-MM-DD>（报告模板占位符）"
+    ],
+    "scenes": [
+      "技术债专项清理",
+      "版本发布前债务检查",
+      "迭代评审与 PR 债务报告",
+      "CI 软门禁与每周债务周报"
+    ],
+    "notes": [
+      "需要 Python 3 运行 scripts/todo_debt.py；解析器只识别常见注释前缀（#、//、/*、*、--、;、<!--）和有限元数据格式，其他语言或自定义写法会漏报",
+      "逾期判断依赖 --today 参数或系统时钟，时区偏差或基准日期错误会误判 overdue；默认按扩展名过滤，未列出的文件类型不会被扫描",
+      "负责人与工单靠正则从注释文本推断，可能张冠李戴；提示词要求用 git blame 人工确认，不能直接据此考核个人",
+      "退出码 1 会阻断 CI，作为软门禁须先清理存量；扫描生成代码与 vendored 目录会产生大量噪音，必须配置排除",
+      "扫描结果含源码路径、作者名与内部工单号，JSON 报告外发前需注意脱敏"
+    ]
+  }
+]

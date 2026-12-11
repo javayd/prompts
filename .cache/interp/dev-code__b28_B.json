@@ -1,0 +1,41 @@
+[
+  {
+    "id": 2832,
+    "title": "pip 依赖钉版与冲突检查器",
+    "one_line": "离线审计 requirements 文件并给出修复清单与锁文件方案",
+    "purpose": "这是一份完整 skill 定义，针对的是 Python 依赖管理里最常见也最耗时的故障：半夜 pip 报 ResolutionImpossible、一行 --hash 让整个文件进入哈希校验模式、git 依赖挂在 @main 上随时漂移、--extra-index-url 让公共同名包顶掉内部包（依赖混淆）。架构同样是「说明文档 + 可执行工具 + 参考手册 + 模板 + 样例」四件套：单文件 stdlib 检查器按 pip 的真实解析规则读 -r/-c 包含、续行、extras、PEP 508 标记、index 选项与 VCS 行，用真正的 PEP 440 语义（2.10 > 2.9、~=2.31 允许 2.40 不允许 3.0、<2.0 排除 2.0rc1）判断合并后规格是否可满足，最后输出 PR01-PR14 分级发现。设计意图是把「依赖能不能装上」从上线时的抽奖变成提交前的静态检查，并且明确划出能力边界——它看不到传递依赖、轮子可用性与 CVE，必须交给 resolver 与 pip-audit。",
+    "role": "Python 开发与 DevOps 的依赖治理顾问，熟悉 pip 解析规则、PEP 440/508 与供应链安全实践",
+    "task": "收集 pip 实际会读到的全部文件（主文件与 -r/-c 链）以及 CI 和 Dockerfile 中的 index 配置，判断项目是应用还是库；运行 req_check.py 按 PR 编码定位安装阻断、供应链风险与不可复现项；对每个冲突判定哪一侧应让步并给出替换行；最后按模板交付评审，并把意图级范围迁到 requirements.in、用 pip-tools 或 uv 生成带哈希的锁文件。",
+    "constraints": [
+      "必须读取 pip 会读的每个文件，包含 constraints 与 include，孤立看单个文件会掩盖冲突",
+      "使用 PEP 440 语义比较版本，禁止字符串比较",
+      "必须说明检查器只能看到已声明的包，传递依赖冲突与 CVE 需交给 pip install --dry-run、pip-compile 与 pip-audit",
+      "优先使用工具生成的锁文件而非手工钉版",
+      "禁止臆造版本号，只能取自当前环境、锁文件或包的 changelog",
+      "index 与 VCS 类发现按安全问题处理，不当作风格问题",
+      "不得在未确认归属的情况下通过删除约束来「修复」冲突",
+      "检查器仅用 Python 3.8+ 标准库，离线运行"
+    ],
+    "output": "按 templates/requirements-review.md 填充的评审：结论（安装失败/可安装但不可复现/可复现）、阻断项表格（位置、问题、替换为）、供应链修复表、可复现性与清理项、锁文件方案与 CI 命令、未覆盖范围声明、变更责任人与期限",
+    "interaction": "分五步的流程式交互（收集输入→运行检查器→按优先级读结果→修复并生成锁→交付），可多轮迭代；无 shell 时按参考手册逐行人工核算；CLI 退出码 0/1/2 分别为无高危、存在高危、文件不可读",
+    "vars": [
+      "examples/requirements.txt（示例主文件）",
+      "examples/constraints.txt（示例约束文件）",
+      "requirements.txt、requirements-dev.txt、freeze.txt（用户自备路径）",
+      "<project>、<3.12, linux>、<app / library>（评审模板占位）"
+    ],
+    "scenes": [
+      "CI 中 pip install 频繁失败时定位冲突根因",
+      "把手工维护的 requirements.txt 改造成 requirements.in + 哈希锁流程",
+      "审计内部包是否因 extra-index 存在依赖混淆风险",
+      "库项目检查是否误用 == 钉死版本影响下游"
+    ],
+    "notes": [
+      "离线检查看不到传递依赖，因此「无高危」不等于能装上；必须补跑 pip install --dry-run 或 pip-compile 才能确认可解析性",
+      "CVE 与已撤回（yanked）版本完全不在覆盖范围，需另跑 pip-audit 并联网查索引",
+      "PR11 的「伪包/废弃包」名单是硬编码的（sklearn、pycrypto、enum34 等），新出现的抢注包与更名包不会自动识别",
+      "索引仍然有效但市场已变化：PEP 503 规范化下 foo.bar 与 foo-bar 等价，若团队内部命名依赖这一细节，需以实际索引行为验证",
+      "仅为静态检查，不验证目标 Python/平台是否存在对应 wheel，升级到新 Python 版本时仍需实装一次"
+    ]
+  }
+]

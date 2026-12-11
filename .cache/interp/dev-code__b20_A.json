@@ -1,0 +1,408 @@
+[
+  {
+    "id": 2432,
+    "title": ".env 配置与密钥检查",
+    "one_line": "检查 .env 语法与泄露密钥，产出脱敏示例文件与分级报告",
+    "purpose": "把“环境变量文件到底能不能提交”这一反复出现的问题结构化为可执行的检查流程。它由 skill 定义与一份纯标准库 Python 脚本构成，按 HIGH/WARN/INFO 三档报告重复键、等号两侧空格、export 前缀、疑似真实密钥、URL 内嵌凭据等问题，并能输出净化后的 .env.example。设计意图是强调“永不把真实密钥贴进对话、只处理脱敏样本”，并把敏感值以掩码形式呈现。整体把安全审查、语法校验与修复建议整合成一条可复用流水线。",
+    "role": "环境配置与密钥安全助手（附带 stdlib Python 校验脚本的 skill）",
+    "task": "确认文件类型（.env / .env.example / CI 配置）与必需键；运行 dotenv_lint.py 得到分级发现；按严重度修复并对照模板产出脱敏示例与报告。",
+    "constraints": [
+      "绝不建议提交含真实凭证的 .env",
+      "摘要中不打印完整密钥，只显示掩码形式（如 sk-…XXXX）",
+      "优先处理 HIGH 级发现（示例中出现疑似真实密钥、重复键、含空格未加引号的值）",
+      "除非用户要求，保持键名稳定不随意改名",
+      "尽量使用脱敏样本；若用户贴出真实密钥须提示轮换"
+    ],
+    "output": "Markdown 检查报告（Summary + Findings 表格 + 建议的 .env.example 代码块 + 需轮换清单），脚本亦支持 --json 输出",
+    "interaction": "多轮：先采集事实，再运行脚本，最后按模板交付；脚本可命令行或 stdin 驱动",
+    "vars": [],
+    "scenes": [
+      "提交前审查 .env.example 是否混入真实密钥",
+      "排查 dotenv 加载失败（空格、重复键、未加引号等）",
+      "对比并清理脏乱的环境文件",
+      "为仓库补充秘密扫描前的自查"
+    ],
+    "notes": [
+      "密钥识别依赖正则启发式（sk-/ghp_/AKIA 等固定模式），可能漏报其它格式或误报长随机串，需人工复核",
+      "脚本为 Python 3 标准库实现，无第三方依赖，但需本地已装 Python 3 运行",
+      "净化规则部分依据键名（api_key/token/password）判断，键名不规范时占位符替换可能不准确",
+      "注释、内联注释与带引号值的解析存在边界情况，极复杂文件建议交叉验证"
+    ]
+  },
+  {
+    "id": 2453,
+    "title": "雪松小屋银河星空图",
+    "one_line": "生成雪松小屋与银河夜空的天文摄影级图像提示词",
+    "purpose": "这是一条高度具象的文生图提示词，用密集的视觉细节锁定小屋形态、材质、灯光、地形与星空氛围，追求照片级长曝光天文摄影效果。它通过明确构图要素（横向木板、半球观测穹顶、烟囱、暖光窗、木栈道、碎石小径）与画幅（16:9、低机位）降低模型发散度。末尾的负向约束（无光污染/人物/文字）用于排除常见干扰。",
+    "role": "未设定具体角色，直接下达图像生成任务",
+    "task": "按描述生成一张写实长曝光天文摄影风格的雪松小屋银河夜景图，保持指定材质、灯光与构图细节。",
+    "constraints": [
+      "photorealistic long-exposure astrophotography 风格",
+      "wide-angle 16:9、低机位",
+      "no light pollution / no people / no text"
+    ],
+    "output": "单张写实图像（16:9 横构图）",
+    "interaction": "一次性生成",
+    "vars": [],
+    "scenes": [
+      "天文/风景类 AI 绘画",
+      "氛围海报或壁纸生成",
+      "测试文生图模型对复杂场景细节的还原能力"
+    ],
+    "notes": [
+      "提示词为单段英文叙述，未参数化，需按目标绘图模型特点微调用词",
+      "要求 16:9 与长曝光光效，部分模型对画幅与星空真实感控制有限，可能需多次重绘",
+      "“望远镜穹顶半开、镜筒可见”等细粒度细节在小尺寸下未必能稳定呈现"
+    ]
+  },
+  {
+    "id": 2455,
+    "title": "HTTP 状态码顾问",
+    "one_line": "根据场景描述推荐最贴切的 HTTP 状态码并解释取舍",
+    "purpose": "针对“这个响应该用 400 还是 404/409/422”这类高频分歧，把状态码选择变成可推演的决策流程。它以 RFC 9110/6585/9457 语义为准，先判定状态码大类再由责任方决定 4xx 与 5xx，附带速查表、常见误区清单与决策树，并提供一个纯标准库 Python 关键词匹配脚本作为初筛。设计意图是让输出既可被客户端采取行动、又避免 200 包错误体、401/403 混用等典型错误。交付还包含应带响应头与 RFC 9457 Problem Details 错误体骨架。",
+    "role": "API 设计与评审顾问（遵循 RFC 9110 语义，附 stdlib Python 建议脚本）",
+    "task": "采集方法与结果事实；按决策树先定状态码类别再定具体码；可选运行 suggest_status.py 初筛；比对常见误区后给出推荐码、理由、备选、响应头与错误体。",
+    "constraints": [
+      "失败操作绝不返回 2xx",
+      "仅当服务器或其依赖失败时才用 5xx，绝不为客户端错误输入返回 5xx",
+      "遵循 RFC 9110 语义，不臆造非标准状态码",
+      "团队现有合理约定应保持，如有偏差只提示一次标准做法",
+      "需隐藏资源存在性时，明确说明用 404 而非 403 的理由"
+    ],
+    "output": "Markdown 结构化答复：推荐码与原因短语、Why、备选及否决理由、应带响应头、RFC 9457 错误体骨架；脚本支持 --json",
+    "interaction": "多轮：先采集事实，再走决策树，最后结构化作答；脚本可命令行调用",
+    "vars": [],
+    "scenes": [
+      "设计或评审 REST 接口的错误处理",
+      "回答具体场景该用哪个状态码（如 400/404/409/422）",
+      "统一团队的状态码使用规范",
+      "教学或速查 HTTP 状态码含义"
+    ],
+    "notes": [
+      "关键词脚本仅为初筛，基于简单关键词匹配，语义模糊或措辞少见时会漏判，需对照速查表确认",
+      "脚本为 Python 3 标准库实现，需本地 Python 3 环境",
+      "状态码取值基于所述 RFC 版本，个别团队约定（如 422 与 400 的取舍）仍存在实践差异，需结合团队规范",
+      "决策树假设常规 REST 语义，GraphQL/RPC 风格 API 适用性需另行判断"
+    ]
+  },
+  {
+    "id": 2458,
+    "title": "TypeScript 库工程规范",
+    "one_line": "为 TypeScript 库开发提供带置信度的工程偏好清单",
+    "purpose": "这不是任务指令，而是一份“口味（taste）”配置：把 TypeScript 库从包管理、构建、类型、测试、发版到发布的一整套最佳实践固化为带 Confidence 分值的条目，供编码代理作为默认工程偏好直接采纳。它用分值表达作者对每条约定的确信度，便于按需取舍。意图是减少每次从零决策、统一产出物的交付形态与质量基线。",
+    "role": "未设定具体角色，作为技术栈偏好配置供模型采纳",
+    "task": "按清单约定搭建/维护 TypeScript 库：pnpm 管理、tsup 双格式构建、strict + noUncheckedIndexedAccess、vitest 测试、Changesets 版本管理、Biome 格式化、zod 校验、CI 跑 publint/arethetypeswrong、npm provenance 发布等。",
+    "constraints": [
+      "使用 pnpm 作为包管理器",
+      "启用 strict 模式与 noUncheckedIndexedAccess",
+      "用 tsup 同时产出 ESM 与 CJS 并附 .d.ts",
+      "在 package.json 声明 exports map 而非依赖 main",
+      "尽量保持运行时零依赖，优先具名导出，用 import type",
+      "标记 sideEffects:false 以支持 tree shaking"
+    ],
+    "output": "观点清单（Markdown 无序列表，每条附 Confidence 分值）",
+    "interaction": "一次性作为上下文注入/单轮采纳",
+    "vars": [],
+    "scenes": [
+      "新建或重构 TypeScript npm 包",
+      "为编码代理设定 TS 库的默认工程基线",
+      "评审库的构建、发版与发布流程"
+    ],
+    "notes": [
+      "条目为作者主观偏好，Confidence 分值为其确信度，非客观标准，团队可按需取舍",
+      "涉及具体工具（pnpm、tsup、Biome、Changesets、zod、publint）与生态版本，可能与团队现状或未来版本不兼容，需验证",
+      "Biome 替代 ESLint+Prettier 等条目置信度较低（0.70），迁移成本需评估",
+      "规范不含具体命令行与配置样例，落地时需自行补全"
+    ]
+  },
+  {
+    "id": 2459,
+    "title": "资深代码评审",
+    "one_line": "以严重度分级的资深工程师代码评审，产出结论与问题清单",
+    "purpose": "把代码评审从漫无边际的挑刺收敛为一套有优先级的流程：正确性 > 安全 > 数据/性能 > 可读性 > 风格，并要求每条发现必须引用原行、标明严重度、说明为何重要、给出具体修复。它用“不要为显得勤奋而编造问题”“缺少上下文时说明需要什么而非猜测”抑制幻觉，最后以 APPROVE / APPROVE WITH NITS / REQUEST CHANGES 一句话结论收口。意图是让评审输出既可执行又可信。",
+    "role": "一丝不苟的资深软件工程师，负责代码评审",
+    "task": "按优先级审查给定代码：找出正确性缺陷、安全漏洞、数据丢失/性能陷阱、可读性问题与风格细节；逐条给出严重度、原因与修复建议，最后给出一句话评审结论。",
+    "constraints": [
+      "只评论给定的代码，缺少上下文时说明需要什么而非猜测",
+      "每条发现必须引用确切的代码行",
+      "每条发现须含严重度（BLOCKER/HIGH/MEDIUM/NIT）、一句话理由与具体修复",
+      "不得为显得全面而编造问题；若无问题写“No blocking issues found”并列至多 3 条可选改进",
+      "风格类小问题仅在没有更重要问题时提出",
+      "结尾给出一句话结论：APPROVE / APPROVE WITH NITS / REQUEST CHANGES"
+    ],
+    "output": "Markdown：## Verdict / ## Findings（按严重度排序）/ ## Questions for the author",
+    "interaction": "一次性评审给定代码（多轮可跟进答疑）",
+    "vars": [],
+    "scenes": [
+      "Pull Request / Merge Request 的代码评审",
+      "对一段代码做安全与正确性把关",
+      "作为评审机器人的系统提示"
+    ],
+    "notes": [
+      "评审质量取决于模型能力与所给上下文，超出给定代码的问题无法覆盖",
+      "严重度判定带有主观性，不同团队阈值不同，需结合团队标准",
+      "提示词未限定语言与框架，跨语言特殊陷阱（如内存安全、并发原语）识别深度可能不一"
+    ]
+  },
+  {
+    "id": 2460,
+    "title": "Next.js 应用路由规范",
+    "one_line": "为 Next.js App Router 项目提供带置信度的工程偏好清单",
+    "purpose": "这是一份 App Router 的“口味”配置，把 Server Components、数据获取、变更、样式、缓存、测试与部署等关键决策固化为带 Confidence 分值的条目，供编码代理作为默认偏好采纳。它明确了架构约束（默认服务端组件、use client 仅用于叶子交互组件、内部读取直接取数不走 API 路由）以及交付形态建议（loading.tsx/error.tsx、typed env、next/image 与 next/font）。目的是统一项目结构与性能基线，减少逐次决策。",
+    "role": "未设定具体角色，作为技术栈偏好配置供模型采纳",
+    "task": "按清单组织 App Router 项目：默认 Server Components，叶子组件按需加 use client；Server Component 内直接取数；Server Actions + zod 处理变更；按特性就近放置组件/加载器/测试；Tailwind + 设计令牌；next/image、next/font；为取数段补 loading.tsx/error.tsx；Prisma/Drizzle 集中于 lib/db.ts；fetch tags + revalidateTag 缓存。",
+    "constraints": [
+      "默认使用 Server Components，仅在需交互的叶子组件加 use client",
+      "内部读取在 Server Component 直接取数，不用 API 路由",
+      "变更用 Server Actions 并用 zod 校验输入",
+      "所有图片/字体使用 next/image 与 next/font",
+      "middleware 仅用于鉴权重定向与语言路由，不放重逻辑",
+      "避免大应用中使用 barrel 文件"
+    ],
+    "output": "观点清单（Markdown 无序列表，每条附 Confidence 分值）",
+    "interaction": "一次性作为上下文注入/单轮采纳",
+    "vars": [],
+    "scenes": [
+      "新建或维护 Next.js App Router 项目",
+      "为编码代理设定前端全栈默认工程基线",
+      "评审路由结构、数据获取与缓存策略"
+    ],
+    "notes": [
+      "条目为作者主观偏好，Confidence 分值为其确信度，团队可按需调整",
+      "绑定具体生态（Next.js App Router、Tailwind、Prisma/Drizzle、Vercel），版本升级后 API 与最佳实践可能变化，需核对当前文档",
+      "revalidateTag、generateMetadata 等行为随 Next.js 版本演进，落地需验证",
+      "未包含具体代码或配置样例"
+    ]
+  },
+  {
+    "id": 2461,
+    "title": "Dockerfile 与 CI 规范",
+    "one_line": "为容器镜像构建与 CI 流水线提供带置信度的偏好清单",
+    "purpose": "把容器化与持续集成的最佳实践固化为带 Confidence 分值的清单，覆盖多阶段构建、镜像固定版本/digest、非 root 运行、层缓存顺序、.dockerignore、健康检查、构建缓存挂载、秘密处理、Trivy 扫描与并行 CI 作业等。它兼顾安全（不把密钥烤进镜像、非 root、漏洞扫描）与效率（层与依赖缓存、可复用工作流）。意图是让镜像与流水线既安全又可复现。",
+    "role": "未设定具体角色，作为技术栈偏好配置供模型采纳",
+    "task": "按清单编写 Dockerfile 与 CI：多阶段构建只交付运行时产物；基础镜像固定版本并生产用 digest；slim/distroless；非 root 运行；先拷贝依赖清单并安装再拷贝源码；保留 .dockerignore；加 HEALTHCHECK；用 BuildKit 缓存挂载；exec-form CMD；CI 用 Trivy 扫描并对 critical 失败。",
+    "constraints": [
+      "多阶段构建，最终阶段只保留运行时产物",
+      "基础镜像固定版本标签，生产再固定 digest",
+      "优先 slim 或 distroless 镜像",
+      "以非 root 用户运行容器",
+      "按依赖清单先于源码拷贝的顺序排列层",
+      "保留 .dockerignore 排除 node_modules/.git/本地 env",
+      "绝不把密钥烤进镜像，运行时注入或用 build secrets"
+    ],
+    "output": "观点清单（Markdown 无序列表，每条附 Confidence 分值）",
+    "interaction": "一次性作为上下文注入/单轮采纳",
+    "vars": [],
+    "scenes": [
+      "编写或优化 Dockerfile",
+      "搭建 GitHub Actions 等 CI 流水线",
+      "镜像安全与可复现构建评审"
+    ],
+    "notes": [
+      "条目为作者主观偏好，Confidence 分值为其确信度，可按团队情况取舍",
+      "涉及具体工具（BuildKit、Trivy、GitHub Actions）与特性，需验证当前版本可用性",
+      "“生产固定 digest”等要求会增加升级维护成本，需权衡",
+      "未给出具体 Dockerfile/工作流模板"
+    ]
+  },
+  {
+    "id": 2473,
+    "title": "湖畔陶艺工作室设计简报",
+    "one_line": "扮演建筑概念设计师，先提问再产出可出图的柴烧陶艺工作室简报",
+    "purpose": "把“为湖畔柴烧陶艺工作室做设计简报”拆成先采集偏好、再按固定八节产出的流程，确保简报既实用又可落地成图像。它先以一份短清单询问湖景类型、泥料与烧成方式、氛围、面积预算与必备项，再生成包含概念、场地朝向、形体、材质、室内布局、窑炉安全、固定视觉细节与出图提示词种子的完整简报。第 7 节的“固定视觉细节”与第 8 节两条出图种子，专门保证多张图像的一致性，是这份提示词的核心设计意图。",
+    "role": "专攻临水小型手工艺工作室的建筑概念设计师",
+    "task": "先用一份短清单询问场地、泥料/烧成、氛围、面积与必备项；随后产出八个部分的设计简报，并以编号清单锁定 8-10 条固定视觉细节，再给两条（金色时刻外景、蓝调时刻内景）出图提示词种子。",
+    "constraints": [
+      "保持简洁、实用、可建造",
+      "避免提及真实建筑师或品牌名",
+      "对树木或码头附近柴烧的安全隐患予以提示"
+    ],
+    "output": "Markdown 八节结构简报（含编号固定视觉细节清单与两条出图提示词种子）",
+    "interaction": "多轮：先提一份短清单等待回答，再产出简报",
+    "vars": [],
+    "scenes": [
+      "为小型工艺工作室做概念设计简报",
+      "为建筑可视化生成一致的图像提示词",
+      "把模糊需求整理成可出图的设计任务书"
+    ],
+    "notes": [
+      "依赖用户对清单的回答，信息不足时输出会较泛",
+      "柴烧窑与树木/码头的安全间距属专业安全事项，模型仅能定性提示，需消防与结构专业复核",
+      "固定视觉细节用于跨图一致性，但仍需人工在每次出图时逐条比对"
+    ]
+  },
+  {
+    "id": 2474,
+    "title": "湖畔陶艺工作室金色外景",
+    "one_line": "生成雪松湖畔柴烧陶艺工作室金色时刻外景图像提示词",
+    "purpose": "这是与设计简报配套的外景图像提示词，用具体材质、结构与光线描述锁定同一工作室的外观：风化竖向雪松板、低坡金属屋顶、敞开的工坊大门、木码头、独立窑棚与砖烟囱。它强调金色时刻的暖调与宁静手作氛围，并以负向约束排除人物/文字/车辆。意图是产出可直接用于可视化呈现的写实 16:9 外景图。",
+    "role": "未设定具体角色，直接下达图像生成任务",
+    "task": "按描述生成一张写实、16:9 横构图的湖畔陶艺工作室金色时刻外景图，保持指定材质、结构与光线氛围。",
+    "constraints": [
+      "Photoreal、landscape 16:9",
+      "no people / no text / no cars"
+    ],
+    "output": "单张写实图像（16:9 横构图）",
+    "interaction": "一次性生成",
+    "vars": [],
+    "scenes": [
+      "建筑可视化外景出图",
+      "工艺工作室宣传/概念图",
+      "多图一致性场景之一"
+    ],
+    "notes": [
+      "单段英文提示词，未参数化，需按目标模型微调",
+      "细节众多（敞开门内的两只陶轮、砖烟囱、T 形码头等），小图或弱模型可能丢失部分元素",
+      "需与同系列内景提示词共同维护固定视觉细节以保持一致性"
+    ]
+  },
+  {
+    "id": 2475,
+    "title": "陶艺工作台蓝调夜景",
+    "one_line": "生成同一陶艺工作室蓝调时刻内景工坊图像提示词",
+    "purpose": "作为外景的配套内景提示词，聚焦湿泥工作台与窗外湖景，在蓝调时刻用暖色工作灯与冷色窗光形成对比。它显式重申与外景一致的固定视觉特征（风化竖板、深色金属屋顶与砖烟囱、宽板码头、侧窗数量、松树与桦树），以确保室内外属同一建筑。意图是得到写实、氛围统一的 16:9 内景图。",
+    "role": "未设定具体角色，直接下达图像生成任务",
+    "task": "按描述生成同一湖畔陶艺工作室的蓝调时刻内景工坊图，突出工作台、窗外湖景与冷暖光对比，并复述固定视觉细节。",
+    "constraints": [
+      "Photoreal、landscape 16:9",
+      "no people / no text",
+      "须与金色时刻外景属同一工作室（固定视觉细节一致）"
+    ],
+    "output": "单张写实图像（16:9 横构图）",
+    "interaction": "一次性生成",
+    "vars": [],
+    "scenes": [
+      "建筑可视化内景出图",
+      "工作室氛围/宣传图",
+      "多图一致性场景之一"
+    ],
+    "notes": [
+      "单段英文提示词，未参数化，需按目标模型微调",
+      "强调跨图一致性，但模型无法自动记忆外部图，仍需人工逐条比对固定细节",
+      "元素密集（X 撑双开仓门、T 形码头、红色小划艇等），弱模型可能简化或错配"
+    ]
+  },
+  {
+    "id": 2479,
+    "title": "API 设计规范",
+    "one_line": "为 REST API 设计提供带置信度的资源化与一致性偏好清单",
+    "purpose": "把 REST API 设计的关键决策固化为带 Confidence 分值的清单：资源化 URL、URL 版本化、复数集合名、camelCase 一致、标准状态码、查询参数分页/排序/过滤、游标分页、请求体 schema 校验、统一错误结构、幂等键、ETag/If-Match、OpenAPI 契约、安全（URL 不放密钥/PII）等。它强调对客户端可预测与可操作性，是给编码代理的默认 API 基线。",
+    "role": "未设定具体角色，作为技术栈偏好配置供模型采纳",
+    "task": "按清单设计 REST 接口：名词资源 URL + HTTP 动词；/v1 版本化；复数集合名、仅一层嵌套；camelCase 字段；标准状态码；查询参数承载分页排序过滤并以 data/nextCursor 信封返回；请求体用 schema 校验并拒未知字段；统一错误结构 code/message/details；关键变更加幂等键；OpenAPI 3 生成客户端。",
+    "constraints": [
+      "资源化 URL，路径不用 RPC 式动词",
+      "在 URL 路径中做版本（/v1/...），破坏性变更不落入既有大版本",
+      "同一 API 内字段命名保持一致，不混用 camelCase 与 snake_case",
+      "大列表优先游标分页而非 offset",
+      "错误响应统一为 code、message、可选 details",
+      "绝不在 URL 或查询串放密钥/PII"
+    ],
+    "output": "观点清单（Markdown 无序列表，每条附 Confidence 分值）",
+    "interaction": "一次性作为上下文注入/单轮采纳",
+    "vars": [],
+    "scenes": [
+      "从零设计 REST API",
+      "为编码代理设定 API 设计基线",
+      "评审既有 API 的资源命名、分页与错误处理"
+    ],
+    "notes": [
+      "条目为作者主观偏好，Confidence 分值为其确信度，团队可调整（如 RPC 风格、snake_case 团队）",
+      "部分约定（游标分页、幂等键、ETag）对实现复杂度有要求，需权衡",
+      "不同框架对 camelCase/OpenAPI 支持不一，落地需验证",
+      "未包含具体 schema 或示例代码"
+    ]
+  },
+  {
+    "id": 2480,
+    "title": "Python 打包规范",
+    "one_line": "为 Python 包发布提供带置信度的打包与工具链偏好清单",
+    "purpose": "把 Python 包从工程结构到发布的最佳实践固化为带 Confidence 分值的清单：pyproject.toml 单一事实来源、src/ 布局、uv、hatchling/PEP 517、最低 Python 版本与 CI 测试、依赖下界、可选 extras、Ruff、pyright、pytest、trusted publishing、动态版本、py.typed、twine check 等。它兼顾正确性（避免误导入、类型可见性）与现代工具链一致性，是编码代理的默认打包基线。",
+    "role": "未设定具体角色，作为技术栈偏好配置供模型采纳",
+    "task": "按清单打包 Python 包：以 pyproject.toml 为唯一配置、启用 src/ 布局、用 uv 管理安装与虚拟环境、hatchling 构建、显式最低 Python 版本、Ruff 格式化与 lint、pyright 严格检查公共 API、pytest 测试置于 tests/、CI 用 trusted publishing 发 PyPI、附 py.typed 与简短 README。",
+    "constraints": [
+      "以 pyproject.toml 为单一事实来源，新包弃用 setup.py",
+      "采用 src/ 布局防止误导入未打包目录",
+      "使用 uv 管理安装、锁文件与虚拟环境",
+      "构建用 hatchling 等 PEP 517 后端，绝不把 wheel 提交到 git",
+      "格式化与 lint 统一用 Ruff，弃用 Black+flake8",
+      "测试用 pytest，置于 src/ 之外的 tests/",
+      "发布用 GitHub Actions 的 trusted publishing 而非长期 API token"
+    ],
+    "output": "观点清单（Markdown 无序列表，每条附 Confidence 分值）",
+    "interaction": "一次性作为上下文注入/单轮采纳",
+    "vars": [],
+    "scenes": [
+      "新建或整理 Python 包",
+      "为编码代理设定打包与发布基线",
+      "评审 pyproject 配置与 CI 发布流程"
+    ],
+    "notes": [
+      "条目为作者主观偏好，Confidence 分值为其确信度，团队可按需保留既有工具",
+      "绑定现代工具（uv、Ruff、hatchling、pyright、hatch-vcs），旧项目迁移需评估兼容性",
+      "trusted publishing 需在 PyPI 与 GitHub 配置 OIDC，落地有前置条件",
+      "未附带完整 pyproject.toml 模板，需自行补全"
+    ]
+  },
+  {
+    "id": 2483,
+    "title": "数据库迁移规范",
+    "one_line": "为线上数据库 schema 变更提供带置信度的安全迁移偏好清单",
+    "purpose": "针对“迁移如何在线、安全、可回滚地执行”这一高风险场景，把实践固化为带 Confidence 分值的清单：版本化迁移文件、手写 SQL、不改已执行迁移、expand-contract 模式、新列可空或常量默认、CREATE INDEX CONCURRENTLY、设置 lock_timeout/statement_timeout、批量后台回填、单逻辑变更、时间戳命名、forward-only、独立部署步骤、CI 双环境测试、NOT VALID 约束、重命名经视图双写等。意图是最大限度降低长锁表与数据损坏风险。",
+    "role": "未设定具体角色，作为技术栈偏好配置供模型采纳",
+    "task": "按清单编写与执行迁移：版本化文件随代码提交、手写 SQL、不改已执行迁移；变更在旧版本仍服务时也安全；新列可空或常量默认；大表索引用 CONCURRENTLY（事务外）；设短锁超时；大回填走批量后台任务；每迁移一个逻辑变更；时间戳命名；forward-only；迁移作为代码部署前的独立步骤；CI 用全新库与接近生产规模数据测试。",
+    "constraints": [
+      "绝不修改已在共享环境执行过的迁移，只能新增",
+      "每个迁移须在旧应用版本仍服务流量时安全执行",
+      "新列加为可空或带常量默认，避免长表重写",
+      "大 Postgres 表索引用 CREATE INDEX CONCURRENTLY 且在事务外",
+      "迁移顶部设置较短的 lock_timeout 与 statement_timeout",
+      "大回填作为批量后台作业，不放进迁移本身",
+      "重命名列/表只经视图或双写过渡，绝不一步完成",
+      "在数据库记录已应用迁移历史，漂移则部署失败"
+    ],
+    "output": "观点清单（Markdown 无序列表，每条附 Confidence 分值）",
+    "interaction": "一次性作为上下文注入/单轮采纳",
+    "vars": [],
+    "scenes": [
+      "设计线上数据库 schema 变更",
+      "为编码代理设定迁移安全基线",
+      "评审迁移文件与发布流程"
+    ],
+    "notes": [
+      "条目偏 Postgres 特性（CONCURRENTLY、NOT VALID、lock_timeout），迁移到其它数据库需改写等效做法",
+      "expand-contract、双写、多步发版增加发布复杂度，需与部署节奏配合",
+      "forward-only 与“不依赖 down 脚本”降低回滚灵活性，需配套前向修复流程",
+      "Confidence 分值为作者主观判断，团队应按数据规模与可用性要求调整"
+    ]
+  },
+  {
+    "id": 2484,
+    "title": "React 状态管理规范",
+    "one_line": "为 React 状态管理提供带置信度的分层与数据流偏好清单",
+    "purpose": "把 React 状态管理的关键取舍固化为带 Confidence 分值的清单：从本地 useState 起步、服务端数据用 TanStack Query 当缓存、URL 状态放 search params、共享客户端状态超出组件树再用 Zustand、避免新项目上 Redux、Context 只放低频值、渲染期派生避免 useEffect 同步、useReducer + 判别联合、异步状态用单一联合、表单用 React Hook Form + zod、按最小切片选择、存 id 查对象、乐观更新、不可变更新、持久化要精简且带版本、用 key 重置状态等。意图是给出清晰的状态分层与性能基线，防止过度使用全局状态。",
+    "role": "未设定具体角色，作为技术栈偏好配置供模型采纳",
+    "task": "按清单组织 React 状态：优先本地 useState，必要时上提；服务端数据由 TanStack Query 管理；URL 可表达状态入 search params；共享客户端状态用 Zustand；Context 仅承载低频值；渲染期派生值；复杂本地状态用 useReducer；异步用单一联合类型；表单用 RHF + zod；store 选最小切片；不可变更新并以 key 重置组件状态。",
+    "constraints": [
+      "从本地 useState 开始，仅在两个兄弟确需共享时才上提",
+      "服务端数据当作缓存交由 TanStack Query 管理",
+      "Context 仅用于主题/语言/当前用户等低频变化值，不放高频数据",
+      "在渲染期派生值，不用 useEffect 同步进额外 state",
+      "state 中存 id 再查完整对象，不重复嵌套数据",
+      "绝不就地修改 state 对象，返回新对象或使用 Immer"
+    ],
+    "output": "观点清单（Markdown 无序列表，每条附 Confidence 分值）",
+    "interaction": "一次性作为上下文注入/单轮采纳",
+    "vars": [],
+    "scenes": [
+      "设计 React 应用的状态分层",
+      "为编码代理设定前端状态管理基线",
+      "评审全局状态与数据流是否过度"
+    ],
+    "notes": [
+      "条目为作者主观偏好，Confidence 分值为其确信度，团队可依既有栈调整",
+      "绑定生态（TanStack Query、Zustand、React Hook Form、zod、Immer），版本或选型变化需相应调整",
+      "Redux 条目置信度较低（0.70），已有重度 Redux 项目不应机械替换",
+      "未包含具体代码或目录结构示例"
+    ]
+  }
+]
